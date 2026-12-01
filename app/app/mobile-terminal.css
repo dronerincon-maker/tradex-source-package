@@ -1,0 +1,42 @@
+.phone-film{perspective:1200px;overflow:hidden}
+.phone-product{height:88%;max-height:560px;aspect-ratio:620/1400;position:relative;flex-shrink:0;isolation:isolate;transform-style:preserve-3d;color:#eef2f5;clip-path:inset(-1% -2% round 16% / 7%)}
+.phone-product>.phone-product-poster,.phone-product>.phone-product-video{position:absolute;left:-61.3%;top:-14.55%;width:219.5%;height:130.4%;max-height:none;object-fit:fill;pointer-events:none}
+.phone-product-video{z-index:1}
+.mobile-terminal{position:absolute;z-index:2;left:4%;top:1.7%;width:91.5%;height:96.7%;border-radius:16% / 7%;background:#080a0f;display:flex;flex-direction:column;overflow:hidden;container-type:inline-size;font-family:'Geist',sans-serif;line-height:1.35;box-shadow:inset 0 0 12px #0007}
+.mobile-os-status{position:relative;flex:none;display:flex;align-items:center;justify-content:space-between;height:7.5%;min-height:22px;padding:0 8%;font-size:3.9cqw;font-weight:600}
+.mobile-os-status>span:last-child{display:flex;align-items:center;gap:1cqw}.mobile-os-status svg{width:4.4cqw;height:4.4cqw}
+.mobile-island{position:absolute;left:36%;top:24%;width:28%;height:48%;border-radius:99px;background:#010204;box-shadow:0 0 0 1px #ffffff04}
+.mobile-island:after{content:'';position:absolute;right:12%;top:33%;width:8%;aspect-ratio:1;border-radius:50%;background:#101722;box-shadow:inset 0 0 2px #758baf}
+.mobile-brand{display:flex;align-items:center;gap:3cqw;padding:2cqw 6cqw 4cqw;border-bottom:1px solid #ffffff12;flex-shrink:0;font-size:5cqw;font-weight:600}
+.mobile-brand-x{font-size:8cqw;font-weight:700;line-height:1;background:linear-gradient(135deg,#cbeaf2,#c6bfd9,#dec6a3);background-clip:text;color:transparent}
+.mobile-brand small{display:block;font:2.4cqw 'Geist Mono',monospace;color:#8d98aa;letter-spacing:.16em;margin-top:1cqw}
+.mobile-preview-label{margin-left:auto;font:2.1cqw 'Geist Mono',monospace;color:#bfc6d1;border:1px solid #ffffff24;border-radius:3px;padding:1cqw}
+.mobile-content{padding:4.5cqw 6cqw 3cqw;min-height:0;flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.mobile-content::-webkit-scrollbar{display:none}
+.mobile-title-row{display:flex;align-items:center;justify-content:space-between;gap:2cqw;margin-bottom:4cqw}
+.mobile-title-row p{font:2.3cqw 'Geist Mono',monospace;letter-spacing:.05em;color:#929cad;margin:0 0 2cqw}
+.mobile-title-row h3{font-size:6.2cqw!important;font-weight:500!important;letter-spacing:-.04em!important;line-height:1.15;margin:0}
+.mobile-title-row>svg{width:6cqw;height:6cqw;color:#c2d5de;flex:none}
+.mobile-strategies{display:grid;grid-template-columns:1fr 1fr;gap:1.7cqw;margin-bottom:4cqw}
+.mobile-strategies button{color:#9eabba;background:#ffffff04;border:1px solid #ffffff13;border-radius:5px;font:2.8cqw 'Geist Mono',monospace;padding:2.2cqw 1cqw;cursor:pointer}
+.mobile-strategies button[aria-pressed=true]{color:#e6f1f4;border-color:#b5d2dd70;background:#cbe0eb10}
+.mobile-result-heading{display:flex;align-items:center;justify-content:space-between;gap:1cqw;font-size:3.3cqw;margin-bottom:3cqw}
+.mobile-result-heading>span:last-child{font:2cqw 'Geist Mono',monospace;color:#ccb99a;padding:1cqw;border:1px solid #ccb99a30;border-radius:3px}
+.mobile-profit>span{font-size:3cqw;color:#919dad;display:block}.mobile-profit>strong{display:block;font:10.4cqw 'Geist',sans-serif;font-weight:500;letter-spacing:-.045em;line-height:1.25;margin-top:1cqw;font-variant-numeric:tabular-nums}.mobile-profit>small{display:block;font:2.5cqw 'Geist Mono',monospace;color:#a3adbb;margin-top:1cqw}
+.mobile-equity{display:block;width:100%;height:auto;margin:4cqw 0 1cqw;overflow:visible}
+.mobile-chart-axis{display:flex;justify-content:space-between;gap:1cqw;font:2cqw 'Geist Mono',monospace;color:#8b97a6;margin-bottom:4cqw}
+.mobile-result-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:0;border-block:1px solid #ffffff15}
+.mobile-result-grid>div{padding:3cqw 0}.mobile-result-grid>div:nth-child(n+3){border-top:1px solid #ffffff0d}.mobile-result-grid span{display:block;font-size:2.6cqw;color:#a2adbb}.mobile-result-grid strong{display:block;font:4.3cqw 'Geist Mono',monospace;font-weight:400;letter-spacing:-.04em;margin-top:1.5cqw;white-space:nowrap}
+.mobile-data-note{font-size:2.7cqw;line-height:1.5;color:#b3bdc9;margin:3cqw 0 2cqw}
+.mobile-source-link{display:flex;align-items:center;justify-content:space-between;font-size:2.7cqw;color:#d6e6ed;padding:1cqw 0}.mobile-source-link svg{width:3.2cqw;height:3.2cqw}
+.mobile-app-tabs{display:flex;flex:none;justify-content:space-around;padding:2cqw 4cqw 1cqw;border-top:1px solid #ffffff14;background:#0b0e14}
+.mobile-app-tabs button{display:flex;flex-direction:column;align-items:center;gap:1cqw;padding:1.5cqw 3cqw;background:transparent;border:1px solid transparent;border-radius:5px;color:#8390a1;font-size:2.6cqw;cursor:pointer}
+.mobile-app-tabs button[aria-pressed=true]{color:#d1e2e9;background:#ffffff07;border-color:#ffffff12}.mobile-app-tabs svg{width:5.5cqw;height:5.5cqw}
+.mobile-home-indicator{width:32%;height:1cqw;min-height:2px;border-radius:99px;background:#cdd1d8;margin:2cqw auto;flex:none}
+.mobile-setup-counts{display:grid;grid-template-columns:1fr 1fr;gap:3cqw;margin:6cqw 0}.mobile-setup-counts>div{border:1px solid #ffffff19;border-radius:7px;padding:4cqw}.mobile-setup-counts strong{display:block;font:13cqw 'Geist Mono',monospace;letter-spacing:-.08em}.mobile-setup-counts span{font-size:3cqw;color:#a7b2c2}
+.mobile-info-card{position:relative;border:1px solid #ffffff16;border-radius:7px;padding:5cqw;margin-bottom:4cqw;background:#ffffff02}.mobile-info-card svg{width:6cqw;height:6cqw;color:#bdd2dc;margin-bottom:3cqw}.mobile-info-card h4,.mobile-risk-list h4{font-size:4.5cqw;font-weight:500;margin:0 0 2cqw}.mobile-info-card p,.mobile-risk-list p{font-size:3.4cqw;line-height:1.6;color:#a8b5c5;margin:0}
+.mobile-risk-list>div{padding:6cqw 0;border-bottom:1px solid #ffffff14}.mobile-risk-list>div>span{font:3cqw 'Geist Mono',monospace;color:#b8d5d1;display:block;margin-bottom:3cqw}
+.phone-film-caption{top:14px;bottom:auto;left:22px;transform:none;font-size:7px;white-space:nowrap}
+@media(min-width:700px) and (max-height:800px){.phone-product{height:88%;max-height:420px}}
+@media(max-width:699px){.device-experience{height:auto}.device-sticky{position:relative;height:auto;min-height:0;padding-top:32px;overflow:visible}.device-composition{display:flex;flex-direction:column-reverse;gap:28px;min-height:0;max-height:none;margin-top:20px}.device-composition .desktop-placement{position:relative;inset:auto;width:100%}.device-composition .phone-film{position:relative;inset:auto;width:100%;height:580px;max-height:none;margin:0}.phone-product{height:91%;max-height:none}.mobile-connection-copy{display:none}.phone-film-caption{font-size:7px}.device-bottom{margin-top:25px}.mobile-strategies button{padding:2.7cqw 1cqw}.mobile-data-note{font-size:3cqw}}
+@media(prefers-reduced-motion:reduce){.phone-product>.phone-product-video{display:none}.phone-product{transform:none!important}.device-sticky{height:auto;min-height:0}.device-composition{min-height:520px}.phone-film{height:550px}.device-progress{display:none}}

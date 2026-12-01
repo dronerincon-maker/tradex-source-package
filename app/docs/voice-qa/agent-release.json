@@ -1,0 +1,22 @@
+{
+  "alex": {
+    "agent": "agent_8901m20na1ykedva5sgy7jsvekvn",
+    "document": {
+      "id": "l751nZfo3Mir7xarXOL9",
+      "name": "TradeXLabs alex public knowledge public-2026-09-28-v2"
+    },
+    "hash": "469d31732f0850b61ceebf32945fd7bd4e2031f6e4dba5d47e962caaf46895a0",
+    "promptHash": "4b02a572ff015a72b0783a231a9b913028226e85f6b09c95df79a887788def4b",
+    "synced": "2026-09-27T19:12:56.880Z"
+  },
+  "oracle": {
+    "agent": "agent_5101m2gdfgfwfa2vm5dxf2f85phq",
+    "document": {
+      "id": "LAkQdxqiZstybqzr1Ayw",
+      "name": "TradeXLabs oracle public knowledge public-2026-09-28-v2"
+    },
+    "hash": "c0f9c55f9aaaff01df5ac18b1c8199f188978c0065ce3157c817a63f7c77b51d",
+    "promptHash": "59b8c0b708bb95ffe579524d46b21bdf2288128d5a7b3383a014737958ebe920",
+    "synced": "2026-09-27T19:13:01.049Z"
+  }
+}

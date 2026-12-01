@@ -1,0 +1,12 @@
+/* Hero directly precedes the film. No pinned tile or statement scene. */
+.journey.journey-direct{height:auto}
+.journey-direct .journey-stage{position:relative;height:auto;min-height:0}
+.journey-direct .journey-intro{position:relative;height:auto;min-height:100svh;padding:150px 0 100px;opacity:1;visibility:visible;transform:none}
+.journey-direct .hero-copy{position:relative;inset:auto;margin:0 7.9%;max-width:720px}
+.journey-direct+.film-section{padding-top:28px}
+.brand-original img{width:220px;height:auto;display:block}
+[data-theme=light] .brand-original img{filter:brightness(0)}
+.journey-direct .hero-description{max-width:430px}
+@media(max-width:800px){.brand-original img{width:160px}}
+@media(max-width:700px){.journey-direct .journey-intro{padding-top:130px;padding-bottom:95px}.journey-direct .hero-copy{margin:0 7%;max-width:none}}
+@media(max-width:700px){.journey-direct .hero-copy h1{font-size:clamp(51px,13.5vw,82px);line-height:1.03}}

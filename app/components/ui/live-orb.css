@@ -1,0 +1,26 @@
+.live-orb {
+  position: relative;
+  width: var(--live-orb-size, 280px);
+  max-width: 100%;
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  isolation: isolate;
+  pointer-events: none;
+}
+.live-orb canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.live-orb-fallback { position: absolute; inset: 6%; border-radius: 50%; overflow: hidden; }
+.live-orb[data-variant=oracle] .live-orb-fallback {
+  box-shadow: inset -15px -20px 35px #130d3e66, inset 2px 2px 8px #d9efff77;
+}
+.live-orb-eye { position: absolute; width: 5.5%; height: 18%; top: 37%; border-radius: 999px; }
+.live-orb-eye:first-child { left: 32%; }
+.live-orb-eye:last-child { right: 32%; }
+.oracle-orb { margin-inline: auto; }
+.oracle-orb::before {
+  content: "";
+  position: absolute;
+  inset: 7%;
+  z-index: -1;
+  border-radius: 50%;
+  box-shadow: 0 10px 38px #785aca24;
+}

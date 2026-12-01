@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TradeX Algorithm Gallery</title>
+<!-- Motion study inspired by Interactive Gallery, Rico Supply.
+Reference: https://jitter.video/file/?id=kZJ-I5G3QgLBQMZFTQ4FG&bucket=snackthis-userdata
+Original SVG artwork. 7.6-second loop and 500ms interaction are reconstruction values.
+Edit labels in the button markup, colors in :root, timing in DURATION. -->
+<style>
+/* EDIT COLORS HERE. All artwork is original inline SVG and can be replaced. */
+:root{--paper:#eceef1;--ink:#26313b;--muted:#64717d;--card:#fbfcfd;--line:#cbd2d9;--focus:#49799c;--ease:cubic-bezier(.22,.7,.22,1)}
+*{box-sizing:border-box}html,body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}body{min-height:100svh;display:grid;place-items:center}.study{width:min(100%,640px);container-type:inline-size}.canvas{width:100%;aspect-ratio:4/3;position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 53%,#fff8,transparent 60%),var(--paper)}
+.topline{position:absolute;inset:8% 7% auto;display:flex;justify-content:space-between;gap:20px;align-items:center;font-size:clamp(9px,1.72cqw,11px);letter-spacing:.12em;text-transform:uppercase}.topline span:last-child{color:var(--muted);letter-spacing:.03em;text-transform:none}
+.gallery{position:absolute;inset:0;perspective:900px;transform-style:preserve-3d}.card{position:absolute;left:50%;top:48%;width:17.2%;height:37%;margin-left:-8.6%;margin-top:-18.5%;padding:0;border:1px solid #fff;border-radius:5px;background:var(--card);box-shadow:0 12px 22px #34485916;transform:translateX(calc(var(--x)*1cqw)) translateY(calc(var(--y)*1cqw)) rotateY(calc(var(--turn)*1deg)) rotateZ(calc(var(--tilt)*1deg));transform-origin:50% 75%;transition:transform 500ms var(--ease),box-shadow 500ms var(--ease);cursor:pointer;color:var(--ink);overflow:hidden;z-index:var(--layer);text-align:left;-webkit-tap-highlight-color:transparent}
+.card[data-front=true]{transform:translateX(calc(var(--x)*1cqw)) translateY(calc(var(--y)*1cqw - 12px)) rotateY(0deg) rotateZ(0deg) scale(1.15);box-shadow:0 22px 34px #34485926;z-index:10}.card:focus-visible{outline:2px solid var(--focus);outline-offset:5px}.card svg{width:100%;height:100%;display:block}.card .label{position:absolute;left:10%;bottom:9%;font-size:clamp(8px,1.7cqw,11px);line-height:1.3;font-weight:600;letter-spacing:-.01em}.card .label small{display:block;font-size:clamp(6px,1.25cqw,8px);font-weight:400;letter-spacing:.02em;color:var(--muted);margin-top:4px}.card[aria-pressed=true]:after{content:'';position:absolute;right:10%;bottom:11%;width:4px;height:4px;border-radius:50%;background:var(--focus)}
+.ground{position:absolute;top:68%;left:9%;width:82%;height:3%;background:radial-gradient(ellipse,#34485918,transparent 65%);filter:blur(6px);pointer-events:none}.caption{position:absolute;top:77%;left:7%;right:7%;text-align:center}.caption strong{font-size:clamp(15px,3cqw,19px);font-weight:400;letter-spacing:-.035em}.caption p{font-size:clamp(10px,1.8cqw,12px);color:var(--muted);line-height:1.6;margin:8px 0 0}.controls{position:absolute;left:7%;right:7%;bottom:6%;display:flex;align-items:center;justify-content:space-between;font-size:10px;color:var(--muted)}.controls button{border:1px solid var(--line);background:#fff6;border-radius:99px;min-width:78px;min-height:34px;padding:6px 14px;color:var(--ink);font:11px Arial,sans-serif;cursor:pointer}.controls button:focus-visible{outline:2px solid var(--focus);outline-offset:3px}.controls button:disabled{cursor:default;opacity:.7}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:420px){.topline{inset:7% 5% auto;font-size:9px;letter-spacing:.07em}.topline span:last-child{display:none}.controls{bottom:4%;left:5%;right:5%;font-size:8px}.controls button{min-width:68px;min-height:32px;font-size:10px}.caption{top:73%}.caption strong{font-size:clamp(11px,3.8cqw,15px);line-height:1.2}.caption p{display:none}.card .label small{margin-top:2px}.card[data-front=true]{transform:translateX(calc(var(--x)*1cqw)) translateY(calc(var(--y)*1cqw - 12px)) rotateY(0deg) scale(1.15)}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card[data-front=true]{transform:translateX(calc(var(--x)*1cqw)) translateY(calc(var(--y)*1cqw)) rotateY(calc(var(--turn)*1deg)) rotateZ(calc(var(--tilt)*1deg));box-shadow:0 12px 22px #34485916}}
+</style>
+</head>
+<body>
+<main class="study" aria-label="TradeX interactive algorithm gallery">
+ <div class="canvas">
+  <div class="topline"><span>TRADEX / THE ALGORITHMS</span><span>Four systems. One suite.</span></div>
+  <div class="ground"></div>
+  <div class="gallery" role="group" aria-label="Choose an algorithm">
+   <button class="card" data-id="orb31" style="--x:-38;--y:9;--turn:24;--tilt:-7;--layer:1" aria-label="ORB 3.1, opening range" aria-pressed="true">
+    <svg viewBox="0 0 110 178" aria-hidden="true"><defs><linearGradient id="ice" x2="1" y2="1"><stop stop-color="#d8ebf5"/><stop offset=".45" stop-color="#79a5c6"/><stop offset="1" stop-color="#325770"/></linearGradient></defs><rect width="110" height="178" fill="#edf2f5"/><path d="M15 102 44 43 70 43 41 102Z" fill="url(#ice)"/><path d="M43 102 72 43 96 43 68 102Z" fill="url(#ice)" opacity=".8"/><path d="M15 102 41 102 47 110 21 110ZM43 102 68 102 74 110 49 110Z" fill="#30566e"/><path d="M20 24H90" stroke="#a0b0bd" stroke-width=".4"/><text x="20" y="19" fill="#718797" font-size="5" letter-spacing="1.5">OPENING / 01</text></svg>
+    <span class="label">ORB 3.1<small>Opening range</small></span>
+   </button>
+   <button class="card" data-id="orb41" style="--x:-19.5;--y:2;--turn:12;--tilt:-3;--layer:2" aria-label="ORB 4.1, opening range" aria-pressed="false">
+    <svg viewBox="0 0 110 178" aria-hidden="true"><defs><linearGradient id="violet" x2="1" y2="1"><stop stop-color="#dbd9ed"/><stop offset=".5" stop-color="#9c94bc"/><stop offset="1" stop-color="#66617e"/></linearGradient></defs><rect width="110" height="178" fill="#f2f0f5"/><g transform="translate(55 76) rotate(-26)"><rect x="-32" y="-40" width="64" height="80" rx="30" fill="url(#violet)"/><rect x="-14" y="-24" width="28" height="48" rx="13" fill="#f2f0f5"/><path d="M-23-34C-39-12-34 22-17 34" fill="none" stroke="#efedf8" stroke-width="2" opacity=".65"/></g><text x="20" y="19" fill="#82798f" font-size="5" letter-spacing="1.5">OPENING / 02</text></svg>
+    <span class="label">ORB 4.1<small>Opening range</small></span>
+   </button>
+   <button class="card" data-id="suite" style="--x:0;--y:0;--turn:0;--tilt:0;--layer:3" aria-label="Full suite, find my setup">
+    <svg viewBox="0 0 110 178" aria-hidden="true"><defs><linearGradient id="silver" x2="1" y2="1"><stop stop-color="#eef0f4"/><stop offset=".3" stop-color="#9da6b2"/><stop offset=".55" stop-color="#e7ecf0"/><stop offset="1" stop-color="#606d7a"/></linearGradient></defs><rect width="110" height="178" fill="#e7e9ec"/><path d="M25 41H43L83 107H65ZM66 41H84L44 107H26Z" fill="url(#silver)"/><path d="M25 41 29 38H47L87 104 83 107 43 41Z" fill="#fff" opacity=".6"/><text x="20" y="19" fill="#77828c" font-size="5" letter-spacing="1.5">TRADEX / PRO</text></svg>
+    <span class="label">Full suite<small>Find my setup ↗</small></span>
+   </button>
+   <button class="card" data-id="pivots" style="--x:19.5;--y:2;--turn:-12;--tilt:3;--layer:2" aria-label="Pivots I, pivot structure" aria-pressed="false">
+    <svg viewBox="0 0 110 178" aria-hidden="true"><defs><linearGradient id="sage" x2="1" y2="1"><stop stop-color="#cce3d9"/><stop offset=".5" stop-color="#85aaa0"/><stop offset="1" stop-color="#3f6c64"/></linearGradient></defs><rect width="110" height="178" fill="#ecf1ee"/><path d="M20 91 54 36 88 91 54 112Z" fill="url(#sage)"/><path d="M54 36V112L88 91Z" fill="#406f66" opacity=".55"/><path d="M30 91 54 51 78 91 54 105Z" fill="none" stroke="#d7e9e2" opacity=".6"/><text x="20" y="19" fill="#6e867e" font-size="5" letter-spacing="1.5">PIVOT / 01</text></svg>
+    <span class="label">Pivots I<small>Pivot structure</small></span>
+   </button>
+   <button class="card" data-id="quantpivot" style="--x:38;--y:9;--turn:-24;--tilt:7;--layer:1" aria-label="Pivots II, pivot structure" aria-pressed="false">
+    <svg viewBox="0 0 110 178" aria-hidden="true"><defs><linearGradient id="sand" x2="1" y2="1"><stop stop-color="#f0e6ce"/><stop offset=".5" stop-color="#c4b187"/><stop offset="1" stop-color="#807153"/></linearGradient></defs><rect width="110" height="178" fill="#f2efe8"/><g fill="url(#sand)"><path d="M22 63 56 43 90 63 56 83Z"/><path d="M22 81 56 61 90 81 56 101Z"/><path d="M22 99 56 79 90 99 56 119Z"/></g><g fill="none" stroke="#fff" opacity=".6"><path d="M22 63 56 83 90 63M22 81 56 101 90 81M22 99 56 119 90 99"/></g><text x="20" y="19" fill="#8e8064" font-size="5" letter-spacing="1.5">PIVOT / 02</text></svg>
+    <span class="label">Pivots II<small>Pivot structure</small></span>
+   </button>
+  </div>
+  <div class="caption"><strong>Different ways to read the market.</strong><p>Select an algorithm to explore its trade record.</p></div>
+  <div class="controls"><span>EXPLORE THE ALGORITHMS</span><button id="play" type="button" aria-label="Pause gallery motion">Pause</button></div>
+  <p id="status" class="sr-only" aria-live="polite"></p>
+ </div>
+</main>
+<script>
+/* EDIT MOTION HERE. Suggested reconstruction timing, not extracted keyframes. */
+const DURATION=7600, cards=[...document.querySelectorAll('.card')],play=document.querySelector('#play'),status=document.querySelector('#status');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let running=!reduced.matches,visible=true,active=2,selected='orb31',timer=0;
+function front(index){active=index;cards.forEach((card,i)=>card.dataset.front=String(i===index))}
+function sync(){clearInterval(timer);play.disabled=reduced.matches;play.textContent=reduced.matches?'Motion reduced':running?'Pause':'Play';play.setAttribute('aria-label',reduced.matches?'Gallery motion reduced':running?'Pause gallery motion':'Play gallery motion');if(running&&visible&&!document.hidden&&!reduced.matches)timer=setInterval(()=>front((active+1)%cards.length),DURATION/cards.length)}
+function choose(card){running=false;sync();front(cards.indexOf(card));if(card.dataset.id!=='suite'){selected=card.dataset.id;cards.filter(c=>c.dataset.id!=='suite').forEach(c=>c.setAttribute('aria-pressed',String(c===card)))}status.textContent=card.dataset.id==='suite'?'Full suite selected. Explore your setup.':`${card.querySelector('.label').firstChild.textContent} selected.`;if(parent!==window)parent.postMessage({type:'tradex-algorithm-select',id:card.dataset.id},location.origin)}
+cards.forEach((card,i)=>{card.addEventListener('pointerenter',()=>{clearInterval(timer);front(i)});card.addEventListener('pointerleave',sync);card.addEventListener('focus',()=>{running=false;sync();front(i)});card.addEventListener('click',()=>choose(card));card.addEventListener('keydown',event=>{if(event.key==='ArrowRight'||event.key==='ArrowLeft'){event.preventDefault();cards[(i+(event.key==='ArrowRight'?1:cards.length-1))%cards.length].focus()}})});
+play.addEventListener('click',()=>{running=!running;sync()});document.addEventListener('visibilitychange',sync);reduced.addEventListener('change',()=>{if(reduced.matches)running=false;sync()});new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()},{threshold:.2}).observe(document.querySelector('.canvas'));window.addEventListener('pagehide',()=>clearInterval(timer));front(active);sync();
+</script>
+</body>
+</html>

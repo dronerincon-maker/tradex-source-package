@@ -1,0 +1,61 @@
+{
+  "date": "2026-09-28",
+  "deployment": "dpl_8ta4rLaB9LVdZVYEbF3APpuGUzxb",
+  "publicURL": "https://tradexlabs-founder-pro.vercel.app/",
+  "unitAssertions": 133,
+  "liveChecks": [
+    {
+      "name": "oracle",
+      "base": "https://tradexlabs-founder-pro.vercel.app",
+      "checks": 13,
+      "passed": 13,
+      "conversation": "conv_9701m3j3j90vf1av413ttwtd22da"
+    },
+    {
+      "name": "alex",
+      "base": "https://tradexlabs-founder-pro.vercel.app",
+      "checks": 5,
+      "passed": 5,
+      "conversation": "conv_3201m3j3jczferg8zwygf3tdp8t2"
+    },
+    {
+      "name": "fit",
+      "base": "http://127.0.0.1:3112",
+      "checks": 2,
+      "passed": 2,
+      "conversation": "conv_8001m3j3e6fjf6z97f4pcz23j8nb"
+    },
+    {
+      "name": "affordability",
+      "base": "http://127.0.0.1:3112",
+      "checks": 1,
+      "passed": 1,
+      "conversation": "conv_5001m3j3e8rpfbvbmn8338emvza0"
+    },
+    {
+      "name": "stop",
+      "base": "http://127.0.0.1:3112",
+      "checks": 1,
+      "passed": 1,
+      "conversation": "conv_1901m3j3g7hgf51sdke0w5nwpf1z"
+    },
+    {
+      "name": "portfolio",
+      "base": "https://tradexlabs-founder-pro.vercel.app",
+      "checks": 3,
+      "passed": 3,
+      "conversation": "conv_5001m3j4rygjeycajyjstrg51q1m"
+    },
+    {
+      "name": "alexportfolio",
+      "base": "https://tradexlabs-founder-pro.vercel.app",
+      "checks": 1,
+      "passed": 1,
+      "conversation": "conv_0301m3j4s2n8f7yv83pv2p5v9cwp"
+    }
+  ],
+  "originalAssessmentBrowser": "8 topics completed; actual review screen opened; no contact details or submission",
+  "privateMemberBackend": "configuration required",
+  "audioQuality": "not tested; live text transport used",
+  "knowledgeVersion": "public-2026-09-28-v2"
+}

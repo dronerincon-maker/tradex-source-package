@@ -1,0 +1,13 @@
+node_modules
+.next
+*.tsbuildinfo
+QA.md
+README.md
+
+.env*
+.git
+dist
+
+.backups
+.qa
+docs/voice-qa

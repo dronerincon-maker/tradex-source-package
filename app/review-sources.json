@@ -1,0 +1,23 @@
+{
+  "source": "https://www.tradexlabs.io/reviews",
+  "retrieved": "2026-09-05",
+  "verification": "Excerpts checked against the public website bundle and indexed reviews page. Publisher assertions, not independent review verification.",
+  "reviews": [
+    {
+      "author": "Noah G.",
+      "product": "ORB",
+      "topic": "Personal support"
+    },
+    {
+      "author": "Tim W.",
+      "product": "ORB",
+      "topic": "Clear alerts"
+    },
+    {
+      "author": "Sofia R.",
+      "product": "ORB",
+      "topic": "Responsive support"
+    }
+  ],
+  "treatment": "Short verbatim excerpts; individual experience disclaimer; no imported aggregate star rating, review count, or payout claim."
+}

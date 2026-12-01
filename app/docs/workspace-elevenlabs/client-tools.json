@@ -1,0 +1,165 @@
+[
+  {
+    "name": "ask_prop_oracle",
+    "description": "Ask the TradeX Prop Oracle an evidence-bound question. Use for product, billing, setup, firm-rule and educational questions. Returns a cited answer, its status (supported, limited, abstained, refused), limitations, and citations. Read the direct answer aloud; if status is abstained or refused, say so plainly and do not fill the gap from memory.",
+    "expects_response": true,
+    "parameters": {
+      "type": "object",
+      "required": [
+        "question",
+        "mode"
+      ],
+      "properties": {
+        "question": {
+          "type": "string",
+          "description": "The member's question, restated clearly."
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "CSM",
+            "RULES",
+            "EDUCATION"
+          ],
+          "description": "CSM for product/setup/billing/support, RULES for prop-firm rules, EDUCATION for concepts."
+        },
+        "firm_slug": {
+          "type": "string",
+          "description": "Optional firm slug when the question is about a specific firm's rules."
+        }
+      }
+    }
+  },
+  {
+    "name": "open_workspace_view",
+    "description": "Navigate the member's workspace to a view: overview, trade-journal, playbooks, risk-simulator, psychology, prop-oracle, accounts, firm-rules, learn, evidence-bench, backtest-bench, settings.",
+    "expects_response": false,
+    "parameters": {
+      "type": "object",
+      "required": [
+        "view"
+      ],
+      "properties": {
+        "view": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  {
+    "name": "get_workspace_summary",
+    "description": "Read a short, non-sensitive summary of the member's workspace: number of journal trades, plan adherence, configured risk per trade, preparation checklist progress. Use it to ground process coaching. Contains no account credentials.",
+    "expects_response": true,
+    "parameters": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  {
+    "name": "log_journal_note",
+    "description": "Append a short note to the member's session focus in the workspace. Only after the member asks you to write it down.",
+    "expects_response": true,
+    "parameters": {
+      "type": "object",
+      "required": [
+        "note"
+      ],
+      "properties": {
+        "note": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  {
+    "name": "set_checkin",
+    "description": "Record the member's pre-session check-in: mood (one of Focused, Neutral, Restless, Frustrated) and one process goal. Call only after the member states them and agrees. The member can edit both on the Psychology page.",
+    "expects_response": true,
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "mood": {
+          "type": "string",
+          "enum": [
+            "Focused",
+            "Neutral",
+            "Restless",
+            "Frustrated"
+          ]
+        },
+        "focus": {
+          "type": "string",
+          "description": "One process goal for this session, in the member’s words."
+        }
+      }
+    }
+  },
+  {
+    "name": "draft_journal_trade",
+    "description": "Draft a closed trade into the Log-a-trade form for the member to review. Never saves on its own. Collect instrument, direction, setup, net P&L after commissions and slippage, whether the plan was followed, and a short note first.",
+    "expects_response": true,
+    "parameters": {
+      "type": "object",
+      "required": [
+        "symbol",
+        "side",
+        "pnl"
+      ],
+      "properties": {
+        "symbol": {
+          "type": "string"
+        },
+        "side": {
+          "type": "string",
+          "enum": [
+            "Long",
+            "Short"
+          ]
+        },
+        "setup": {
+          "type": "string",
+          "description": "Opening range breakout, Liquidity sweep, or Other / discretionary"
+        },
+        "pnl": {
+          "type": "number",
+          "description": "Net P&L in USD after costs; negative for a loss"
+        },
+        "followed": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string",
+          "description": "YYYY-MM-DD; defaults to today"
+        }
+      }
+    }
+  },
+  {
+    "name": "open_playbook",
+    "description": "Open one of the educational playbooks in the workspace by title so the member can read along while you walk through it.",
+    "expects_response": true,
+    "parameters": {
+      "type": "object",
+      "required": [
+        "title"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  {
+    "name": "list_playbooks",
+    "description": "List the playbooks and their steps. Educational process only; never turn a step into a live trade instruction.",
+    "expects_response": true,
+    "parameters": {
+      "type": "object",
+      "properties": {}
+    }
+  }
+]

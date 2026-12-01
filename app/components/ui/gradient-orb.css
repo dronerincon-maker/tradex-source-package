@@ -1,0 +1,22 @@
+.gradient-orb {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  max-width: 100%;
+  flex-shrink: 0;
+  isolation: isolate;
+  pointer-events: none;
+}
+
+.gradient-orb-fallback {
+  position: absolute;
+  inset: 19%;
+  border-radius: 50%;
+  background: conic-gradient(from 30deg, #3d5aff, #9d00ff, #ff5f1f, #3d5aff);
+  mask-image: radial-gradient(circle, transparent 18%, #000 43%, #0008 59%, transparent 71%);
+  filter: blur(3px);
+  opacity: .8;
+}
+
+.gradient-orb[data-ready='true'] .gradient-orb-fallback { opacity: 0; }
+.gradient-orb canvas { display: block; }

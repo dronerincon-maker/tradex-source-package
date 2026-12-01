@@ -1,0 +1,124 @@
+{
+  "source": "User-supplied TradeXremixmid/lib/backtest-data.ts and backtest-equity.json",
+  "checkedAt": "2026-09-07",
+  "hashes": {
+    "backtest-data.ts": "2e81423459e3e840afc0c52d184256dd90f2ac06c9f4a628808b8b9424d3e9b9",
+    "backtest-equity.json": "17c245a4d469ecc37173fbcdbf0da88fb030e24011ea037de6facb3ed3b02299"
+  },
+  "checks": [
+    {
+      "strategy": "QuantORB 4.1",
+      "basis": "net",
+      "trades": 1862,
+      "firstTrade": "6/1/2020",
+      "lastTrade": "6/29/2026",
+      "endingPnL": 58563.5,
+      "maxClosedTradeDrawdown": 5585.9,
+      "winRate": 49.838882921589686,
+      "profitFactor": 1.2038891906194296,
+      "averageTrade": 31.451933404940924,
+      "status": "passed"
+    },
+    {
+      "strategy": "QuantORB 4.1",
+      "basis": "gross",
+      "trades": 1862,
+      "firstTrade": "6/1/2020",
+      "lastTrade": "6/29/2026",
+      "endingPnL": 67037.5,
+      "maxClosedTradeDrawdown": 5356,
+      "winRate": 51.66487647690655,
+      "profitFactor": 1.2369477698721552,
+      "averageTrade": 36.00295381310419,
+      "status": "passed"
+    },
+    {
+      "strategy": "QuantORB 3.1",
+      "basis": "net",
+      "trades": 2176,
+      "firstTrade": "5/6/2019",
+      "lastTrade": "5/22/2026",
+      "endingPnL": 55636.5,
+      "maxClosedTradeDrawdown": 21070.4,
+      "winRate": 79.77941176470588,
+      "profitFactor": 1.1386534171719254,
+      "averageTrade": 25.568244485294116,
+      "status": "passed"
+    },
+    {
+      "strategy": "QuantORB 3.1",
+      "basis": "gross",
+      "trades": 2176,
+      "firstTrade": "5/6/2019",
+      "lastTrade": "5/22/2026",
+      "endingPnL": 103678.5,
+      "maxClosedTradeDrawdown": 14094,
+      "winRate": 79.91727941176471,
+      "profitFactor": 1.2650986719305333,
+      "averageTrade": 47.646369485294116,
+      "status": "passed"
+    },
+    {
+      "strategy": "Quant Pivots I",
+      "basis": "net",
+      "trades": 978,
+      "firstTrade": "5/26/2020",
+      "lastTrade": "6/18/2026",
+      "endingPnL": 39009.8,
+      "maxClosedTradeDrawdown": 4907.4,
+      "winRate": 28.52760736196319,
+      "profitFactor": 1.339424619678898,
+      "averageTrade": 39.88732106339469,
+      "status": "passed"
+    },
+    {
+      "strategy": "Quant Pivots I",
+      "basis": "gross",
+      "trades": 978,
+      "firstTrade": "5/26/2020",
+      "lastTrade": "6/18/2026",
+      "endingPnL": 46055,
+      "maxClosedTradeDrawdown": 4317,
+      "winRate": 28.52760736196319,
+      "profitFactor": 1.4188893588186875,
+      "averageTrade": 47.09100204498978,
+      "status": "passed"
+    },
+    {
+      "strategy": "Quant Pivots II",
+      "basis": "net",
+      "trades": 1959,
+      "firstTrade": "5/26/2020",
+      "lastTrade": "6/18/2026",
+      "endingPnL": 83560.6,
+      "maxClosedTradeDrawdown": 6619.5,
+      "winRate": 31.393568147013784,
+      "profitFactor": 1.3751191317912976,
+      "averageTrade": 42.654721796835126,
+      "status": "passed"
+    },
+    {
+      "strategy": "Quant Pivots II",
+      "basis": "gross",
+      "trades": 1959,
+      "firstTrade": "5/26/2020",
+      "lastTrade": "6/18/2026",
+      "endingPnL": 94734.5,
+      "maxClosedTradeDrawdown": 5993,
+      "winRate": 31.444614599285348,
+      "profitFactor": 1.4407270511117676,
+      "averageTrade": 48.35860132720776,
+      "status": "passed"
+    }
+  ],
+  "commissionReconciliation": "All four paired net/gross totals reconcile; all paired exit dates match.",
+  "limits": [
+    "Internal consistency only. Original platform exports not independently verified.",
+    "Slippage, initial capital, sizing and fill settings not supplied.",
+    "Closed-trade drawdown from a zero origin, not intratrade drawdown.",
+    "Sharpe and profit-per-month are source-reported; calculation conventions not supplied.",
+    "Founder Pro installed version mapping not confirmed.",
+    "Skool Run excluded from this ORB/PIVOTS presentation.",
+    "Hypothetical results are not live results or predictions."
+  ]
+}

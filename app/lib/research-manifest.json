@@ -1,0 +1,14 @@
+{
+  "methodVersion": "stationary-bootstrap-v1",
+  "sourceHashes": {
+    "backtest-data.ts": "2e81423459e3e840afc0c52d184256dd90f2ac06c9f4a628808b8b9424d3e9b9",
+    "backtest-equity.json": "17c245a4d469ecc37173fbcdbf0da88fb030e24011ea037de6facb3ed3b02299"
+  },
+  "implementationSHA256": "32b302c85737f799b6987123a6725680b2dd551ba8fc87c054d53df0ed7fa008",
+  "lockfileSHA256": "7d267a323bd850526c372d8a36fbf5ad29e4f2ef1a4e60133ee41b3574416687",
+  "libraries": {
+    "d3-scale": "^4.0.2",
+    "d3-shape": "^3.2.0",
+    "papaparse": "^5.7.0"
+  }
+}

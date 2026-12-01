@@ -1,0 +1,21 @@
+#setup .horizontal-panel{grid-template-columns:.8fr 1.2fr;gap:4%}
+#setup .horizontal-title{font-size:clamp(36px,4vw,64px)}
+.proof-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:100%;align-items:start}
+.proof-item{min-width:0}
+.proof-image-button{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:clamp(260px,43svh,460px);padding:10px;border:1px solid var(--border);border-radius:12px;background:#090b10;overflow:hidden;cursor:zoom-in}
+.proof-original{display:block;max-width:100%;width:100%;height:100%;overflow:hidden}
+.proof-expand{position:absolute;right:9px;bottom:9px;width:30px;height:30px;display:grid;place-items:center;border:1px solid #ffffff30;border-radius:50%;color:#e4edf6;background:#101620d9}
+#setup .proof-item figcaption{font-family:inherit;margin-top:13px;font-size:10px;line-height:1.5;max-width:none}
+.proof-item figcaption strong{display:block;color:var(--foreground);font-size:12px;font-weight:500;margin-bottom:5px}
+.proof-item figcaption span{display:block;color:var(--muted)}
+.proof-image-button:focus-visible{outline:2px solid var(--foreground);outline-offset:4px}
+.proof-dialog{width:min(94vw,1000px);max-height:94svh;padding:22px;border:1px solid #ffffff2c;border-radius:16px;background:#090c12;color:#f2f5f9;overflow:auto}
+.proof-dialog::backdrop{background:#030508df;backdrop-filter:blur(12px)}
+.proof-dialog-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:18px}
+.proof-dialog-heading h3{font-size:18px;letter-spacing:-.025em;font-weight:500}
+.proof-dialog-heading button{display:grid;place-items:center;width:40px;height:40px;border:1px solid #ffffff20;border-radius:50%;flex-shrink:0}
+.proof-dialog>.proof-original{height:auto;max-height:66svh}
+.proof-dialog>p{font-size:12px;color:#a9b7c8;margin:17px 0 12px}
+.proof-dialog>a{display:inline-flex;gap:8px;align-items:center;font-size:12px;color:#d4e5f5;min-height:30px}
+@media(max-width:999px){#setup .horizontal-panel{grid-template-columns:1fr;gap:27px}.proof-image-button{height:clamp(190px,32svh,310px)}#setup .horizontal-title{font-size:clamp(34px,7vw,58px)}}
+@media(max-width:480px){.proof-pair{gap:10px}.proof-image-button{height:210px;padding:5px;border-radius:8px}.proof-item figcaption strong{font-size:11px}#setup .proof-item figcaption{font-size:9px}.proof-dialog{padding:14px}.proof-dialog>.proof-original{height:auto;max-height:59svh}.proof-dialog-heading h3{font-size:16px}}

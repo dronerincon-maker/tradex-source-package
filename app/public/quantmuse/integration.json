@@ -1,0 +1,12 @@
+{
+  "source": "/Users/chase/Projects/QuantMuse/ui",
+  "target": "tradex-project",
+  "mode": "DEMO",
+  "storageScope": "tradex",
+  "files": {
+    "index.html": "4265041245aa650bc3762ea2db4bf22e280591b5398a1b6627adec87ddb58b6b",
+    "styles.css": "1e9780482a20ed73c40a7feb80ff67c2aee9e5d31069b8e587eacbc8063f8f66",
+    "workspace.js": "7fc0e17289cf6eb01c31b8f638170b1347e3e512c866065d73f0ac8b7c990a56",
+    "app.js": "b8ddbef224f103fd5056a1c1ee69ac7168e9351314507ab65bda3ee09769b334"
+  }
+}

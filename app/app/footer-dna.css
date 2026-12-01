@@ -1,0 +1,41 @@
+[data-txl-asset="05-candlestick-dna"] .txl-identity { min-height: 100svh; width: 100%; background: var(--txl-void); --txl-helix-blue: #4C9EEB; --txl-helix-violet: #886BE8; --txl-helix-pink: #D64DCF; --txl-helix-x: #B7A4F2; display: grid; place-items: center; overflow: hidden; }
+[data-txl-asset="05-candlestick-dna"] .txl-identity__stage { position: relative; width: max(100%, 960px); height: max(320px, 33.333vw); max-height: 640px; justify-self: center; overflow: hidden; }
+[data-txl-asset="05-candlestick-dna"] .txl-identity__art { display: block; width: 100%; height: 100%; position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+[data-txl-asset="05-candlestick-dna"] .txl-identity__strand, [data-txl-asset="05-candlestick-dna"] .txl-identity__x { fill: none; stroke-width: 4; stroke-linecap: butt; stroke-linejoin: round; }
+[data-txl-asset="05-candlestick-dna"] .txl-identity__strand--a { stroke: var(--txl-helix-blue); }
+[data-txl-asset="05-candlestick-dna"] .txl-identity__strand--b { stroke: var(--txl-helix-pink); }
+[data-txl-asset="05-candlestick-dna"] .txl-identity__x { stroke: var(--txl-helix-x); stroke-width: 5; }
+[data-txl-asset="05-candlestick-dna"] .txl-identity__word { fill: var(--txl-signal); font-family: 'Geist', Arial, sans-serif; font-size: 36px; font-weight: 500; letter-spacing: -1.5px; }
+[data-txl-asset="05-candlestick-dna"] .txl-identity__particles { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+[data-txl-asset="05-candlestick-dna"] .txl-identity__particles:active { cursor: grabbing; }
+[data-txl-asset="05-candlestick-dna"] .txl-identity__stage[data-particles="ready"] .txl-identity__strand { opacity: 0; }
+[data-txl-asset="05-candlestick-dna"] .txl-identity__stage[data-particles="ready"] .txl-identity__x { opacity: 1; stroke-width: 4.2; }
+[data-txl-asset="05-candlestick-dna"] .txl-identity__stage:not([data-particles="ready"]) .txl-identity__track { animation: txl-footer-dna-horizontal 15s linear infinite; }
+@keyframes txl-footer-dna-horizontal { to { transform: translateX(-600px); } }
+@media (prefers-reduced-motion: reduce) { [data-txl-asset="05-candlestick-dna"] .txl-identity__particles { cursor: default; } [data-txl-asset="05-candlestick-dna"] .txl-identity__track { animation: none !important; } }
+[data-txl-asset="05-candlestick-dna"] .tl-ribbon { position:relative; padding:15px 0 50px; overflow:hidden; }
+[data-txl-asset="05-candlestick-dna"] .tl-ribbon__caption { display:flex; justify-content:center; gap:18px; color:var(--txl-slate); letter-spacing:.18em; font-size:9px; }
+[data-txl-asset="05-candlestick-dna"] .tl-ribbon__caption > :last-child { color:var(--txl-periwinkle); }
+[data-txl-asset="05-candlestick-dna"] .tl-ribbon .txl-identity { min-height:0; }
+[data-txl-asset="05-candlestick-dna"] .tl-ribbon .txl-identity__stage { max-height:440px; }
+
+.footer-dna{--txl-void:var(--void);--txl-signal:var(--signal);--txl-slate:var(--slate);--txl-periwinkle:#c1cdd7;position:relative;margin:0 0 38px;border-bottom:1px solid var(--dark-border)}
+.footer-dna .tl-ribbon{padding:15px 0 0}.footer-dna .tl-ribbon__caption{font-family:'Geist Mono',monospace}
+.footer-dna[data-txl-asset] .txl-identity__stage{width:max(100%,720px);height:260px;max-height:320px}
+.footer-dna-controls{display:flex;justify-content:space-between;align-items:center;padding-bottom:22px;color:var(--slate);font:9px 'Geist Mono',monospace;letter-spacing:.05em}
+.footer-dna-controls button{display:flex;align-items:center;gap:8px;background:transparent;border:1px solid var(--dark-border);border-radius:30px;color:var(--signal);font-size:10px;padding:9px 13px;cursor:pointer}
+.footer-dna[data-motion=paused] .txl-identity__track,.footer-dna .txl-identity__stage[data-paused=true] .txl-identity__track{animation-play-state:paused!important}
+@media(max-width:640px){.footer-dna[data-txl-asset] .txl-identity__stage{height:220px}.footer-dna-controls{font-size:8px}.footer-dna .tl-ribbon__caption{font-size:8px;letter-spacing:.1em}}
+@media(prefers-reduced-motion:reduce){.footer-dna-controls{display:none}}
+
+.dna-interlude{margin:0;padding:44px 8% 18px;background:var(--void);color:var(--signal);border-block:1px solid var(--dark-border);overflow:hidden;scroll-margin-top:30px}
+.dna-intro{text-align:center;margin-bottom:28px}
+.dna-intro .eyebrow{color:var(--slate);font-size:9px;margin-bottom:22px}
+.dna-intro h2{font-size:clamp(28px,3vw,42px);line-height:1.2}
+.dna-interlude[data-txl-asset] .txl-identity__stage{height:210px}
+.dna-interlude .footer-dna-controls{gap:18px;flex-wrap:wrap}
+.dna-interlude .footer-dna-controls>span{flex:1}
+.dna-research-link{display:inline-flex;align-items:center;gap:12px;padding:11px 16px;border:1px solid var(--dark-border);border-radius:30px;font:11px 'Geist',sans-serif;color:var(--signal);white-space:nowrap}
+.dna-research-link:hover{background:#ffffff0b}
+@media(max-width:640px){.dna-interlude{padding:36px 7% 12px}.dna-interlude[data-txl-asset] .txl-identity__stage{height:190px}.dna-intro{margin-bottom:20px}.dna-interlude .footer-dna-controls>span{flex-basis:100%}.dna-research-link{margin-right:auto}}
+@media(prefers-reduced-motion:reduce){.dna-interlude .footer-dna-controls{display:flex}.dna-interlude .footer-dna-controls>button{display:none}}

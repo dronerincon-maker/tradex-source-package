@@ -1,0 +1,21 @@
+.agent-orb {
+  position: relative;
+  width: var(--agent-orb-size, 220px);
+  height: var(--agent-orb-size, 220px);
+  max-width: 100%;
+  flex-shrink: 0;
+  isolation: isolate;
+  pointer-events: none;
+}
+.agent-orb-artwork, .agent-orb-artwork * { pointer-events: none !important; touch-action: pan-y !important; }
+.agent-orb-artwork { width: 100%; height: 100%; }
+.agent-orb-fallback {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #eef7ff 0%, var(--agent-orb-color-1) 28%, var(--agent-orb-color-2) 62%, #121928 100%);
+  box-shadow: inset -15px -20px 32px #08101f66, inset 4px 4px 16px #ffffff66;
+}
+.agent-orb[data-ready='true'] .agent-orb-fallback { opacity: 0; }
+.agent-orb canvas { display: block; }
+.agent-orb[data-state='error'] { filter: saturate(.4); }

@@ -1,0 +1,53 @@
+/* Light workspace. Marketing pages retain their own theme. */
+.tx-app[data-theme="light"] {
+  color-scheme:light;
+  --void:#f6f7fa;--plate:#fff;--plate-alt:#eef1f6;--plate-deep:#fff;
+  --signal:#18212f;--signal-2:#354155;--slate:#526176;--slate-dim:#637085;
+  --peri:#3159b8;--peri-light:#214790;--peri-dark:#244592;--peri-soft:#eaf0fc;--peri-mid:#dbe6fc;
+  --prov-backtested:#7040b0;--prov-tint:#f1eafa;
+  --live:#16834c;--validation:#966414;--build:#3159b8;--roadmap:#637085;--risk:#bc343b;
+  --line:#dbe1ea;--line-soft:#e6eaf0;--line-strong:#b8c4d5;--grid:rgba(70,85,110,.025);
+  --compare:#75849a;--background:#fff;--foreground:#18212f;--card:#fff;--card-foreground:#18212f;
+  --popover:#fff;--popover-foreground:#18212f;--primary:#18212f;--primary-foreground:#fff;
+  --secondary:#eef1f6;--secondary-foreground:#354155;--muted:#eef1f6;--muted-foreground:#526176;
+  --accent:#eaf0fc;--accent-foreground:#244592;--border:#dbe1ea;--input:#c8d1de;--ring:#3159b8;--radius:8px;
+  --destructive:#bc343b;--destructive-foreground:#fff;
+}
+.tx-app .tx-muted{color:var(--slate)}
+.tx-app[data-theme="light"] .tx-topbar{background:rgba(255,255,255,.94);border-bottom:1px solid var(--line-soft)}
+.tx-app[data-theme="light"] .tx-sidebar{background:#fff}
+.tx-app[data-theme="light"] .tx-brand-img{filter:brightness(0) saturate(100%);opacity:.9}
+.tx-app .tx-panel,.tx-app .tx-stat,.tx-app .tx-bench-side{border-radius:8px;border:1px solid var(--line);box-shadow:0 2px 5px rgba(24,33,47,.025)}
+.tx-app .tx-bench-tiles{gap:12px;background:none;border:0}
+.tx-app .tx-tile{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:var(--card);box-shadow:0 2px 5px rgba(24,33,47,.025)}
+.tx-app .tx-tile.lead{background:var(--card)}
+.tx-app[data-theme="light"] .positive{color:#16834c}.tx-app[data-theme="light"] .negative{color:#bc343b}
+.tx-app[data-theme="light"] .tx-badge{color:#16834c;background:#eaf7ef;border-color:#c5e5d1}
+.tx-app[data-theme="light"] .tx-badge.amber{color:#966414;background:#fff7e5;border-color:#ead6a9}
+.tx-app .tx-icon:hover{color:var(--signal)}
+.tx-app .tx-breadcrumb,.tx-app .tx-page-heading p,.tx-app .tx-panel-head p,.tx-app .tx-stat small{color:var(--slate)}
+.tx-app[data-theme="light"] .tx-dna-ribbon{background:#fff;border-bottom:1px solid var(--line-soft)}
+.tx-app .tx-bench-table thead,.tx-app .tx-bench-table th{background:var(--plate-alt)}
+.tx-app[data-theme="light"] .tx-tip{background:#fff;color:var(--signal);box-shadow:0 8px 24px #18212f18}
+.tx-app .tx-export-tabs{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-start;height:auto}
+.tx-app .tx-export-tabs button{font-size:11px}
+.tx-app .tx-coach-icon{color:white}
+.tx-app[data-theme="light"] .tx-button.primary{color:#fff;background:var(--signal)}
+.ui-border-beam{pointer-events:none;position:absolute;inset:0;border-radius:inherit;border:calc(var(--border-width)*1px) solid transparent;mask:linear-gradient(transparent,transparent),linear-gradient(white,white);mask-clip:padding-box,border-box;mask-composite:intersect}
+.ui-border-beam::after{content:'';position:absolute;aspect-ratio:1;width:calc(var(--size)*1px);background:linear-gradient(to left,var(--color-from),var(--color-to),transparent);offset-anchor:calc(var(--anchor)*1%) 50%;offset-path:rect(0 auto auto 0 round 8px);animation:border-beam var(--duration) linear infinite;animation-delay:var(--delay)}
+@keyframes border-beam{to{offset-distance:100%}}
+@media(prefers-reduced-motion:reduce){.ui-border-beam::after{animation:none;offset-distance:25%}}
+
+/* The control stays visible in the compact mobile topbar. */
+.tx-theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:44px;min-height:36px;padding:7px 11px;border:1px solid var(--line);border-radius:999px;background:var(--plate);color:var(--signal);font-size:11px;flex-shrink:0}
+.tx-theme-toggle:hover{background:var(--plate-alt)}
+.tx-app[data-theme="dark"]{color-scheme:dark;--background:#08090d;--foreground:#f2f4f8;--card:#0b0d12;--card-foreground:#f2f4f8;--popover:#10131a;--popover-foreground:#f2f4f8;--primary:#f2f4f8;--primary-foreground:#08090d;--secondary:#10131a;--secondary-foreground:#c3ccda;--muted:#10131a;--muted-foreground:#8493a8;--accent:#192338;--accent-foreground:#a9c4ff;--border:#283142;--input:#344158;--ring:#a9c4ff;--destructive:#e5484d;--destructive-foreground:#fff;--radius:8px}
+@media(max-width:640px){.tx-theme-toggle{min-height:40px;padding:7px 9px}.tx-theme-toggle span{display:none}}
+@media(max-width:640px){.tx-topbar>div:first-child{min-width:0;flex:1}.tx-topbar>div:last-child{flex-shrink:0}.tx-topbar{gap:10px}.tx-breadcrumb{min-width:0}.tx-breadcrumb strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tx-menu{flex-shrink:0}}
+/* Two clear routes into strategy research, independent of setup progress. */
+.tx-start-paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.tx-start-paths button{display:flex;align-items:center;gap:14px;padding:18px;text-align:left;border:1px solid var(--line);border-radius:8px;background:var(--plate);color:var(--signal)}
+.tx-start-paths button:hover{background:var(--plate-alt);border-color:var(--line-strong)}.tx-start-paths button>svg:first-child{color:var(--peri);flex-shrink:0}.tx-start-paths button>svg:last-child{margin-left:auto;flex-shrink:0}.tx-start-paths strong{display:block;font-size:12px;font-weight:500}.tx-start-paths small{display:block;color:var(--slate);font-size:10px;margin-top:5px}
+.tx-setup-preview{padding:14px;border:1px solid var(--line);background:var(--plate-alt);border-radius:6px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.tx-setup-preview span{display:block;font-size:10px;color:var(--slate)}.tx-setup-preview strong{display:block;font:500 17px var(--font-mono);margin-top:4px}.tx-setup-preview p{grid-column:1/-1;margin:0!important;font-size:11px!important}
+#workspace-heading:focus,#setup-step-heading:focus{outline:none}
+@media(max-width:640px){.tx-start-paths{grid-template-columns:1fr}.tx-start-paths button{padding:15px}}

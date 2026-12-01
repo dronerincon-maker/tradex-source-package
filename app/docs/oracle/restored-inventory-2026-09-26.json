@@ -1,0 +1,2775 @@
+{
+  "extensions": [
+    {
+      "name": "plpgsql",
+      "schema": "pg_catalog",
+      "version": "1.0"
+    },
+    {
+      "name": "pg_stat_statements",
+      "schema": "extensions",
+      "version": "1.11"
+    },
+    {
+      "name": "uuid-ossp",
+      "schema": "extensions",
+      "version": "1.1"
+    },
+    {
+      "name": "pgcrypto",
+      "schema": "extensions",
+      "version": "1.3"
+    },
+    {
+      "name": "supabase_vault",
+      "schema": "vault",
+      "version": "0.3.1"
+    },
+    {
+      "name": "vector",
+      "schema": "extensions",
+      "version": "0.8.2"
+    },
+    {
+      "name": "pg_trgm",
+      "schema": "extensions",
+      "version": "1.6"
+    }
+  ],
+  "app_columns": [
+    {
+      "data_type": "uuid",
+      "table_name": "account_snapshots",
+      "column_name": "id",
+      "column_default": "gen_random_uuid()"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "account_snapshots",
+      "column_name": "account_id",
+      "column_default": null
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "account_snapshots",
+      "column_name": "tenant_id",
+      "column_default": null
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "account_snapshots",
+      "column_name": "captured_at",
+      "column_default": null
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "account_snapshots",
+      "column_name": "received_at",
+      "column_default": "timezone('utc'::text, now())"
+    },
+    {
+      "data_type": "text",
+      "table_name": "account_snapshots",
+      "column_name": "source_type",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "account_snapshots",
+      "column_name": "source_reference",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "account_snapshots",
+      "column_name": "source_sha256",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "account_snapshots",
+      "column_name": "currency",
+      "column_default": null
+    },
+    {
+      "data_type": "numeric",
+      "table_name": "account_snapshots",
+      "column_name": "balance",
+      "column_default": null
+    },
+    {
+      "data_type": "numeric",
+      "table_name": "account_snapshots",
+      "column_name": "equity",
+      "column_default": null
+    },
+    {
+      "data_type": "numeric",
+      "table_name": "account_snapshots",
+      "column_name": "daily_pnl",
+      "column_default": null
+    },
+    {
+      "data_type": "numeric",
+      "table_name": "account_snapshots",
+      "column_name": "trailing_drawdown_level",
+      "column_default": null
+    },
+    {
+      "data_type": "integer",
+      "table_name": "account_snapshots",
+      "column_name": "open_positions_count",
+      "column_default": null
+    },
+    {
+      "data_type": "jsonb",
+      "table_name": "account_snapshots",
+      "column_name": "values",
+      "column_default": "'{}'::jsonb"
+    },
+    {
+      "data_type": "boolean",
+      "table_name": "account_snapshots",
+      "column_name": "synthetic",
+      "column_default": "false"
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "account_snapshots",
+      "column_name": "created_at",
+      "column_default": "timezone('utc'::text, now())"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "accounts",
+      "column_name": "id",
+      "column_default": "gen_random_uuid()"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "accounts",
+      "column_name": "tenant_id",
+      "column_default": null
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "accounts",
+      "column_name": "owner_user_id",
+      "column_default": null
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "accounts",
+      "column_name": "firm_id",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "accounts",
+      "column_name": "external_reference_hash",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "accounts",
+      "column_name": "account_type",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "accounts",
+      "column_name": "phase",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "accounts",
+      "column_name": "status",
+      "column_default": "'active'::text"
+    },
+    {
+      "data_type": "ARRAY",
+      "table_name": "accounts",
+      "column_name": "consent_scope",
+      "column_default": "'{}'::text[]"
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "accounts",
+      "column_name": "created_at",
+      "column_default": "timezone('utc'::text, now())"
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "accounts",
+      "column_name": "updated_at",
+      "column_default": "timezone('utc'::text, now())"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "algorithm_versions",
+      "column_name": "id",
+      "column_default": "gen_random_uuid()"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "algorithm_versions",
+      "column_name": "algorithm_id",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "algorithm_versions",
+      "column_name": "version_label",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "algorithm_versions",
+      "column_name": "status",
+      "column_default": "'pending'::text"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "algorithm_versions",
+      "column_name": "source_version_id",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "algorithm_versions",
+      "column_name": "artifact_sha256",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "algorithm_versions",
+      "column_name": "repository_commit",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "algorithm_versions",
+      "column_name": "build_reference",
+      "column_default": null
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "algorithm_versions",
+      "column_name": "valid_from",
+      "column_default": null
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "algorithm_versions",
+      "column_name": "valid_to",
+      "column_default": null
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "algorithm_versions",
+      "column_name": "approved_by",
+      "column_default": null
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "algorithm_versions",
+      "column_name": "approved_at",
+      "column_default": null
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "algorithm_versions",
+      "column_name": "created_at",
+      "column_default": "timezone('utc'::text, now())"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "algorithms",
+      "column_name": "id",
+      "column_default": "gen_random_uuid()"
+    },
+    {
+      "data_type": "text",
+      "table_name": "algorithms",
+      "column_name": "slug",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "algorithms",
+      "column_name": "name",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "algorithms",
+      "column_name": "status",
+      "column_default": "'unverified_candidate'::text"
+    },
+    {
+      "data_type": "boolean",
+      "table_name": "algorithms",
+      "column_name": "customer_visible",
+      "column_default": "false"
+    },
+    {
+      "data_type": "ARRAY",
+      "table_name": "algorithms",
+      "column_name": "instrument_scope",
+      "column_default": "'{}'::text[]"
+    },
+    {
+      "data_type": "text",
+      "table_name": "algorithms",
+      "column_name": "description",
+      "column_default": null
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "algorithms",
+      "column_name": "owner_user_id",
+      "column_default": null
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "algorithms",
+      "column_name": "created_at",
+      "column_default": "timezone('utc'::text, now())"
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "algorithms",
+      "column_name": "updated_at",
+      "column_default": "timezone('utc'::text, now())"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "answer_calculations",
+      "column_name": "id",
+      "column_default": "gen_random_uuid()"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "answer_calculations",
+      "column_name": "answer_id",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "answer_calculations",
+      "column_name": "calculator_name",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "answer_calculations",
+      "column_name": "calculator_version",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "answer_calculations",
+      "column_name": "formula",
+      "column_default": null
+    },
+    {
+      "data_type": "jsonb",
+      "table_name": "answer_calculations",
+      "column_name": "inputs",
+      "column_default": null
+    },
+    {
+      "data_type": "jsonb",
+      "table_name": "answer_calculations",
+      "column_name": "result",
+      "column_default": null
+    },
+    {
+      "data_type": "ARRAY",
+      "table_name": "answer_calculations",
+      "column_name": "input_source_ids",
+      "column_default": "'{}'::uuid[]"
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "answer_calculations",
+      "column_name": "created_at",
+      "column_default": "timezone('utc'::text, now())"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "answer_citations",
+      "column_name": "id",
+      "column_default": "gen_random_uuid()"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "answer_citations",
+      "column_name": "answer_id",
+      "column_default": null
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "answer_citations",
+      "column_name": "source_chunk_id",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "answer_citations",
+      "column_name": "citation_id",
+      "column_default": null
+    },
+    {
+      "data_type": "ARRAY",
+      "table_name": "answer_citations",
+      "column_name": "claim_indexes",
+      "column_default": "'{}'::integer[]"
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "answer_citations",
+      "column_name": "created_at",
+      "column_default": "timezone('utc'::text, now())"
+    },
+    {
+      "data_type": "bigint",
+      "table_name": "audit_events",
+      "column_name": "id",
+      "column_default": null
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "audit_events",
+      "column_name": "occurred_at",
+      "column_default": "timezone('utc'::text, now())"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "audit_events",
+      "column_name": "trace_id",
+      "column_default": null
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "audit_events",
+      "column_name": "tenant_id",
+      "column_default": null
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "audit_events",
+      "column_name": "actor_user_id",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "audit_events",
+      "column_name": "actor_type",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "audit_events",
+      "column_name": "event_type",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "audit_events",
+      "column_name": "subject_type",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "audit_events",
+      "column_name": "subject_id",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "audit_events",
+      "column_name": "request_sha256",
+      "column_default": null
+    },
+    {
+      "data_type": "jsonb",
+      "table_name": "audit_events",
+      "column_name": "event_data",
+      "column_default": "'{}'::jsonb"
+    },
+    {
+      "data_type": "text",
+      "table_name": "audit_events",
+      "column_name": "previous_event_hash",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "audit_events",
+      "column_name": "event_hash",
+      "column_default": null
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "conversations",
+      "column_name": "id",
+      "column_default": "gen_random_uuid()"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "conversations",
+      "column_name": "tenant_id",
+      "column_default": null
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "conversations",
+      "column_name": "user_id",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "conversations",
+      "column_name": "title",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "conversations",
+      "column_name": "status",
+      "column_default": "'active'::text"
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "conversations",
+      "column_name": "created_at",
+      "column_default": "timezone('utc'::text, now())"
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "conversations",
+      "column_name": "updated_at",
+      "column_default": "timezone('utc'::text, now())"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "entitlements",
+      "column_name": "id",
+      "column_default": "gen_random_uuid()"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "entitlements",
+      "column_name": "tenant_id",
+      "column_default": null
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "entitlements",
+      "column_name": "user_id",
+      "column_default": null
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "entitlements",
+      "column_name": "offer_id",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "entitlements",
+      "column_name": "status",
+      "column_default": null
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "entitlements",
+      "column_name": "starts_at",
+      "column_default": null
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "entitlements",
+      "column_name": "ends_at",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "entitlements",
+      "column_name": "external_reference",
+      "column_default": null
+    },
+    {
+      "data_type": "jsonb",
+      "table_name": "entitlements",
+      "column_name": "metadata",
+      "column_default": "'{}'::jsonb"
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "entitlements",
+      "column_name": "created_at",
+      "column_default": "timezone('utc'::text, now())"
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "entitlements",
+      "column_name": "updated_at",
+      "column_default": "timezone('utc'::text, now())"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "eval_cases",
+      "column_name": "id",
+      "column_default": "gen_random_uuid()"
+    },
+    {
+      "data_type": "text",
+      "table_name": "eval_cases",
+      "column_name": "case_key",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "eval_cases",
+      "column_name": "category",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "eval_cases",
+      "column_name": "mode",
+      "column_default": null
+    },
+    {
+      "data_type": "jsonb",
+      "table_name": "eval_cases",
+      "column_name": "input",
+      "column_default": null
+    },
+    {
+      "data_type": "jsonb",
+      "table_name": "eval_cases",
+      "column_name": "expected",
+      "column_default": null
+    },
+    {
+      "data_type": "boolean",
+      "table_name": "eval_cases",
+      "column_name": "critical",
+      "column_default": "false"
+    },
+    {
+      "data_type": "boolean",
+      "table_name": "eval_cases",
+      "column_name": "active",
+      "column_default": "true"
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "eval_cases",
+      "column_name": "created_at",
+      "column_default": "timezone('utc'::text, now())"
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "eval_cases",
+      "column_name": "updated_at",
+      "column_default": "timezone('utc'::text, now())"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "eval_results",
+      "column_name": "id",
+      "column_default": "gen_random_uuid()"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "eval_results",
+      "column_name": "eval_run_id",
+      "column_default": null
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "eval_results",
+      "column_name": "eval_case_id",
+      "column_default": null
+    },
+    {
+      "data_type": "boolean",
+      "table_name": "eval_results",
+      "column_name": "passed",
+      "column_default": null
+    },
+    {
+      "data_type": "numeric",
+      "table_name": "eval_results",
+      "column_name": "score",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "eval_results",
+      "column_name": "grader_version",
+      "column_default": null
+    },
+    {
+      "data_type": "jsonb",
+      "table_name": "eval_results",
+      "column_name": "output",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "eval_results",
+      "column_name": "failure_reason",
+      "column_default": null
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "eval_results",
+      "column_name": "created_at",
+      "column_default": "timezone('utc'::text, now())"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "eval_runs",
+      "column_name": "id",
+      "column_default": "gen_random_uuid()"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "eval_runs",
+      "column_name": "release_id",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "eval_runs",
+      "column_name": "status",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "eval_runs",
+      "column_name": "suite_version",
+      "column_default": null
+    },
+    {
+      "data_type": "integer",
+      "table_name": "eval_runs",
+      "column_name": "total_cases",
+      "column_default": "0"
+    },
+    {
+      "data_type": "integer",
+      "table_name": "eval_runs",
+      "column_name": "passed_cases",
+      "column_default": "0"
+    },
+    {
+      "data_type": "integer",
+      "table_name": "eval_runs",
+      "column_name": "failed_cases",
+      "column_default": "0"
+    },
+    {
+      "data_type": "integer",
+      "table_name": "eval_runs",
+      "column_name": "critical_failures",
+      "column_default": "0"
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "eval_runs",
+      "column_name": "started_at",
+      "column_default": null
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "eval_runs",
+      "column_name": "finished_at",
+      "column_default": null
+    },
+    {
+      "data_type": "jsonb",
+      "table_name": "eval_runs",
+      "column_name": "summary",
+      "column_default": "'{}'::jsonb"
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "eval_runs",
+      "column_name": "created_at",
+      "column_default": "timezone('utc'::text, now())"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "evidence_metrics",
+      "column_name": "id",
+      "column_default": "gen_random_uuid()"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "evidence_metrics",
+      "column_name": "evidence_package_id",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "evidence_metrics",
+      "column_name": "metric_key",
+      "column_default": null
+    },
+    {
+      "data_type": "numeric",
+      "table_name": "evidence_metrics",
+      "column_name": "metric_value",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "evidence_metrics",
+      "column_name": "unit",
+      "column_default": null
+    },
+    {
+      "data_type": "integer",
+      "table_name": "evidence_metrics",
+      "column_name": "sample_size",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "evidence_metrics",
+      "column_name": "calculation_method",
+      "column_default": null
+    },
+    {
+      "data_type": "numeric",
+      "table_name": "evidence_metrics",
+      "column_name": "confidence_interval_low",
+      "column_default": null
+    },
+    {
+      "data_type": "numeric",
+      "table_name": "evidence_metrics",
+      "column_name": "confidence_interval_high",
+      "column_default": null
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "evidence_metrics",
+      "column_name": "created_at",
+      "column_default": "timezone('utc'::text, now())"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "evidence_packages",
+      "column_name": "id",
+      "column_default": "gen_random_uuid()"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "evidence_packages",
+      "column_name": "algorithm_version_id",
+      "column_default": null
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "evidence_packages",
+      "column_name": "source_version_id",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "evidence_packages",
+      "column_name": "package_version",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "evidence_packages",
+      "column_name": "status",
+      "column_default": "'pending'::text"
+    },
+    {
+      "data_type": "text",
+      "table_name": "evidence_packages",
+      "column_name": "package_sha256",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "evidence_packages",
+      "column_name": "data_vendor",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "evidence_packages",
+      "column_name": "dataset_name",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "evidence_packages",
+      "column_name": "dataset_version",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "evidence_packages",
+      "column_name": "dataset_sha256",
+      "column_default": null
+    },
+    {
+      "data_type": "date",
+      "table_name": "evidence_packages",
+      "column_name": "period_start",
+      "column_default": null
+    },
+    {
+      "data_type": "date",
+      "table_name": "evidence_packages",
+      "column_name": "period_end",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "evidence_packages",
+      "column_name": "timezone",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "evidence_packages",
+      "column_name": "session_definition",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "evidence_packages",
+      "column_name": "commission_model",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "evidence_packages",
+      "column_name": "slippage_model",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "evidence_packages",
+      "column_name": "fill_model",
+      "column_default": null
+    },
+    {
+      "data_type": "jsonb",
+      "table_name": "evidence_packages",
+      "column_name": "parameter_manifest",
+      "column_default": null
+    },
+    {
+      "data_type": "jsonb",
+      "table_name": "evidence_packages",
+      "column_name": "exclusions",
+      "column_default": "'[]'::jsonb"
+    },
+    {
+      "data_type": "ARRAY",
+      "table_name": "evidence_packages",
+      "column_name": "limitations",
+      "column_default": null
+    },
+    {
+      "data_type": "boolean",
+      "table_name": "evidence_packages",
+      "column_name": "synthetic",
+      "column_default": "false"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "evidence_packages",
+      "column_name": "approved_by",
+      "column_default": null
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "evidence_packages",
+      "column_name": "approved_at",
+      "column_default": null
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "evidence_packages",
+      "column_name": "created_at",
+      "column_default": "timezone('utc'::text, now())"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "feature_flags",
+      "column_name": "id",
+      "column_default": "gen_random_uuid()"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "feature_flags",
+      "column_name": "tenant_id",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "feature_flags",
+      "column_name": "key",
+      "column_default": null
+    },
+    {
+      "data_type": "boolean",
+      "table_name": "feature_flags",
+      "column_name": "enabled",
+      "column_default": "false"
+    },
+    {
+      "data_type": "jsonb",
+      "table_name": "feature_flags",
+      "column_name": "configuration",
+      "column_default": "'{}'::jsonb"
+    },
+    {
+      "data_type": "text",
+      "table_name": "feature_flags",
+      "column_name": "reason",
+      "column_default": null
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "feature_flags",
+      "column_name": "approved_by",
+      "column_default": null
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "feature_flags",
+      "column_name": "approved_at",
+      "column_default": null
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "feature_flags",
+      "column_name": "created_at",
+      "column_default": "timezone('utc'::text, now())"
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "feature_flags",
+      "column_name": "updated_at",
+      "column_default": "timezone('utc'::text, now())"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "feedback",
+      "column_name": "id",
+      "column_default": "gen_random_uuid()"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "feedback",
+      "column_name": "tenant_id",
+      "column_default": null
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "feedback",
+      "column_name": "answer_id",
+      "column_default": null
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "feedback",
+      "column_name": "user_id",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "feedback",
+      "column_name": "rating",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "feedback",
+      "column_name": "comment",
+      "column_default": null
+    },
+    {
+      "data_type": "boolean",
+      "table_name": "feedback",
+      "column_name": "escalated",
+      "column_default": "false"
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "feedback",
+      "column_name": "created_at",
+      "column_default": "timezone('utc'::text, now())"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "firm_rule_snapshots",
+      "column_name": "id",
+      "column_default": "gen_random_uuid()"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "firm_rule_snapshots",
+      "column_name": "firm_id",
+      "column_default": null
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "firm_rule_snapshots",
+      "column_name": "source_version_id",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "firm_rule_snapshots",
+      "column_name": "account_type",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "firm_rule_snapshots",
+      "column_name": "phase",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "firm_rule_snapshots",
+      "column_name": "status",
+      "column_default": "'pending'::text"
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "firm_rule_snapshots",
+      "column_name": "effective_from",
+      "column_default": null
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "firm_rule_snapshots",
+      "column_name": "effective_to",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "firm_rule_snapshots",
+      "column_name": "timezone",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "firm_rule_snapshots",
+      "column_name": "currency",
+      "column_default": null
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "firm_rule_snapshots",
+      "column_name": "approved_by",
+      "column_default": null
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "firm_rule_snapshots",
+      "column_name": "approved_at",
+      "column_default": null
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "firm_rule_snapshots",
+      "column_name": "created_at",
+      "column_default": "timezone('utc'::text, now())"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "firm_rules",
+      "column_name": "id",
+      "column_default": "gen_random_uuid()"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "firm_rules",
+      "column_name": "snapshot_id",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "firm_rules",
+      "column_name": "rule_key",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "firm_rules",
+      "column_name": "name",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "firm_rules",
+      "column_name": "rule_type",
+      "column_default": null
+    },
+    {
+      "data_type": "numeric",
+      "table_name": "firm_rules",
+      "column_name": "value_numeric",
+      "column_default": null
+    },
+    {
+      "data_type": "numeric",
+      "table_name": "firm_rules",
+      "column_name": "value_numeric_secondary",
+      "column_default": null
+    },
+    {
+      "data_type": "boolean",
+      "table_name": "firm_rules",
+      "column_name": "value_boolean",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "firm_rules",
+      "column_name": "value_text",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "firm_rules",
+      "column_name": "unit",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "firm_rules",
+      "column_name": "window",
+      "column_default": null
+    },
+    {
+      "data_type": "ARRAY",
+      "table_name": "firm_rules",
+      "column_name": "instrument_scope",
+      "column_default": "'{}'::text[]"
+    },
+    {
+      "data_type": "text",
+      "table_name": "firm_rules",
+      "column_name": "locator",
+      "column_default": null
+    },
+    {
+      "data_type": "jsonb",
+      "table_name": "firm_rules",
+      "column_name": "metadata",
+      "column_default": "'{}'::jsonb"
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "firm_rules",
+      "column_name": "created_at",
+      "column_default": "timezone('utc'::text, now())"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "firms",
+      "column_name": "id",
+      "column_default": "gen_random_uuid()"
+    },
+    {
+      "data_type": "text",
+      "table_name": "firms",
+      "column_name": "slug",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "firms",
+      "column_name": "name",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "firms",
+      "column_name": "official_domain",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "firms",
+      "column_name": "status",
+      "column_default": "'pending'::text"
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "firms",
+      "column_name": "created_at",
+      "column_default": "timezone('utc'::text, now())"
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "firms",
+      "column_name": "updated_at",
+      "column_default": "timezone('utc'::text, now())"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "idempotency_records",
+      "column_name": "id",
+      "column_default": "gen_random_uuid()"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "idempotency_records",
+      "column_name": "tenant_id",
+      "column_default": null
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "idempotency_records",
+      "column_name": "user_id",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "idempotency_records",
+      "column_name": "endpoint",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "idempotency_records",
+      "column_name": "idempotency_key",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "idempotency_records",
+      "column_name": "request_sha256",
+      "column_default": null
+    },
+    {
+      "data_type": "integer",
+      "table_name": "idempotency_records",
+      "column_name": "response_status",
+      "column_default": null
+    },
+    {
+      "data_type": "jsonb",
+      "table_name": "idempotency_records",
+      "column_name": "response_body",
+      "column_default": null
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "idempotency_records",
+      "column_name": "expires_at",
+      "column_default": null
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "idempotency_records",
+      "column_name": "created_at",
+      "column_default": "timezone('utc'::text, now())"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "incidents",
+      "column_name": "id",
+      "column_default": "gen_random_uuid()"
+    },
+    {
+      "data_type": "text",
+      "table_name": "incidents",
+      "column_name": "severity",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "incidents",
+      "column_name": "status",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "incidents",
+      "column_name": "category",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "incidents",
+      "column_name": "title",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "incidents",
+      "column_name": "description",
+      "column_default": null
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "incidents",
+      "column_name": "owner_user_id",
+      "column_default": null
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "incidents",
+      "column_name": "source_version_id",
+      "column_default": null
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "incidents",
+      "column_name": "release_id",
+      "column_default": null
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "incidents",
+      "column_name": "detected_at",
+      "column_default": null
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "incidents",
+      "column_name": "mitigated_at",
+      "column_default": null
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "incidents",
+      "column_name": "resolved_at",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "incidents",
+      "column_name": "root_cause",
+      "column_default": null
+    },
+    {
+      "data_type": "jsonb",
+      "table_name": "incidents",
+      "column_name": "corrective_actions",
+      "column_default": "'[]'::jsonb"
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "incidents",
+      "column_name": "created_at",
+      "column_default": "timezone('utc'::text, now())"
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "incidents",
+      "column_name": "updated_at",
+      "column_default": "timezone('utc'::text, now())"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "ingestion_jobs",
+      "column_name": "id",
+      "column_default": "gen_random_uuid()"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "ingestion_jobs",
+      "column_name": "source_version_id",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "ingestion_jobs",
+      "column_name": "status",
+      "column_default": "'queued'::text"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "ingestion_jobs",
+      "column_name": "requested_by",
+      "column_default": null
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "ingestion_jobs",
+      "column_name": "started_at",
+      "column_default": null
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "ingestion_jobs",
+      "column_name": "finished_at",
+      "column_default": null
+    },
+    {
+      "data_type": "integer",
+      "table_name": "ingestion_jobs",
+      "column_name": "chunk_count",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "ingestion_jobs",
+      "column_name": "embedding_model",
+      "column_default": null
+    },
+    {
+      "data_type": "integer",
+      "table_name": "ingestion_jobs",
+      "column_name": "embedding_dimensions",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "ingestion_jobs",
+      "column_name": "parser_version",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "ingestion_jobs",
+      "column_name": "error_code",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "ingestion_jobs",
+      "column_name": "error_message",
+      "column_default": null
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "ingestion_jobs",
+      "column_name": "created_at",
+      "column_default": "timezone('utc'::text, now())"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "oracle_answers",
+      "column_name": "id",
+      "column_default": "gen_random_uuid()"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "oracle_answers",
+      "column_name": "trace_id",
+      "column_default": null
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "oracle_answers",
+      "column_name": "tenant_id",
+      "column_default": null
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "oracle_answers",
+      "column_name": "user_id",
+      "column_default": null
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "oracle_answers",
+      "column_name": "conversation_id",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "oracle_answers",
+      "column_name": "mode",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "oracle_answers",
+      "column_name": "question",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "oracle_answers",
+      "column_name": "question_sha256",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "oracle_answers",
+      "column_name": "status",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "oracle_answers",
+      "column_name": "answer_text",
+      "column_default": null
+    },
+    {
+      "data_type": "jsonb",
+      "table_name": "oracle_answers",
+      "column_name": "structured_answer",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "oracle_answers",
+      "column_name": "model_provider",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "oracle_answers",
+      "column_name": "model_name",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "oracle_answers",
+      "column_name": "model_request_id",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "oracle_answers",
+      "column_name": "prompt_version",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "oracle_answers",
+      "column_name": "retrieval_version",
+      "column_default": null
+    },
+    {
+      "data_type": "integer",
+      "table_name": "oracle_answers",
+      "column_name": "latency_ms",
+      "column_default": null
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "oracle_answers",
+      "column_name": "created_at",
+      "column_default": "timezone('utc'::text, now())"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "product_features",
+      "column_name": "id",
+      "column_default": "gen_random_uuid()"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "product_features",
+      "column_name": "offer_id",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "product_features",
+      "column_name": "slug",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "product_features",
+      "column_name": "name",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "product_features",
+      "column_name": "status",
+      "column_default": null
+    },
+    {
+      "data_type": "boolean",
+      "table_name": "product_features",
+      "column_name": "customer_visible",
+      "column_default": "false"
+    },
+    {
+      "data_type": "text",
+      "table_name": "product_features",
+      "column_name": "description",
+      "column_default": null
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "product_features",
+      "column_name": "source_version_id",
+      "column_default": null
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "product_features",
+      "column_name": "effective_from",
+      "column_default": null
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "product_features",
+      "column_name": "effective_to",
+      "column_default": null
+    },
+    {
+      "data_type": "jsonb",
+      "table_name": "product_features",
+      "column_name": "metadata",
+      "column_default": "'{}'::jsonb"
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "product_features",
+      "column_name": "created_at",
+      "column_default": "timezone('utc'::text, now())"
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "product_features",
+      "column_name": "updated_at",
+      "column_default": "timezone('utc'::text, now())"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "product_offers",
+      "column_name": "id",
+      "column_default": "gen_random_uuid()"
+    },
+    {
+      "data_type": "text",
+      "table_name": "product_offers",
+      "column_name": "slug",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "product_offers",
+      "column_name": "name",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "product_offers",
+      "column_name": "status",
+      "column_default": "'draft'::text"
+    },
+    {
+      "data_type": "boolean",
+      "table_name": "product_offers",
+      "column_name": "customer_visible",
+      "column_default": "false"
+    },
+    {
+      "data_type": "text",
+      "table_name": "product_offers",
+      "column_name": "billing_currency",
+      "column_default": null
+    },
+    {
+      "data_type": "numeric",
+      "table_name": "product_offers",
+      "column_name": "monthly_display_amount",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "product_offers",
+      "column_name": "billing_interval",
+      "column_default": null
+    },
+    {
+      "data_type": "numeric",
+      "table_name": "product_offers",
+      "column_name": "billed_amount",
+      "column_default": null
+    },
+    {
+      "data_type": "numeric",
+      "table_name": "product_offers",
+      "column_name": "pif_amount",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "product_offers",
+      "column_name": "pif_method_policy",
+      "column_default": null
+    },
+    {
+      "data_type": "integer",
+      "table_name": "product_offers",
+      "column_name": "seat_cap",
+      "column_default": null
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "product_offers",
+      "column_name": "effective_from",
+      "column_default": null
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "product_offers",
+      "column_name": "effective_to",
+      "column_default": null
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "product_offers",
+      "column_name": "source_version_id",
+      "column_default": null
+    },
+    {
+      "data_type": "jsonb",
+      "table_name": "product_offers",
+      "column_name": "metadata",
+      "column_default": "'{}'::jsonb"
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "product_offers",
+      "column_name": "created_at",
+      "column_default": "timezone('utc'::text, now())"
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "product_offers",
+      "column_name": "updated_at",
+      "column_default": "timezone('utc'::text, now())"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "profiles",
+      "column_name": "user_id",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "profiles",
+      "column_name": "display_name",
+      "column_default": null
+    },
+    {
+      "data_type": "boolean",
+      "table_name": "profiles",
+      "column_name": "corporate_email",
+      "column_default": "false"
+    },
+    {
+      "data_type": "text",
+      "table_name": "profiles",
+      "column_name": "timezone",
+      "column_default": "'UTC'::text"
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "profiles",
+      "column_name": "created_at",
+      "column_default": "timezone('utc'::text, now())"
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "profiles",
+      "column_name": "updated_at",
+      "column_default": "timezone('utc'::text, now())"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "releases",
+      "column_name": "id",
+      "column_default": "gen_random_uuid()"
+    },
+    {
+      "data_type": "text",
+      "table_name": "releases",
+      "column_name": "version",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "releases",
+      "column_name": "environment",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "releases",
+      "column_name": "status",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "releases",
+      "column_name": "application_commit",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "releases",
+      "column_name": "prompt_version",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "releases",
+      "column_name": "retrieval_version",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "releases",
+      "column_name": "model_name",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "releases",
+      "column_name": "embedding_model",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "releases",
+      "column_name": "source_manifest_sha256",
+      "column_default": null
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "releases",
+      "column_name": "approved_by_product",
+      "column_default": null
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "releases",
+      "column_name": "approved_by_engineering",
+      "column_default": null
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "releases",
+      "column_name": "approved_by_compliance",
+      "column_default": null
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "releases",
+      "column_name": "approved_by_support",
+      "column_default": null
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "releases",
+      "column_name": "approved_at",
+      "column_default": null
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "releases",
+      "column_name": "deployed_at",
+      "column_default": null
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "releases",
+      "column_name": "rollback_of_release_id",
+      "column_default": null
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "releases",
+      "column_name": "created_at",
+      "column_default": "timezone('utc'::text, now())"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "source_approvals",
+      "column_name": "id",
+      "column_default": "gen_random_uuid()"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "source_approvals",
+      "column_name": "source_version_id",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "source_approvals",
+      "column_name": "decision",
+      "column_default": null
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "source_approvals",
+      "column_name": "reviewer_user_id",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "source_approvals",
+      "column_name": "review_role",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "source_approvals",
+      "column_name": "rationale",
+      "column_default": null
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "source_approvals",
+      "column_name": "created_at",
+      "column_default": "timezone('utc'::text, now())"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "source_chunks",
+      "column_name": "id",
+      "column_default": "gen_random_uuid()"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "source_chunks",
+      "column_name": "source_version_id",
+      "column_default": null
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "source_chunks",
+      "column_name": "tenant_id",
+      "column_default": null
+    },
+    {
+      "data_type": "integer",
+      "table_name": "source_chunks",
+      "column_name": "chunk_index",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "source_chunks",
+      "column_name": "citation_id",
+      "column_default": null
+    },
+    {
+      "data_type": "ARRAY",
+      "table_name": "source_chunks",
+      "column_name": "heading_path",
+      "column_default": "'{}'::text[]"
+    },
+    {
+      "data_type": "text",
+      "table_name": "source_chunks",
+      "column_name": "locator",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "source_chunks",
+      "column_name": "content",
+      "column_default": null
+    },
+    {
+      "data_type": "integer",
+      "table_name": "source_chunks",
+      "column_name": "token_count",
+      "column_default": null
+    },
+    {
+      "data_type": "jsonb",
+      "table_name": "source_chunks",
+      "column_name": "metadata",
+      "column_default": "'{}'::jsonb"
+    },
+    {
+      "data_type": "text",
+      "table_name": "source_chunks",
+      "column_name": "embedding_model",
+      "column_default": null
+    },
+    {
+      "data_type": "integer",
+      "table_name": "source_chunks",
+      "column_name": "embedding_dimensions",
+      "column_default": null
+    },
+    {
+      "data_type": "USER-DEFINED",
+      "table_name": "source_chunks",
+      "column_name": "embedding",
+      "column_default": null
+    },
+    {
+      "data_type": "tsvector",
+      "table_name": "source_chunks",
+      "column_name": "fts",
+      "column_default": null
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "source_chunks",
+      "column_name": "created_at",
+      "column_default": "timezone('utc'::text, now())"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "source_documents",
+      "column_name": "id",
+      "column_default": "gen_random_uuid()"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "source_documents",
+      "column_name": "tenant_id",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "source_documents",
+      "column_name": "canonical_key",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "source_documents",
+      "column_name": "title",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "source_documents",
+      "column_name": "domain",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "source_documents",
+      "column_name": "authority",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "source_documents",
+      "column_name": "sensitivity",
+      "column_default": null
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "source_documents",
+      "column_name": "owner_user_id",
+      "column_default": null
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "source_documents",
+      "column_name": "created_at",
+      "column_default": "timezone('utc'::text, now())"
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "source_documents",
+      "column_name": "updated_at",
+      "column_default": "timezone('utc'::text, now())"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "source_versions",
+      "column_name": "id",
+      "column_default": "gen_random_uuid()"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "source_versions",
+      "column_name": "document_id",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "source_versions",
+      "column_name": "version_label",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "source_versions",
+      "column_name": "status",
+      "column_default": "'pending'::text"
+    },
+    {
+      "data_type": "text",
+      "table_name": "source_versions",
+      "column_name": "source_url",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "source_versions",
+      "column_name": "storage_bucket",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "source_versions",
+      "column_name": "storage_path",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "source_versions",
+      "column_name": "media_type",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "source_versions",
+      "column_name": "content_sha256",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "source_versions",
+      "column_name": "extracted_text_sha256",
+      "column_default": null
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "source_versions",
+      "column_name": "effective_from",
+      "column_default": null
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "source_versions",
+      "column_name": "effective_to",
+      "column_default": null
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "source_versions",
+      "column_name": "review_by",
+      "column_default": null
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "source_versions",
+      "column_name": "approved_at",
+      "column_default": null
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "source_versions",
+      "column_name": "approved_by",
+      "column_default": null
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "source_versions",
+      "column_name": "supersedes_version_id",
+      "column_default": null
+    },
+    {
+      "data_type": "ARRAY",
+      "table_name": "source_versions",
+      "column_name": "allowed_modes",
+      "column_default": "ARRAY['CSM'::text, 'RULES'::text, 'EDUCATION'::text]"
+    },
+    {
+      "data_type": "boolean",
+      "table_name": "source_versions",
+      "column_name": "customer_visible",
+      "column_default": "false"
+    },
+    {
+      "data_type": "boolean",
+      "table_name": "source_versions",
+      "column_name": "critical",
+      "column_default": "false"
+    },
+    {
+      "data_type": "boolean",
+      "table_name": "source_versions",
+      "column_name": "synthetic",
+      "column_default": "false"
+    },
+    {
+      "data_type": "jsonb",
+      "table_name": "source_versions",
+      "column_name": "metadata",
+      "column_default": "'{}'::jsonb"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "source_versions",
+      "column_name": "created_by",
+      "column_default": null
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "source_versions",
+      "column_name": "created_at",
+      "column_default": "timezone('utc'::text, now())"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "support_actions",
+      "column_name": "id",
+      "column_default": "gen_random_uuid()"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "support_actions",
+      "column_name": "tenant_id",
+      "column_default": null
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "support_actions",
+      "column_name": "requested_by",
+      "column_default": null
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "support_actions",
+      "column_name": "answer_id",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "support_actions",
+      "column_name": "action_type",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "support_actions",
+      "column_name": "status",
+      "column_default": "'pending_confirmation'::text"
+    },
+    {
+      "data_type": "text",
+      "table_name": "support_actions",
+      "column_name": "preview",
+      "column_default": null
+    },
+    {
+      "data_type": "jsonb",
+      "table_name": "support_actions",
+      "column_name": "parameters",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "support_actions",
+      "column_name": "payload_sha256",
+      "column_default": null
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "support_actions",
+      "column_name": "expires_at",
+      "column_default": null
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "support_actions",
+      "column_name": "confirmed_at",
+      "column_default": null
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "support_actions",
+      "column_name": "executed_at",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "support_actions",
+      "column_name": "external_reference",
+      "column_default": null
+    },
+    {
+      "data_type": "jsonb",
+      "table_name": "support_actions",
+      "column_name": "result",
+      "column_default": null
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "support_actions",
+      "column_name": "created_at",
+      "column_default": "timezone('utc'::text, now())"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "tenant_memberships",
+      "column_name": "tenant_id",
+      "column_default": null
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "tenant_memberships",
+      "column_name": "user_id",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "tenant_memberships",
+      "column_name": "role",
+      "column_default": "'member'::text"
+    },
+    {
+      "data_type": "text",
+      "table_name": "tenant_memberships",
+      "column_name": "status",
+      "column_default": "'active'::text"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "tenant_memberships",
+      "column_name": "invited_by",
+      "column_default": null
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "tenant_memberships",
+      "column_name": "joined_at",
+      "column_default": null
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "tenant_memberships",
+      "column_name": "created_at",
+      "column_default": "timezone('utc'::text, now())"
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "tenant_memberships",
+      "column_name": "updated_at",
+      "column_default": "timezone('utc'::text, now())"
+    },
+    {
+      "data_type": "uuid",
+      "table_name": "tenants",
+      "column_name": "id",
+      "column_default": "gen_random_uuid()"
+    },
+    {
+      "data_type": "text",
+      "table_name": "tenants",
+      "column_name": "slug",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "tenants",
+      "column_name": "name",
+      "column_default": null
+    },
+    {
+      "data_type": "text",
+      "table_name": "tenants",
+      "column_name": "status",
+      "column_default": "'active'::text"
+    },
+    {
+      "data_type": "jsonb",
+      "table_name": "tenants",
+      "column_name": "settings",
+      "column_default": "'{}'::jsonb"
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "tenants",
+      "column_name": "created_at",
+      "column_default": "timezone('utc'::text, now())"
+    },
+    {
+      "data_type": "timestamp with time zone",
+      "table_name": "tenants",
+      "column_name": "updated_at",
+      "column_default": "timezone('utc'::text, now())"
+    }
+  ],
+  "auth_user_count": 4,
+  "privileged_functions": [
+    {
+      "function": "rls_auto_enable()",
+      "anon_execute": true,
+      "security_definer": true,
+      "authenticated_execute": true
+    },
+    {
+      "function": "app.set_updated_at()",
+      "anon_execute": true,
+      "security_definer": false,
+      "authenticated_execute": true
+    },
+    {
+      "function": "app.prevent_update_delete()",
+      "anon_execute": true,
+      "security_definer": false,
+      "authenticated_execute": true
+    },
+    {
+      "function": "app.sha256_text(text)",
+      "anon_execute": true,
+      "security_definer": false,
+      "authenticated_execute": true
+    },
+    {
+      "function": "app.current_actor_id()",
+      "anon_execute": true,
+      "security_definer": false,
+      "authenticated_execute": true
+    },
+    {
+      "function": "app.guard_source_version_mutation()",
+      "anon_execute": true,
+      "security_definer": false,
+      "authenticated_execute": true
+    },
+    {
+      "function": "app.build_chunk_fts(text[],text)",
+      "anon_execute": false,
+      "security_definer": false,
+      "authenticated_execute": true
+    },
+    {
+      "function": "app.guard_approved_evidence_mutation()",
+      "anon_execute": true,
+      "security_definer": false,
+      "authenticated_execute": true
+    },
+    {
+      "function": "app.is_tenant_member(uuid)",
+      "anon_execute": false,
+      "security_definer": true,
+      "authenticated_execute": true
+    },
+    {
+      "function": "app.has_tenant_role(uuid,text[])",
+      "anon_execute": false,
+      "security_definer": true,
+      "authenticated_execute": true
+    },
+    {
+      "function": "app.has_any_role(text[])",
+      "anon_execute": false,
+      "security_definer": true,
+      "authenticated_execute": true
+    },
+    {
+      "function": "app.can_manage_sources()",
+      "anon_execute": false,
+      "security_definer": true,
+      "authenticated_execute": true
+    },
+    {
+      "function": "app.can_read_source_version(uuid)",
+      "anon_execute": false,
+      "security_definer": true,
+      "authenticated_execute": true
+    },
+    {
+      "function": "app.get_current_firm_rules(uuid,text,text,text,boolean)",
+      "anon_execute": false,
+      "security_definer": false,
+      "authenticated_execute": true
+    },
+    {
+      "function": "app.distance_to_lower_limit(numeric,numeric,text)",
+      "anon_execute": true,
+      "security_definer": false,
+      "authenticated_execute": true
+    },
+    {
+      "function": "app.distance_to_upper_limit(numeric,numeric,text)",
+      "anon_execute": true,
+      "security_definer": false,
+      "authenticated_execute": true
+    },
+    {
+      "function": "app.append_user_audit_event(uuid,uuid,text,text,text,text,jsonb)",
+      "anon_execute": false,
+      "security_definer": true,
+      "authenticated_execute": true
+    },
+    {
+      "function": "app.sync_source_chunk_tenant()",
+      "anon_execute": true,
+      "security_definer": true,
+      "authenticated_execute": true
+    },
+    {
+      "function": "app.oracle_healthcheck()",
+      "anon_execute": false,
+      "security_definer": true,
+      "authenticated_execute": true
+    },
+    {
+      "function": "app.validate_source_approval()",
+      "anon_execute": true,
+      "security_definer": true,
+      "authenticated_execute": true
+    },
+    {
+      "function": "app.validate_source_version_approval_transition()",
+      "anon_execute": true,
+      "security_definer": true,
+      "authenticated_execute": true
+    },
+    {
+      "function": "app.guard_source_chunk_mutation()",
+      "anon_execute": true,
+      "security_definer": true,
+      "authenticated_execute": true
+    },
+    {
+      "function": "app.sync_account_snapshot_tenant()",
+      "anon_execute": true,
+      "security_definer": true,
+      "authenticated_execute": true
+    },
+    {
+      "function": "app.validate_support_action_transition()",
+      "anon_execute": true,
+      "security_definer": false,
+      "authenticated_execute": true
+    },
+    {
+      "function": "app.validate_release_gate()",
+      "anon_execute": true,
+      "security_definer": true,
+      "authenticated_execute": true
+    },
+    {
+      "function": "app.hybrid_search(uuid,text,vector,text,integer,text,boolean,boolean,double precision,double precision,integer,text)",
+      "anon_execute": false,
+      "security_definer": false,
+      "authenticated_execute": true
+    },
+    {
+      "function": "app.expire_operational_records()",
+      "anon_execute": false,
+      "security_definer": true,
+      "authenticated_execute": false
+    },
+    {
+      "function": "app.persist_oracle_answer(uuid,uuid,uuid,text,text,text,text,jsonb,text,text,text,text,text,integer,text[],jsonb)",
+      "anon_execute": false,
+      "security_definer": true,
+      "authenticated_execute": true
+    },
+    {
+      "function": "app.dev_approve_source_version(uuid,uuid,text)",
+      "anon_execute": false,
+      "security_definer": true,
+      "authenticated_execute": false
+    },
+    {
+      "function": "app.dev_approve_firm_snapshot(uuid,uuid)",
+      "anon_execute": false,
+      "security_definer": true,
+      "authenticated_execute": false
+    },
+    {
+      "function": "app.dev_pending_source_versions()",
+      "anon_execute": false,
+      "security_definer": true,
+      "authenticated_execute": false
+    },
+    {
+      "function": "oracle_healthcheck()",
+      "anon_execute": true,
+      "security_definer": false,
+      "authenticated_execute": true
+    },
+    {
+      "function": "oracle_hybrid_search(uuid,text,vector,text,integer,text,boolean,boolean,double precision,double precision,integer,text)",
+      "anon_execute": false,
+      "security_definer": false,
+      "authenticated_execute": true
+    },
+    {
+      "function": "oracle_current_firm_rules(uuid,text,text,text,boolean)",
+      "anon_execute": false,
+      "security_definer": false,
+      "authenticated_execute": true
+    },
+    {
+      "function": "oracle_persist_answer(uuid,uuid,uuid,text,text,text,text,jsonb,text,text,text,text,text,integer,text[],jsonb)",
+      "anon_execute": false,
+      "security_definer": false,
+      "authenticated_execute": true
+    },
+    {
+      "function": "oracle_append_audit_event(uuid,uuid,text,text,text,text,jsonb)",
+      "anon_execute": false,
+      "security_definer": false,
+      "authenticated_execute": true
+    },
+    {
+      "function": "oracle_submit_feedback(uuid,text,text)",
+      "anon_execute": false,
+      "security_definer": false,
+      "authenticated_execute": true
+    },
+    {
+      "function": "oracle_preview_support_action(uuid,uuid,text,jsonb,text,integer)",
+      "anon_execute": false,
+      "security_definer": false,
+      "authenticated_execute": true
+    },
+    {
+      "function": "oracle_confirm_support_action(uuid,boolean)",
+      "anon_execute": false,
+      "security_definer": false,
+      "authenticated_execute": true
+    },
+    {
+      "function": "app.fnv1a32(text)",
+      "anon_execute": false,
+      "security_definer": false,
+      "authenticated_execute": true
+    },
+    {
+      "function": "oracle_dev_embed(text)",
+      "anon_execute": false,
+      "security_definer": false,
+      "authenticated_execute": true
+    },
+    {
+      "function": "app.dev_hash_embedding(text)",
+      "anon_execute": false,
+      "security_definer": false,
+      "authenticated_execute": true
+    },
+    {
+      "function": "oracle_landing_stats()",
+      "anon_execute": true,
+      "security_definer": true,
+      "authenticated_execute": true
+    }
+  ],
+  "exposed_schema_setting": null
+}

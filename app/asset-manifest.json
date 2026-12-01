@@ -1,0 +1,449 @@
+{
+  "project": "TradeXLabs Midticket",
+  "billing": {
+    "monthlyEquivalentUSD": 399,
+    "annualChargeUSD": 4788,
+    "frequency": "annual",
+    "eligiblePayInFullUSD": 4069.8,
+    "discountPercent": 15,
+    "eligibleMethods": "Crypto or an eligible non-chargeback method"
+  },
+  "assets": [
+    {
+      "name": "01-precision",
+      "provider": "Higgsfield",
+      "model": "GPT Image 2",
+      "id": "c60baf81-c457-4293-a944-91f322a5d286",
+      "status": "completed",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32FelgicECMQPOLtOUjSJMG8uOh/hf_20260905_102434_c60baf81-c457-4293-a944-91f322a5d286.png",
+      "prompt": "Create a premium editorial photograph for TradeXLabs, a quantitative trading systems brand. A coherent five-image art direction: blue-black graphite, brushed titanium, soft periwinkle daylight, architectural negative space, tactile exacting material detail. Photorealistic premium industrial design campaign, restrained Hasselblad photography, extremely considered composition, no neon, no purple, no glow, no money, no people, no charts, no numbers, no text, no logos. Wide 16:9 composition with subject visible in a center square crop. A monumental machined titanium X sculpture standing on a matte charcoal plinth in a silent brutalist research laboratory. Close architectural view, diagonal daylight entering from the upper right, stunning sculptural presence, graphite floor, empty background. The X is solid intersecting precision metal beams, absolutely clean edges.",
+      "original": "public/assets/01-precision.png",
+      "web": "public/assets/01-precision.jpg"
+    },
+    {
+      "name": "05-discipline",
+      "provider": "Higgsfield",
+      "model": "GPT Image 2",
+      "id": "30f9c475-2edb-4068-a236-8bfbf75e2d97",
+      "status": "completed",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32FelgicECMQPOLtOUjSJMG8uOh/hf_20260905_102605_30f9c475-2edb-4068-a236-8bfbf75e2d97.png",
+      "prompt": "Create a premium editorial photograph for TradeXLabs, a quantitative trading systems brand. A coherent five-image art direction: blue-black graphite, brushed titanium, soft periwinkle daylight, architectural negative space, tactile exacting material detail. Photorealistic premium industrial design campaign, restrained Hasselblad photography, extremely considered composition, no neon, no purple, no glow, no money, no people, no charts, no numbers, no text, no logos. Wide 16:9 composition with subject visible in a center square crop. Architectural study of five thick graphite metal plates in perfectly aligned parallel rows with thin periwinkle glass separators, precision industrial sculpture, side-lit on matte black stone, exact rhythm and spacing, minimalist physical metaphor for disciplined systems.",
+      "original": "public/assets/05-discipline.png",
+      "web": "public/assets/05-discipline.jpg"
+    },
+    {
+      "name": "hero-motion",
+      "provider": "Higgsfield",
+      "model": "Seedance 2.0",
+      "id": "bece3c17-fbad-4fd2-b4b7-e10f267db0d3",
+      "status": "completed",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32FelgicECMQPOLtOUjSJMG8uOh/hf_20260905_103346_bece3c17-fbad-4fd2-b4b7-e10f267db0d3.mp4",
+      "prompt": "One continuous 8 second architectural shot of this exact titanium X sculpture in the graphite research laboratory. Ultra slow lateral camera drift. The metal remains rigid and stationary, soft periwinkle daylight shifts over the brushed surface. Keep the composition and negative space. Extreme calm, restrained industrial photography. No text, logos, people, charts, money, glow, cuts, morphing or dramatic zoom. Ambient silence. First and last compositions nearly identical for a subtle website loop.",
+      "original": "public/assets/hero-motion-original.mp4",
+      "web": "public/assets/hero-motion.mp4",
+      "webProcessing": "H.264, yuv420p, CRF 23, audio removed, fast-start MP4"
+    },
+    {
+      "name": "02-windows-desk",
+      "provider": "Higgsfield",
+      "model": "GPT Image 2",
+      "id": "795f3f3e-994c-439f-8a2f-e57033125799",
+      "status": "completed",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32FelgicECMQPOLtOUjSJMG8uOh/hf_20260905_104559_795f3f3e-994c-439f-8a2f-e57033125799.png",
+      "prompt": "Premium TradeXLabs institutional trading workstation photography. A Microsoft Windows 11 PC workstation, never an Apple computer. Graphite black hardware, blue-biased near-black room, brushed aluminum, one soft periwinkle accent, no neon or RGB lighting. Photographically real and specific to quantitative futures trading. Use the attached real TradeXLabs ORB chart demonstration as the screen content: reproduce its black and grey candlesticks, entry / stop / target regions and chart geometry faithfully on the monitor rather than inventing a new chart. No P&L, account balances, returns, performance statistics, fabricated dashboard, generic servers, rotary knobs, currency, or people. A small tasteful TRADEXLABS label on the physical desk. 16:9 cinematic composition, subject central enough for square crops. A striking straight-on shot of a single premium black Windows workstation: an elegant 32 inch thin bezel widescreen monitor on a black metal stand, a compact graphite PC tower beside it, a black mechanical keyboard and mouse, in a dark refined concrete research room. The monitor shows the supplied ORB chart in an ordinary Windows charting application, with a discreet Windows taskbar. Screen is the focal point, generously sized and beautifully legible. Soft daylight from the left.",
+      "referenceSource": "https://www.tradexlabs.io/assets/orb-short-video-Dc9kmc8Y.mp4",
+      "referenceFrameSeconds": 2,
+      "original": "public/assets/02-windows-desk.png",
+      "web": "public/assets/02-windows-desk.jpg",
+      "classification": "Illustrative workstation, source-informed chart; not performance evidence or delivered hardware specification"
+    },
+    {
+      "name": "03-tradex-charts",
+      "provider": "Higgsfield",
+      "model": "GPT Image 2",
+      "id": "6d3b428e-ee43-4484-bf95-2c8346fff6e0",
+      "status": "completed",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32FelgicECMQPOLtOUjSJMG8uOh/hf_20260905_104559_6d3b428e-ee43-4484-bf95-2c8346fff6e0.png",
+      "prompt": "Premium TradeXLabs institutional trading workstation photography. A Microsoft Windows 11 PC workstation, never an Apple computer. Graphite black hardware, blue-biased near-black room, brushed aluminum, one soft periwinkle accent, no neon or RGB lighting. Photographically real and specific to quantitative futures trading. Use the attached real TradeXLabs ORB chart demonstration as the screen content: reproduce its black and grey candlesticks, entry / stop / target regions and chart geometry faithfully on the monitor rather than inventing a new chart. No P&L, account balances, returns, performance statistics, fabricated dashboard, generic servers, rotary knobs, currency, or people. A small tasteful TRADEXLABS label on the physical desk. 16:9 cinematic composition, subject central enough for square crops. Tight three-quarter macro editorial photograph of a large black PC monitor displaying the supplied TradeXLabs ORB chart reference inside a Windows chart application. Fill most of the composition with the screen and chart, retaining the graphite monitor bezel and the edge of a physical keyboard along the bottom. Subtle periwinkle side lighting on the bezel. Faithfully reproduce the reference screen. No added figures or invented metrics.",
+      "referenceSource": "https://www.tradexlabs.io/assets/orb-short-video-Dc9kmc8Y.mp4",
+      "referenceFrameSeconds": 2,
+      "original": "public/assets/03-tradex-charts.png",
+      "web": "public/assets/03-tradex-charts.jpg",
+      "classification": "Illustrative workstation, source-informed chart; not performance evidence or delivered hardware specification"
+    },
+    {
+      "name": "04-windows-operation",
+      "provider": "Higgsfield",
+      "model": "GPT Image 2",
+      "id": "9942a2ad-045b-4a1e-bb1c-a26ac1ee971e",
+      "status": "completed",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32FelgicECMQPOLtOUjSJMG8uOh/hf_20260905_104559_9942a2ad-045b-4a1e-bb1c-a26ac1ee971e.png",
+      "prompt": "Premium TradeXLabs institutional trading workstation photography. A Microsoft Windows 11 PC workstation, never an Apple computer. Graphite black hardware, blue-biased near-black room, brushed aluminum, one soft periwinkle accent, no neon or RGB lighting. Photographically real and specific to quantitative futures trading. Use the attached real TradeXLabs ORB chart demonstration as the screen content: reproduce its black and grey candlesticks, entry / stop / target regions and chart geometry faithfully on the monitor rather than inventing a new chart. No P&L, account balances, returns, performance statistics, fabricated dashboard, generic servers, rotary knobs, currency, or people. A small tasteful TRADEXLABS label on the physical desk. 16:9 cinematic composition, subject central enough for square crops. Wide cinematic photograph of a serious quantitative futures operator desk, two black PC monitors and a small black Windows tower, precise black keyboard and mouse, a matte graphite desk in a beautiful quiet concrete room. One monitor prominently shows the supplied TradeXLabs ORB chart faithfully; the other shows a simple Windows desktop with a restrained X wallpaper, not a fake dashboard. Preserve extensive dark negative space on the left half for website typography and arrange the computers on the right half. Soft periwinkle daylight, no Apple hardware.",
+      "referenceSource": "https://www.tradexlabs.io/assets/orb-short-video-Dc9kmc8Y.mp4",
+      "referenceFrameSeconds": 2,
+      "original": "public/assets/04-windows-operation.png",
+      "web": "public/assets/04-windows-operation.jpg",
+      "classification": "Illustrative workstation, source-informed chart; not performance evidence or delivered hardware specification"
+    },
+    {
+      "name": "01-precision-thumbnail",
+      "provider": "Higgsfield",
+      "model": "gpt_image_2",
+      "id": "2ba19c61-844e-4618-9571-dce2b8dd1019",
+      "status": "completed",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32FelgicECMQPOLtOUjSJMG8uOh/hf_20260905_111253_2ba19c61-844e-4618-9571-dce2b8dd1019.png",
+      "prompt": "Create a unique cinematic website thumbnail from this reference for TradeXLabs. A new low three-quarter camera view of the same monumental machined titanium X. Hero object fills center, dramatic beveled edges and brushed metal. Retain the quiet concrete research laboratory. This is Precision. Cohesive brand palette: near-black #050608, graphite #0B0D12, titanium silver, one restrained periwinkle #A9C4FF light accent. Photorealistic premium industrial editorial, no neon, no glow, no people, no Apple hardware, no extra logos, no overlay text, no play button, no fake performance figures or P&L. Keep focal subject within central square crop, readable at thumbnail size. Preserve the physical identity of the reference but use a distinct composition.",
+      "web": "public/assets/01-precision-thumbnail.jpg",
+      "classification": "Illustrative brand media; not performance evidence",
+      "original": "public/assets/01-precision-thumbnail.png"
+    },
+    {
+      "name": "02-windows-desk-thumbnail",
+      "provider": "Higgsfield",
+      "model": "gpt_image_2",
+      "id": "7dbcc9bc-8143-4bbe-aea2-a9e4e717f2cb",
+      "status": "completed",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32FelgicECMQPOLtOUjSJMG8uOh/hf_20260905_111254_7dbcc9bc-8143-4bbe-aea2-a9e4e717f2cb.png",
+      "prompt": "Create a unique cinematic website thumbnail from this reference for TradeXLabs. A fresh elevated three-quarter view of the same Windows trading PC desk. Center a black monitor, precise keyboard and compact Windows tower, the same supplied chart on its screen. This is Windows Server. Cohesive brand palette: near-black #050608, graphite #0B0D12, titanium silver, one restrained periwinkle #A9C4FF light accent. Photorealistic premium industrial editorial, no neon, no glow, no people, no Apple hardware, no extra logos, no overlay text, no play button, no fake performance figures or P&L. Keep focal subject within central square crop, readable at thumbnail size. Preserve the physical identity of the reference but use a distinct composition.",
+      "web": "public/assets/02-windows-desk-thumbnail.jpg",
+      "classification": "Illustrative brand media; not performance evidence",
+      "original": "public/assets/02-windows-desk-thumbnail.png"
+    },
+    {
+      "name": "03-tradex-charts-thumbnail",
+      "provider": "Higgsfield",
+      "model": "gpt_image_2",
+      "id": "0477658a-a8d1-4b3b-aa9e-4c9b70878121",
+      "status": "completed",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32FelgicECMQPOLtOUjSJMG8uOh/hf_20260905_111253_0477658a-a8d1-4b3b-aa9e-4c9b70878121.png",
+      "prompt": "Create a unique cinematic website thumbnail from this reference for TradeXLabs. A fresh macro close-up across the same black Windows monitor bezel and supplied TradeXLabs ORB chart. Emphasize crisp candlestick geometry from reference, no invented values. This is TradeXLabs ORB. Cohesive brand palette: near-black #050608, graphite #0B0D12, titanium silver, one restrained periwinkle #A9C4FF light accent. Photorealistic premium industrial editorial, no neon, no glow, no people, no Apple hardware, no extra logos, no overlay text, no play button, no fake performance figures or P&L. Keep focal subject within central square crop, readable at thumbnail size. Preserve the physical identity of the reference but use a distinct composition.",
+      "web": "public/assets/03-tradex-charts-thumbnail.jpg",
+      "classification": "Illustrative brand media; not performance evidence",
+      "original": "public/assets/03-tradex-charts-thumbnail.png"
+    },
+    {
+      "name": "04-windows-operation-thumbnail",
+      "provider": "Higgsfield",
+      "model": "gpt_image_2",
+      "id": "cdddabe2-090f-4816-ab0b-0fddeae48bbf",
+      "status": "completed",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32FelgicECMQPOLtOUjSJMG8uOh/hf_20260905_111254_cdddabe2-090f-4816-ab0b-0fddeae48bbf.png",
+      "prompt": "Create a unique cinematic website thumbnail from this reference for TradeXLabs. A new wide cinematic view of the same dual-monitor Windows trading workstation. Both monitors and keyboard are clearly distinct, strong graphite architectural perspective. Preserve reference chart and X wallpaper. This is Automated Execution. Cohesive brand palette: near-black #050608, graphite #0B0D12, titanium silver, one restrained periwinkle #A9C4FF light accent. Photorealistic premium industrial editorial, no neon, no glow, no people, no Apple hardware, no extra logos, no overlay text, no play button, no fake performance figures or P&L. Keep focal subject within central square crop, readable at thumbnail size. Preserve the physical identity of the reference but use a distinct composition.",
+      "web": "public/assets/04-windows-operation-thumbnail.jpg",
+      "classification": "Illustrative brand media; not performance evidence",
+      "original": "public/assets/04-windows-operation-thumbnail.png"
+    },
+    {
+      "name": "05-discipline-thumbnail",
+      "provider": "Higgsfield",
+      "model": "gpt_image_2",
+      "id": "9aa35066-be0c-4c03-8b13-f29285ebf947",
+      "status": "completed",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32FelgicECMQPOLtOUjSJMG8uOh/hf_20260905_111253_9aa35066-be0c-4c03-8b13-f29285ebf947.png",
+      "prompt": "Create a unique cinematic website thumbnail from this reference for TradeXLabs. A close architectural view of the same five perfectly spaced graphite metal plates with subtle periwinkle glass separators. Strong rhythm, tactile brushed material and shallow depth of field. This is Discipline. Cohesive brand palette: near-black #050608, graphite #0B0D12, titanium silver, one restrained periwinkle #A9C4FF light accent. Photorealistic premium industrial editorial, no neon, no glow, no people, no Apple hardware, no extra logos, no overlay text, no play button, no fake performance figures or P&L. Keep focal subject within central square crop, readable at thumbnail size. Preserve the physical identity of the reference but use a distinct composition.",
+      "web": "public/assets/05-discipline-thumbnail.jpg",
+      "classification": "Illustrative brand media; not performance evidence",
+      "original": "public/assets/05-discipline-thumbnail.png"
+    },
+    {
+      "name": "avatar-noah",
+      "provider": "Higgsfield",
+      "model": "gpt_image_2",
+      "id": "b1a3c107-734a-47e6-b5ad-8509331613d6",
+      "status": "completed",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32FelgicECMQPOLtOUjSJMG8uOh/hf_20260905_111330_b1a3c107-734a-47e6-b5ad-8509331613d6.png",
+      "prompt": "Design one premium abstract member avatar for TradeXLabs: a sculptural interlocking double-loop knot of brushed titanium and frosted periwinkle glass, symbolizing personal support. Centered isolated small sculptural object filling 70 percent of square image, seamless near-black #050608 background, graphite #0B0D12 shadows, soft silver highlights and restrained #A9C4FF periwinkle accent. Macro studio photography, sophisticated exact geometry, readable at 48px circular crop. No person, face, letters, text, logos, currency, neon, glow, gradients behind object or extra objects. This is an illustrative identity icon, not a real person.",
+      "web": "public/assets/avatar-noah.jpg",
+      "classification": "Illustrative abstract avatar; not a reviewer portrait",
+      "original": "public/assets/avatar-noah.png"
+    },
+    {
+      "name": "avatar-tim",
+      "provider": "Higgsfield",
+      "model": "gpt_image_2",
+      "id": "e56f964d-4bcd-4cd5-a879-1631e33f9ed1",
+      "status": "completed",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32FelgicECMQPOLtOUjSJMG8uOh/hf_20260905_111330_e56f964d-4bcd-4cd5-a879-1631e33f9ed1.png",
+      "prompt": "Design one premium abstract member avatar for TradeXLabs: a precisely faceted octahedron of brushed titanium with a crisp periwinkle glass core, symbolizing clear signals. Centered isolated small sculptural object filling 70 percent of square image, seamless near-black #050608 background, graphite #0B0D12 shadows, soft silver highlights and restrained #A9C4FF periwinkle accent. Macro studio photography, sophisticated exact geometry, readable at 48px circular crop. No person, face, letters, text, logos, currency, neon, glow, gradients behind object or extra objects. This is an illustrative identity icon, not a real person.",
+      "web": "public/assets/avatar-tim.jpg",
+      "classification": "Illustrative abstract avatar; not a reviewer portrait",
+      "original": "public/assets/avatar-tim.png"
+    },
+    {
+      "name": "avatar-sofia",
+      "provider": "Higgsfield",
+      "model": "gpt_image_2",
+      "id": "f0a1048e-0226-4d88-90fe-16567354fec9",
+      "status": "completed",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32FelgicECMQPOLtOUjSJMG8uOh/hf_20260905_111330_f0a1048e-0226-4d88-90fe-16567354fec9.png",
+      "prompt": "Design one premium abstract member avatar for TradeXLabs: three gracefully stacked orbital rings of brushed titanium around a small periwinkle glass sphere, symbolizing responsive connection. Centered isolated small sculptural object filling 70 percent of square image, seamless near-black #050608 background, graphite #0B0D12 shadows, soft silver highlights and restrained #A9C4FF periwinkle accent. Macro studio photography, sophisticated exact geometry, readable at 48px circular crop. No person, face, letters, text, logos, currency, neon, glow, gradients behind object or extra objects. This is an illustrative identity icon, not a real person.",
+      "web": "public/assets/avatar-sofia.jpg",
+      "classification": "Illustrative abstract avatar; not a reviewer portrait",
+      "original": "public/assets/avatar-sofia.png"
+    },
+    {
+      "name": "01-precision-motion",
+      "provider": "Higgsfield",
+      "model": "seedance_2_0",
+      "id": "47715ff7-60da-49a6-860e-2c6137d67513",
+      "status": "completed",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32FelgicECMQPOLtOUjSJMG8uOh/hf_20260905_111336_47715ff7-60da-49a6-860e-2c6137d67513.mp4",
+      "prompt": "One continuous 8-second cinematic website background loop based on this exact reference. Slow precision orbit five degrees around the rigid titanium X sculpture. Light glides gently over its brushed bevels. Preserve all physical hardware and screen content exactly; charts are static reference studies, no new candlesticks or profit numbers. Calm premium industrial editorial photography. Blue-black graphite, titanium silver and restrained periwinkle daylight. No people, text overlays, added logos, narration, music, neon, morphing, cuts or dramatic zoom. Objects remain rigid. Ease camera gently back toward initial composition at the end for seamless looping.",
+      "web": "public/assets/01-precision-motion.mp4",
+      "classification": "Illustrative brand media; not performance evidence",
+      "webProcessing": "1080p H.264, yuv420p, CRF 23, silent, fast-start MP4"
+    },
+    {
+      "name": "02-windows-desk-motion",
+      "provider": "Higgsfield",
+      "model": "seedance_2_0",
+      "id": "4746fa8c-16c8-44b0-9134-3a624aa9dc62",
+      "status": "completed",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32FelgicECMQPOLtOUjSJMG8uOh/hf_20260905_111335_4746fa8c-16c8-44b0-9134-3a624aa9dc62.mp4",
+      "prompt": "One continuous 8-second cinematic website background loop based on this exact reference. Slow overhead-to-three-quarter dolly of the Windows workstation, showing keyboard, tower and monitor with architectural parallax. Preserve all physical hardware and screen content exactly; charts are static reference studies, no new candlesticks or profit numbers. Calm premium industrial editorial photography. Blue-black graphite, titanium silver and restrained periwinkle daylight. No people, text overlays, added logos, narration, music, neon, morphing, cuts or dramatic zoom. Objects remain rigid. Ease camera gently back toward initial composition at the end for seamless looping.",
+      "web": "public/assets/02-windows-desk-motion.mp4",
+      "classification": "Illustrative brand media; not performance evidence",
+      "webProcessing": "1080p H.264, yuv420p, CRF 23, silent, fast-start MP4"
+    },
+    {
+      "name": "03-tradex-charts-motion",
+      "provider": "Higgsfield",
+      "model": "seedance_2_0",
+      "id": "5f89bb41-0d29-4458-b5a2-2495596dba58",
+      "status": "completed",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32FelgicECMQPOLtOUjSJMG8uOh/hf_20260905_111336_5f89bb41-0d29-4458-b5a2-2495596dba58.mp4",
+      "prompt": "One continuous 8-second cinematic website background loop based on this exact reference. Extremely subtle lateral macro slide along the Windows monitor bezel, a restrained focus pull from the bezel to the TradeXLabs chart. Preserve all physical hardware and screen content exactly; charts are static reference studies, no new candlesticks or profit numbers. Calm premium industrial editorial photography. Blue-black graphite, titanium silver and restrained periwinkle daylight. No people, text overlays, added logos, narration, music, neon, morphing, cuts or dramatic zoom. Objects remain rigid. Ease camera gently back toward initial composition at the end for seamless looping.",
+      "web": "public/assets/03-tradex-charts-motion.mp4",
+      "classification": "Illustrative brand media; not performance evidence",
+      "webProcessing": "1080p H.264, yuv420p, CRF 23, silent, fast-start MP4"
+    },
+    {
+      "name": "04-windows-operation-motion",
+      "provider": "Higgsfield",
+      "model": "seedance_2_0",
+      "id": "620a81e7-24c6-4026-ba72-66791b93a68f",
+      "status": "completed",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32FelgicECMQPOLtOUjSJMG8uOh/hf_20260905_111336_620a81e7-24c6-4026-ba72-66791b93a68f.mp4",
+      "prompt": "One continuous 8-second cinematic website background loop based on this exact reference. Slow wide lateral dolly across the dual-monitor Windows operating desk, with clear parallax between keyboard and screens. Preserve all physical hardware and screen content exactly; charts are static reference studies, no new candlesticks or profit numbers. Calm premium industrial editorial photography. Blue-black graphite, titanium silver and restrained periwinkle daylight. No people, text overlays, added logos, narration, music, neon, morphing, cuts or dramatic zoom. Objects remain rigid. Ease camera gently back toward initial composition at the end for seamless looping.",
+      "web": "public/assets/04-windows-operation-motion.mp4",
+      "classification": "Illustrative brand media; not performance evidence",
+      "webProcessing": "1080p H.264, yuv420p, CRF 23, silent, fast-start MP4"
+    },
+    {
+      "name": "05-discipline-motion",
+      "provider": "Higgsfield",
+      "model": "seedance_2_0",
+      "id": "74c151f0-a6bf-45c1-b37e-422a13e8d3a5",
+      "status": "completed",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32FelgicECMQPOLtOUjSJMG8uOh/hf_20260905_111336_74c151f0-a6bf-45c1-b37e-422a13e8d3a5.mp4",
+      "prompt": "One continuous 8-second cinematic website background loop based on this exact reference. Slow tracking macro shot along the aligned graphite plates and periwinkle glass separators, revealing rhythm through changing perspective. Preserve all physical hardware and screen content exactly; charts are static reference studies, no new candlesticks or profit numbers. Calm premium industrial editorial photography. Blue-black graphite, titanium silver and restrained periwinkle daylight. No people, text overlays, added logos, narration, music, neon, morphing, cuts or dramatic zoom. Objects remain rigid. Ease camera gently back toward initial composition at the end for seamless looping.",
+      "web": "public/assets/05-discipline-motion.mp4",
+      "classification": "Illustrative brand media; not performance evidence",
+      "webProcessing": "1080p H.264, yuv420p, CRF 23, silent, fast-start MP4"
+    },
+    {
+      "name": "portrait-01",
+      "web": "public/assets/portraits/portrait-01.jpg",
+      "classification": "Illustrative synthetic portrait. Not a quoted reviewer.",
+      "provider": "User supplied",
+      "sourceFilename": "random-person.jpeg"
+    },
+    {
+      "name": "portrait-02",
+      "web": "public/assets/portraits/portrait-02.jpg",
+      "classification": "Illustrative synthetic portrait. Not a quoted reviewer.",
+      "provider": "User supplied",
+      "sourceFilename": "random-person (1).jpeg"
+    },
+    {
+      "name": "portrait-03",
+      "web": "public/assets/portraits/portrait-03.jpg",
+      "classification": "Illustrative synthetic portrait. Not a quoted reviewer.",
+      "provider": "User supplied",
+      "sourceFilename": "random-person (2).jpeg"
+    },
+    {
+      "name": "portrait-04",
+      "web": "public/assets/portraits/portrait-04.jpg",
+      "classification": "Illustrative synthetic portrait. Not a quoted reviewer.",
+      "provider": "User supplied",
+      "sourceFilename": "random-person (3).jpeg"
+    },
+    {
+      "name": "portrait-05",
+      "web": "public/assets/portraits/portrait-05.jpg",
+      "classification": "Illustrative synthetic portrait. Not a quoted reviewer.",
+      "provider": "User supplied",
+      "sourceFilename": "random-person (4).jpeg"
+    },
+    {
+      "name": "portrait-06",
+      "web": "public/assets/portraits/portrait-06.jpg",
+      "classification": "Illustrative synthetic portrait. Not a quoted reviewer.",
+      "provider": "User supplied",
+      "sourceFilename": "random-person (5).jpeg"
+    },
+    {
+      "name": "portrait-07",
+      "web": "public/assets/portraits/portrait-07.jpg",
+      "classification": "Illustrative synthetic portrait. Not a quoted reviewer.",
+      "provider": "User supplied",
+      "sourceFilename": "random-person (6).jpeg"
+    },
+    {
+      "name": "portrait-08",
+      "web": "public/assets/portraits/portrait-08.jpg",
+      "classification": "Illustrative synthetic portrait. Not a quoted reviewer.",
+      "provider": "User supplied",
+      "sourceFilename": "random-person (7).jpeg"
+    },
+    {
+      "name": "portrait-09",
+      "web": "public/assets/portraits/portrait-09.jpg",
+      "classification": "Illustrative synthetic portrait. Not a quoted reviewer.",
+      "provider": "User supplied",
+      "sourceFilename": "random-person (8).jpeg"
+    },
+    {
+      "name": "portrait-10",
+      "web": "public/assets/portraits/portrait-10.jpg",
+      "classification": "Illustrative synthetic portrait. Not a quoted reviewer.",
+      "provider": "User supplied",
+      "sourceFilename": "random-person (9).jpeg"
+    },
+    {
+      "name": "portrait-11",
+      "web": "public/assets/portraits/portrait-11.jpg",
+      "classification": "Illustrative synthetic portrait. Not a quoted reviewer.",
+      "provider": "Higgsfield",
+      "model": "gpt_image_2",
+      "id": "d9f7d5ec-7108-4a34-a653-7c3f28171d3b",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32FelgicECMQPOLtOUjSJMG8uOh/hf_20260905_113155_d9f7d5ec-7108-4a34-a653-7c3f28171d3b.png",
+      "status": "completed",
+      "prompt": "Create a photorealistic fictional adult avatar portrait, an adult man in his thirties with short dark curls and a trimmed beard, olive skin. Friendly natural expression, head and shoulders centered for a circular profile crop. Natural skin texture, candid personal profile photo, soft daylight, gently blurred neutral outdoor or interior background, casual everyday clothing. Face fully visible, realistic eyes, authentic understated smile. No text, watermark, logos, testimonials, trading props or badges. A synthetic illustrative person, not an actual customer or identifiable real person."
+    },
+    {
+      "name": "portrait-12",
+      "web": "public/assets/portraits/portrait-12.jpg",
+      "classification": "Illustrative synthetic portrait. Not a quoted reviewer.",
+      "provider": "Higgsfield",
+      "model": "gpt_image_2",
+      "id": "cac5bf25-9b7f-47e8-b50c-07e8c608ac87",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32FelgicECMQPOLtOUjSJMG8uOh/hf_20260905_113155_cac5bf25-9b7f-47e8-b50c-07e8c608ac87.png",
+      "status": "completed",
+      "prompt": "Create a photorealistic fictional adult avatar portrait, an adult woman in her forties with dark skin and natural shoulder-length curls. Friendly natural expression, head and shoulders centered for a circular profile crop. Natural skin texture, candid personal profile photo, soft daylight, gently blurred neutral outdoor or interior background, casual everyday clothing. Face fully visible, realistic eyes, authentic understated smile. No text, watermark, logos, testimonials, trading props or badges. A synthetic illustrative person, not an actual customer or identifiable real person."
+    },
+    {
+      "name": "portrait-13",
+      "web": "public/assets/portraits/portrait-13.jpg",
+      "classification": "Illustrative synthetic portrait. Not a quoted reviewer.",
+      "provider": "Higgsfield",
+      "model": "gpt_image_2",
+      "id": "db4ab9cc-5b08-487e-9b03-5ce83c95aee7",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32FelgicECMQPOLtOUjSJMG8uOh/hf_20260905_113154_db4ab9cc-5b08-487e-9b03-5ce83c95aee7.png",
+      "status": "completed",
+      "prompt": "Create a photorealistic fictional adult avatar portrait, an adult man in his fifties with dark skin and close-cropped graying hair. Friendly natural expression, head and shoulders centered for a circular profile crop. Natural skin texture, candid personal profile photo, soft daylight, gently blurred neutral outdoor or interior background, casual everyday clothing. Face fully visible, realistic eyes, authentic understated smile. No text, watermark, logos, testimonials, trading props or badges. A synthetic illustrative person, not an actual customer or identifiable real person."
+    },
+    {
+      "name": "portrait-14",
+      "web": "public/assets/portraits/portrait-14.jpg",
+      "classification": "Illustrative synthetic portrait. Not a quoted reviewer.",
+      "provider": "Higgsfield",
+      "model": "gpt_image_2",
+      "id": "7f69b2ba-a31e-461b-96a0-90ec9a0ae4e2",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32FelgicECMQPOLtOUjSJMG8uOh/hf_20260905_113155_7f69b2ba-a31e-461b-96a0-90ec9a0ae4e2.png",
+      "status": "completed",
+      "prompt": "Create a photorealistic fictional adult avatar portrait, an adult man in his thirties with East Asian features and short black hair. Friendly natural expression, head and shoulders centered for a circular profile crop. Natural skin texture, candid personal profile photo, soft daylight, gently blurred neutral outdoor or interior background, casual everyday clothing. Face fully visible, realistic eyes, authentic understated smile. No text, watermark, logos, testimonials, trading props or badges. A synthetic illustrative person, not an actual customer or identifiable real person."
+    },
+    {
+      "name": "portrait-15",
+      "web": "public/assets/portraits/portrait-15.jpg",
+      "classification": "Illustrative synthetic portrait. Not a quoted reviewer.",
+      "provider": "Higgsfield",
+      "model": "gpt_image_2",
+      "id": "ce992d98-0e0d-448b-8991-403c38ead82d",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32FelgicECMQPOLtOUjSJMG8uOh/hf_20260905_113155_ce992d98-0e0d-448b-8991-403c38ead82d.png",
+      "status": "completed",
+      "prompt": "Create a photorealistic fictional adult avatar portrait, an adult woman in her thirties with South Asian features and long dark hair. Friendly natural expression, head and shoulders centered for a circular profile crop. Natural skin texture, candid personal profile photo, soft daylight, gently blurred neutral outdoor or interior background, casual everyday clothing. Face fully visible, realistic eyes, authentic understated smile. No text, watermark, logos, testimonials, trading props or badges. A synthetic illustrative person, not an actual customer or identifiable real person."
+    },
+    {
+      "name": "portrait-16",
+      "web": "public/assets/portraits/portrait-16.jpg",
+      "classification": "Illustrative synthetic portrait. Not a quoted reviewer.",
+      "provider": "Higgsfield",
+      "model": "gpt_image_2",
+      "id": "8180c8a0-3375-4388-b6db-c4cb92cb5554",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32FelgicECMQPOLtOUjSJMG8uOh/hf_20260905_113511_8180c8a0-3375-4388-b6db-c4cb92cb5554.png",
+      "status": "completed",
+      "promptSummary": "Fictional adult man, auburn hair and beard, navy sweater over collared shirt, neutral gray studio headshot."
+    },
+    {
+      "name": "portrait-17",
+      "web": "public/assets/portraits/portrait-17.jpg",
+      "classification": "Illustrative synthetic portrait. Not a quoted reviewer.",
+      "provider": "Higgsfield",
+      "model": "gpt_image_2",
+      "id": "264164c7-3fe1-4ce7-b9c4-b18ab05ff91d",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32FelgicECMQPOLtOUjSJMG8uOh/hf_20260905_113204_264164c7-3fe1-4ce7-b9c4-b18ab05ff91d.png",
+      "status": "completed",
+      "prompt": "Create a photorealistic fictional adult avatar portrait, an adult woman in her fifties with light skin and short silver hair. Friendly natural expression, head and shoulders centered for a circular profile crop. Natural skin texture, candid personal profile photo, soft daylight, gently blurred neutral outdoor or interior background, casual everyday clothing. Face fully visible, realistic eyes, authentic understated smile. No text, watermark, logos, testimonials, trading props or badges. A synthetic illustrative person, not an actual customer or identifiable real person."
+    },
+    {
+      "name": "portrait-18",
+      "web": "public/assets/portraits/portrait-18.jpg",
+      "classification": "Illustrative synthetic portrait. Not a quoted reviewer.",
+      "provider": "Higgsfield",
+      "model": "gpt_image_2",
+      "id": "da0506e0-6123-4879-8ffa-39d4c51939d7",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32FelgicECMQPOLtOUjSJMG8uOh/hf_20260905_113205_da0506e0-6123-4879-8ffa-39d4c51939d7.png",
+      "status": "completed",
+      "prompt": "Create a photorealistic fictional adult avatar portrait, an adult man in his forties with medium brown skin and dark wavy hair. Friendly natural expression, head and shoulders centered for a circular profile crop. Natural skin texture, candid personal profile photo, soft daylight, gently blurred neutral outdoor or interior background, casual everyday clothing. Face fully visible, realistic eyes, authentic understated smile. No text, watermark, logos, testimonials, trading props or badges. A synthetic illustrative person, not an actual customer or identifiable real person."
+    },
+    {
+      "name": "mobile-exploded-poster",
+      "provider": "Higgsfield",
+      "model": "GPT Image 2",
+      "id": "fda8528c-b687-446f-b411-6a7b5b0079fc",
+      "status": "completed",
+      "file": "public/assets/mobile-exploded-poster.jpg",
+      "supersededBy": "mobile-intact"
+    },
+    {
+      "name": "mobile-exploded",
+      "provider": "Higgsfield",
+      "model": "Seedance 2.0",
+      "id": "b7d9f166-7aca-4264-87b2-365c6b0cf4a5",
+      "status": "completed",
+      "file": "public/assets/mobile-exploded.mp4",
+      "duration": 8,
+      "purpose": "Scroll-scrubbed technical exploded view, fictional product visualization",
+      "encoding": "H264 silent, faststart, 12-frame keyframes",
+      "supersededBy": "mobile-intact"
+    },
+    {
+      "name": "mobile-intact-poster",
+      "provider": "Higgsfield",
+      "model": "GPT Image 2",
+      "id": "01d2aa87-e406-4ff6-9406-e5a51a4cbeda",
+      "status": "completed",
+      "file": "public/assets/mobile-intact-poster.jpg",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32FelgicECMQPOLtOUjSJMG8uOh/hf_20260906_210647_01d2aa87-e406-4ff6-9406-e5a51a4cbeda.png",
+      "purpose": "Intact front-facing titanium iPhone hardware with blank display, composited with exact HTML app data."
+    },
+    {
+      "name": "mobile-intact",
+      "provider": "Higgsfield",
+      "model": "Seedance 2.0",
+      "id": "43bf4366-9f65-4ba8-8cb7-354970b0bc26",
+      "status": "completed",
+      "file": "public/assets/mobile-intact.mp4",
+      "sourceUrl": "https://d8j0ntlcm91z4.cloudfront.net/user_32FelgicECMQPOLtOUjSJMG8uOh/hf_20260906_211142_43bf4366-9f65-4ba8-8cb7-354970b0bc26.mp4",
+      "duration": 8.041667,
+      "bytes": 780251,
+      "purpose": "Stationary assembled hardware with subtle studio lighting. GSAP transforms the hardware and DOM display as one, with reversible scroll seeking.",
+      "encoding": "1248x1664 H264 silent, faststart, CRF20, 12-frame keyframes",
+      "classification": "Hardware concept. Screen values are rendered from lib/backtest-data.ts, not generated inside the video."
+    }
+  ],
+  "revision": "Intact iPhone product reveal, interactive native-style TradeXLabs app display, four source-backed historical research series."
+}

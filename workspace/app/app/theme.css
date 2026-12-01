@@ -1,0 +1,105 @@
+/* ---------------------------------------------------------------------------
+   Workspace skin — tokens and type from the TradeXLabs Evidence Bench
+   (~/tradexlabs-funnel/assets/design-tokens.css). Dark is the only theme.
+   member.css was remapped onto these tokens; this file holds the tokens and
+   the few overrides that a colour remap cannot express (type, hairline, chips).
+--------------------------------------------------------------------------- */
+.tx-shell,.tx-app{
+  --void:#050608; --plate:#0B0D12; --plate-alt:#10131A; --plate-deep:#08090D;
+  --signal:#F2F4F8; --signal-2:#C3CCDA; --slate:#8493A8; --slate-dim:#5C687A;
+  --accent-blue:#2E6BFF; --accent-purple:#9A46F2; --accent-pink:#E93DF0; --accent-cyan:#22D3EE;
+  --gradient:linear-gradient(100deg,#2E6BFF 0%,#9A46F2 52%,#E93DF0 100%);
+  --brand-gradient:linear-gradient(100deg,#22D3EE 0%,#2E6BFF 34%,#9A46F2 62%,#E93DF0 100%);
+  --peri:#A9C4FF; --peri-light:#D2DFFF; --peri-dark:#6E8FD9; --peri-soft:rgba(169,196,255,.10); --peri-mid:rgba(169,196,255,.18);
+  --prov-backtested:#A78BFA; --prov-tint:rgba(167,139,250,.10);
+  --live:#4ADE80; --validation:#D9A441; --build:#A9C4FF; --roadmap:#5C687A; --risk:#E5484D;
+  --risk-soft:rgba(229,72,77,.15); --live-soft:rgba(74,222,128,.13); --validation-soft:rgba(217,164,65,.13);
+  --line:rgba(160,178,214,.14); --line-soft:rgba(160,178,214,.07); --line-strong:rgba(160,178,214,.26); --grid:rgba(160,178,214,.045);
+  --compare:#5C687A;
+  --font-heading:var(--font-poppins),ui-sans-serif,system-ui,sans-serif;
+  --font-body:var(--font-montserrat),ui-sans-serif,system-ui,sans-serif;
+  --font-mono:var(--font-geist-mono),ui-monospace,"SF Mono",monospace;
+  --muted:var(--slate);
+}
+.tx-app{
+  font-family:var(--font-body);color:var(--signal);background:var(--void);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:88px 88px;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+.tx-app h1,.tx-app h2,.tx-app h3,.tx-app h4{font-family:var(--font-heading);font-weight:600;letter-spacing:-.024em;line-height:1.14;text-wrap:balance}
+.tx-app p{text-wrap:pretty}
+.tx-app .tx-panel-head h3{font-size:14px;font-weight:500;letter-spacing:-.01em}
+.tx-app .tx-page-heading h1{font-weight:600;letter-spacing:-.03em}
+.tx-app .tx-page-heading h1 strong{font-weight:600;background:var(--gradient);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tx-eyebrow,.tx-nav-group>p,.tx-demo,.tx-sim-result small,.tx-risk-orbit small,.tx-coach-banner>div>span,.tx-setup-art span,.tx-table-wrap th,.tx-chart-key{font-family:var(--font-mono);letter-spacing:.16em;text-transform:uppercase}
+.tx-eyebrow{font-size:10.5px;letter-spacing:.2em;color:var(--slate-dim);font-weight:500}
+.tx-nav-group>p{font-size:9.5px;letter-spacing:.2em;color:var(--slate-dim)}
+.tx-table-wrap th{font-size:9.5px;letter-spacing:.12em;color:var(--slate-dim);font-weight:500}
+.tx-stat>strong,.tx-risk-orbit strong,.tx-sim-result strong,.tx-detail-pnl,.tx-count,.tx-table-wrap td:nth-child(3),.tx-setup-summary dd,.tx-risk-details strong,.tx-chart text{font-family:var(--font-mono);font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1,"zero" 1}
+/* sidebar + topbar: void, with the brand hairline under the topbar */
+.tx-sidebar{background:var(--void);border-right:1px solid var(--line-soft)}
+.tx-topbar{background:rgba(5,6,8,.82);backdrop-filter:blur(8px);border-bottom:0;position:relative}
+.tx-topbar::after{content:none}
+.tx-brand{padding:0 12px}.tx-brand-img{height:20px;width:auto;display:block}
+.tx-loading .tx-logo{color:var(--peri)}
+.tx-nav-item{color:var(--slate);border-left:2px solid transparent;border-radius:0;padding-left:10px}
+.tx-nav-item:hover{background:var(--plate-alt);color:var(--signal)}
+.tx-nav-item.active{background:var(--plate-alt);color:var(--signal);box-shadow:none;border-left-color:var(--peri)}
+.tx-nav-item em{font-family:var(--font-mono);font-size:8px;letter-spacing:.14em;color:var(--slate-dim);border-color:var(--line)}
+.tx-workspace{background:var(--plate);border-color:var(--line-soft)}
+.tx-progress-card{background:var(--plate);border-color:var(--line-soft)}
+.tx-progress-track i{background:var(--brand-gradient)}
+/* panels and stats sit on plate, hairline borders, 3px radius */
+.tx-panel,.tx-stat,.tx-session-banner,.tx-onboarding-banner,.tx-coach-banner,.tx-note,.tx-setup-summary,.tx-message,.tx-message.user{background:var(--plate);border-color:var(--line-soft)}
+.tx-panel .tx-panel-head{border-bottom:1px solid var(--line-soft);padding-bottom:14px;margin-bottom:16px}
+.tx-panel>div:last-child:not(.tx-panel-head){padding-top:0}
+.tx-stat>div{color:var(--slate)}.tx-stat svg{color:var(--slate-dim)}.tx-stat small{color:var(--slate)}
+.tx-stat:first-child{box-shadow:inset 2px 0 0 var(--peri)}
+.tx-coach-banner{background:radial-gradient(ellipse at 10% 50%,rgba(154,70,242,.22),transparent 60%),var(--plate)}
+.tx-coach-banner:hover{background-color:var(--plate-alt)}
+.tx-coach-icon{background:var(--gradient);border:0;color:var(--signal)}
+.tx-session-symbol{background:var(--peri-soft);border-color:var(--line)}
+/* buttons: outline pills, primary is signal on void (bench pressed state) */
+.tx-button{background:transparent;border:1px solid var(--line);border-radius:999px;color:var(--signal);font-family:var(--font-body);font-weight:500}
+.tx-button:hover{background:var(--plate-alt);border-color:var(--slate)}
+.tx-button.primary{background:var(--signal);border-color:var(--signal);color:var(--void)}
+.tx-button.primary:hover{background:var(--peri-light);border-color:var(--peri-light)}
+.tx-text-button,.tx-progress-card button,.tx-session-banner button,.tx-coach-link{color:var(--peri)}
+.tx-segment{background:var(--plate-deep);border-color:var(--line);border-radius:999px}
+.tx-segment button{border-radius:999px;font-family:var(--font-mono);letter-spacing:.06em}
+.tx-segment button.selected{background:var(--signal);color:var(--void)}
+.tx-icon:hover{background:var(--plate-alt);color:var(--signal)}
+.tx-badge{font-family:var(--font-mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:3px 8px}
+.tx-count{border-radius:999px}
+.tx-demo{border-radius:999px;color:var(--slate);font-size:9px}.tx-demo span{background:var(--live)}
+.tx-status-dot{background:var(--live)}
+.tx-avatar{background:var(--plate-alt);border-color:var(--line-strong);color:var(--signal);font-family:var(--font-mono)}
+.tx-form-fields input:not([type=checkbox]):not([type=range]),.tx-form-fields select,.tx-form-fields textarea,.tx-search,.tx-chat-input{background:var(--plate-deep);border-color:var(--line);border-radius:3px;color:var(--signal)}
+.tx-form-fields input[type=range],.tx-form-fields input[type=checkbox],.tx-checklist input{accent-color:var(--peri)}
+.tx-dialog{background:var(--plate);border:1px solid var(--line-strong);border-radius:4px}
+.tx-dialog::backdrop{background:rgba(5,6,8,.82)}
+.tx-toast{background:var(--plate-alt);border-color:rgba(74,222,128,.32);color:var(--signal)}
+.tx-direction{background:var(--live-soft);border-color:rgba(74,222,128,.32);color:var(--live)}
+.tx-direction.negative{background:var(--risk-soft);border-color:rgba(229,72,77,.32);color:var(--risk)}
+.tx-setup-art{background:repeating-linear-gradient(0deg,transparent,transparent 27px,var(--line-soft) 28px),repeating-linear-gradient(90deg,transparent,transparent 27px,var(--line-soft) 28px),var(--plate-alt);color:var(--peri);border-color:var(--line)}
+.tx-setup-art.art-1{color:var(--live);border-color:rgba(74,222,128,.32)}
+.tx-setup-art.art-2{color:var(--prov-backtested);border-color:rgba(167,139,250,.32)}
+.tx-breathe{background:radial-gradient(circle,rgba(154,70,242,.35),var(--plate) 70%);border-color:var(--line-strong);box-shadow:0 0 0 14px var(--peri-soft),0 0 0 28px rgba(169,196,255,.04);color:var(--peri)}
+.tx-footer{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.06em;color:var(--slate-dim)}
+.tx-sidefoot,.tx-preview-note{color:var(--slate-dim)}
+.tx-app .positive{color:var(--live)}.tx-app .negative{color:var(--risk)}
+.tx-app :focus-visible{outline:2px solid var(--accent-blue);outline-offset:3px;border-radius:2px}
+/* provenance / status chips shared with the benches */
+.tx-prov{display:inline-flex;align-items:center;gap:6px;border-radius:999px;border:1px solid rgba(167,139,250,.26);background:var(--prov-tint);color:var(--prov-backtested);padding:3px 8px;font-family:var(--font-mono);font-size:9.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.tx-prov i{width:4px;height:4px;border-radius:999px;background:currentColor}
+.tx-prov.sample{border-color:rgba(217,164,65,.4);background:var(--validation-soft);color:var(--validation)}
+.tx-status{display:inline-flex;align-items:center;gap:7px;font-family:var(--font-mono);font-size:9.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--live)}
+.tx-status i{width:3px;height:3px;border-radius:999px;background:currentColor}
+.tx-flag{display:inline-block;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--validation);border:1px solid rgba(217,164,65,.4);border-radius:3px;padding:2px 6px;vertical-align:middle}
+.tx-trust{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line-soft);background:rgba(11,13,18,.7);border-radius:999px;padding:6px 12px;font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--slate)}
+/* density: three nav groups must fit a 900px viewport without scrolling the rail */
+.tx-sidebar{padding-top:22px}.tx-workspace{margin:18px 0 20px;padding:9px}.tx-nav-group{margin-bottom:16px}.tx-nav-item{padding:8px 12px 8px 10px;margin-bottom:2px}.tx-progress-card{padding:12px;margin-bottom:10px}.tx-profile{padding:12px 4px;margin-top:8px}
+
+/* Candlestick DNA replaces the former gradient divider. */
+.tx-dna-ribbon{display:block;width:100%;height:80px;border:0;pointer-events:none;background:var(--plate-deep)}
+@media(max-width:640px){.tx-dna-ribbon{height:60px}}

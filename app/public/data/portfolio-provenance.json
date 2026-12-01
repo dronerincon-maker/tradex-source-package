@@ -1,0 +1,145 @@
+{
+  "source": "Owner-supplied TradeX algorithm research folder, original NinjaTrader trade CSV exports",
+  "sourceUrl": "https://drive.google.com/drive/folders/1kSbnoXhrHKxD5kiakMiQbtNMe_B22ni3",
+  "checkedAt": "2026-09-28",
+  "equitySha256": "17c245a4d469ecc37173fbcdbf0da88fb030e24011ea037de6facb3ed3b02299",
+  "reports": {
+    "orb31": {
+      "gross": {
+        "fileId": "1nNhgJgAAHdlED_2w197J6KetkCrPWP3-",
+        "normalizedCsvSha256": "d6595bae41bb52c5cbc2072bc5c750d7994db67aeffea639e6f705ccec7d4b4e",
+        "trades": 2176,
+        "firstExit": "2019-05-06",
+        "lastExit": "2026-05-22",
+        "pnl": 103678.5,
+        "commission": 0.0,
+        "averageHoldingMinutes": 7.99,
+        "quantityRange": [
+          2,
+          100
+        ],
+        "matchedEquityPoints": 2176
+      },
+      "net": {
+        "fileId": "1FZfUfaACvOfbh6NRTw6d2_1DqgpXLqVt",
+        "normalizedCsvSha256": "5580248a4edeec0ea086a8b4fb0b1fc6ff8a6424e92facdb25cf4d2789090992",
+        "trades": 2176,
+        "firstExit": "2019-05-06",
+        "lastExit": "2026-05-22",
+        "pnl": 55636.5,
+        "commission": 48042.0,
+        "averageHoldingMinutes": 7.99,
+        "quantityRange": [
+          2,
+          100
+        ],
+        "matchedEquityPoints": 2176
+      }
+    },
+    "orb41": {
+      "gross": {
+        "fileId": "1kiDbfaLhlioTPJoL1rmo0xP8xIJcb08l",
+        "normalizedCsvSha256": "8a6965c35df7fec6cb4488a4d34014ffbe0142337bf997ccd463fcd375ebb37f",
+        "trades": 1862,
+        "firstExit": "2020-06-01",
+        "lastExit": "2026-06-29",
+        "pnl": 67037.5,
+        "commission": 0.0,
+        "averageHoldingMinutes": 200.59,
+        "quantityRange": [
+          1,
+          28
+        ],
+        "matchedEquityPoints": 1862
+      },
+      "net": {
+        "fileId": "102NX6ctgF8IgFTm_Lg1hclHKZasn81Sz",
+        "normalizedCsvSha256": "5c567942e54f25362b82df1efe04728ca57918fb8793ae05ca599df4482b5b96",
+        "trades": 1862,
+        "firstExit": "2020-06-01",
+        "lastExit": "2026-06-29",
+        "pnl": 58563.5,
+        "commission": 8474.0,
+        "averageHoldingMinutes": 200.59,
+        "quantityRange": [
+          1,
+          28
+        ],
+        "matchedEquityPoints": 1862
+      }
+    },
+    "pivots": {
+      "gross": {
+        "fileId": "1OLgg5IsICFYrVwnNbPynoUIK-0fRWH1g",
+        "normalizedCsvSha256": "ed4db45016b2feb0455969fb68a6f46df76a4fa015e9e7c79b80ad0c46b5fd1a",
+        "trades": 978,
+        "firstExit": "2020-05-26",
+        "lastExit": "2026-06-18",
+        "pnl": 46055.0,
+        "commission": 0.0,
+        "averageHoldingMinutes": 54.2,
+        "quantityRange": [
+          1,
+          15
+        ],
+        "matchedEquityPoints": 978
+      },
+      "net": {
+        "fileId": "1FZNCD9cWj7uR1zR1XUl3wzOBV4hIHFKo",
+        "normalizedCsvSha256": "aee7dac8effe0cf9bcb476b93949ba59005ede882e46720caa0e3859a5670beb",
+        "trades": 978,
+        "firstExit": "2020-05-26",
+        "lastExit": "2026-06-18",
+        "pnl": 39009.8,
+        "commission": 7045.2,
+        "averageHoldingMinutes": 54.2,
+        "quantityRange": [
+          1,
+          15
+        ],
+        "matchedEquityPoints": 978
+      }
+    },
+    "quantpivot": {
+      "gross": {
+        "fileId": "1dVBRQz2Jo-Puw5NobvsFjLOY8c9TM5b2",
+        "normalizedCsvSha256": "e4453f42ce79fe071eebbab5d28d55c8bcc90639a6a1fd8244967f12865bfd8a",
+        "trades": 1959,
+        "firstExit": "2020-05-26",
+        "lastExit": "2026-06-18",
+        "pnl": 94734.5,
+        "commission": 0.0,
+        "averageHoldingMinutes": 130.83,
+        "quantityRange": [
+          1,
+          15
+        ],
+        "matchedEquityPoints": 1959
+      },
+      "net": {
+        "fileId": "1VnM84h80AaDadv7Vu-RU8A-m9NAWGbAP",
+        "normalizedCsvSha256": "22b9a781fc6a2d92824df682bcc92df7d0c9194223109ade46c67aa215714301",
+        "trades": 1959,
+        "firstExit": "2020-05-26",
+        "lastExit": "2026-06-18",
+        "pnl": 83560.6,
+        "commission": 11173.9,
+        "averageHoldingMinutes": 130.83,
+        "quantityRange": [
+          1,
+          15
+        ],
+        "matchedEquityPoints": 1959
+      }
+    }
+  },
+  "limits": [
+    "Hypothetical backtests, not live performance, payouts or predictions.",
+    "Net means after the commissions in each export. Slippage is not modeled.",
+    "Sizing and test windows differ. Curves are individual reports, not a combined portfolio return.",
+    "Dollar P&L, not percentage returns. No common capital base is supplied.",
+    "Drawdown is calculated from closed trades and a zero-P&L origin, not intratrade equity.",
+    "Original exports reconcile with the chart data. Source authenticity and real-world execution are not independently verified.",
+    "Research version names do not confirm the currently installed Founder Pro configuration."
+  ]
+}

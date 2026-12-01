@@ -1,0 +1,38 @@
+'use client';
+import {useEffect,useRef,useState} from 'react';
+import {Activity,ArrowUpRight,Bell,BookOpen,ChartNoAxesCombined,Check,ChevronsRight,HelpCircle,LayoutDashboard,MessageSquare,Moon,Server,Shield,Sun,X,type LucideIcon} from 'lucide-react';
+import {Button,ButtonLink} from './button';
+import ResearchWorkspace from './research-workspace';
+import {ExecutionPreview} from './execution-preview';
+import OracleConversation from '@/app/oracle-conversation';
+
+const sections=[{name:'Overview',icon:LayoutDashboard},{name:'Research',icon:ChartNoAxesCombined},{name:'Engines',icon:Activity},{name:'Server',icon:Server},{name:'Prop Oracle',icon:MessageSquare},{name:'Help & support',icon:HelpCircle}] as const;
+type Panel=typeof sections[number]['name'];
+const checklist=[{icon:BookOpen,title:'Inspect your engine conditions',detail:'Review the ORB and PIVOTS rule sheets.',label:'RULE SHEETS'},{icon:Shield,title:'Confirm firm permissions',detail:'Check account, platform and hosted-server terms.',label:'FIRM RULES'},{icon:Server,title:'Review the connection',detail:'Confirm the platform setup before enabling execution.',label:'YOUR SETUP'}];
+function WorkspaceSidebar({active,onSelect,expanded,onToggle}:{active:Panel;onSelect:(panel:Panel)=>void;expanded:boolean;onToggle:()=>void}){
+ return <nav className={`workspace-sidebar ${expanded?'expanded':''}`} aria-label="Workspace preview"><div className="workspace-logo"><b>X</b><span>TradeXLabs<small>Founder Pro</small></span></div><p className="workspace-nav-label">WORKSPACE</p>{sections.map(({name,icon:Icon})=><Button key={name} aria-label={name} aria-pressed={active===name} title={name} onClick={()=>onSelect(name)}><Icon size={16}/><span>{name}</span></Button>)}<div className="workspace-account"><span>F</span><div>Founder Pro</div></div><Button className="sidebar-collapse" aria-label={expanded?'Collapse sidebar':'Expand sidebar'} aria-expanded={expanded} onClick={onToggle}><ChevronsRight size={16} style={{transform:expanded?'rotate(180deg)':undefined}}/><span>Hide sidebar</span></Button></nav>;
+}
+function Metric({icon:Icon,value,label,note}:{icon:LucideIcon;value:string;label:string;note?:string}){return <div className="workspace-stat-card"><Icon size={14}/><span>{label}</span><strong>{value}</strong>{note&&<small>{note}</small>}</div>}
+export default function TradeXWorkspace(){
+ const [active,setActive]=useState<Panel>('Overview'),[expanded,setExpanded]=useState(true),[notices,setNotices]=useState(false),[theme,setTheme]=useState<'dark'|'light'|null>(null);
+ const panelRef=useRef<HTMLDivElement>(null);
+ useEffect(()=>{
+  const openResearch=()=>{if(location.hash==='#backtests')setActive('Research')};
+  const click=(event:MouseEvent)=>{if((event.target as Element)?.closest?.('a[href="#backtests"]'))setActive('Research')};
+  window.addEventListener('hashchange',openResearch);document.addEventListener('click',click);openResearch();
+  return()=>{window.removeEventListener('hashchange',openResearch);document.removeEventListener('click',click)};
+ },[]);
+ useEffect(()=>{panelRef.current?.scrollTo({top:0,behavior:'instant'})},[active]);
+ const titles:Record<Panel,string>={Overview:'Your rules. In control.',Research:'Research before execution.',Engines:'Conditions before execution.',Server:'Managed from the start.','Prop Oracle':'Ask before you act.','Help & support':'A human when you need one.'};
+ function toggleTheme(){setTheme(previous=>(previous||document.documentElement.dataset.theme)==='dark'?'light':'dark')}
+ return <div className="desktop-workspace workspace-dashboard" data-theme={theme||undefined}><div className="window-chrome"><span><i/><i/><i/></span><span>TRADEXLABS / WORKSPACE</span><span>PREVIEW</span></div><div className="workspace-body"><WorkspaceSidebar active={active} onSelect={panel=>{setActive(panel);setNotices(false)}} expanded={expanded} onToggle={()=>setExpanded(!expanded)}/><div ref={panelRef} className="workspace-main" data-lenis-prevent>
+  <header className="workspace-dashboard-header"><div><p className="eyebrow">{active==='Research'?'RESEARCH WORKSPACE':active==='Prop Oracle'?'INFORMATION LAYER':'YOUR EXECUTION WORKSPACE'}</p><h3>{titles[active]}</h3></div><div className="workspace-header-actions"><Button aria-label="Show session checklist" aria-expanded={notices} onClick={()=>setNotices(!notices)}><Bell size={15}/></Button><Button aria-label="Switch workspace theme" onClick={toggleTheme}>{theme==='light'?<Moon size={15}/>:<Sun size={15}/>}</Button></div></header>
+  {notices&&<aside className="workspace-notice-panel" aria-label="Session checklist"><div><strong>Before your session</strong><Button aria-label="Close session checklist" onClick={()=>setNotices(false)}><X size={14}/></Button></div>{checklist.map(item=><p key={item.title}><item.icon size={14}/><span>{item.title}<small>{item.detail}</small></span></p>)}<small>Preparation guidance. No live account monitoring in this preview.</small></aside>}
+  {active==='Prop Oracle'&&<div className="workspace-panel-label"><span>AI ASSISTANT</span></div>}
+  {active==='Prop Oracle'?<OracleConversation/>:active==='Research'?<ResearchWorkspace/>:active==='Help & support'?<div className="workspace-help"><HelpCircle size={28}/><h4>Bring your setup questions.</h4><p>Discuss your platform, review onboarding, or ask about your Founder Pro application.</p><ButtonLink href="mailto:ai@tradexlabs.io">Email the team <ArrowUpRight size={13}/></ButtonLink><ButtonLink href="https://discord.gg/xqt4NpQ82T" target="_blank" rel="noreferrer">Open the community <ArrowUpRight size={13}/></ButtonLink><Button onClick={()=>setActive('Prop Oracle')}>Try the voice Oracle <MessageSquare size={13}/></Button></div>:<>
+   
+   {active==='Overview'?<><div className="workspace-stat-grid"><Metric icon={Activity} label="Engine families" value="02" note="ORB + PIVOTS"/><Metric icon={ChartNoAxesCombined} label="Algorithms" value="04"/><Metric icon={Server} label="Managed server" value="01"/><Metric icon={Shield} label="Risk rails" value="03"/></div><div className="workspace-overview-grid"><article className="workspace-activity"><div><h4>Your automation setup</h4><span>FOUNDER PRO</span></div>{[{icon:Activity,title:'Four trading algorithms',detail:'ORB + PIVOTS, preloaded.',label:'ALGOS'},{icon:Shield,title:'Rules over reactions',detail:'Defined entries, exits and risk.',label:'CONTROL'},{icon:Server,title:'Managed execution',detail:'A Windows server for your portfolio.',label:'SERVER'}].map(({icon:Icon,title,detail,label})=><div className="workspace-activity-row" key={title}><Icon size={15}/><div><strong>{title}</strong><p>{detail}</p></div><span>{label}</span></div>)}</article><article className="workspace-quick-panel"><h4>What’s included</h4><p><span>Desktop + mobile app</span><Check size={12}/></p><p><span>Prop Oracle AI</span><Check size={12}/></p><p><span>Setup support</span><Check size={12}/></p><Button onClick={()=>setActive('Research')}>Inspect the research <ArrowUpRight size={12}/></Button></article></div></>:active==='Engines'?<div className="workspace-engine-list">{[['01','ORB Engine','Opening-range breakout logic with session-aware windows and defined entry and exit parameters.'],['02','PIVOTS Engine','Structure-level logic around pivot levels, with shared risk parameters reviewed for your account.']].map(([number,title,body])=><article key={number}><span>ENGINE {number}</span><ChartNoAxesCombined size={22}/><h4>{title}</h4><p>{body}</p><a href="#algorithm-portfolio">View the backtests <ArrowUpRight size={12}/></a></article>)}</div>:<ExecutionPreview/>}
+  </>}
+  <p className="workspace-disclosure">Demo workspace. No live trading.</p>
+ </div></div></div>;
+}

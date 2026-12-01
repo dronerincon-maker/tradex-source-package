@@ -1,0 +1,21 @@
+{
+  "name": "@quantx/workbench",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./workbench": "./workbench.tsx",
+    "./schema": "./schema.ts",
+    "./server": "./server.ts",
+    "./styles.css": "./styles.css"
+  },
+  "peerDependencies": {
+    "react": "^19"
+  },
+  "dependencies": {
+    "lucide-react": "^1.16.0",
+    "zod": "^4.1.12",
+    "gsap": "^3.15.0",
+    "@gsap/react": "^2.1.2"
+  }
+}

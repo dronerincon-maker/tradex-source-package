@@ -1,0 +1,26 @@
+'use client'
+import * as React from 'react'
+import { analyze, num, type Bar, type Scenario } from '@/lib/signal-room/model'
+export function SignalChart({bars,scenario,showScenario=false,ema=true,vwap=false}:{bars:Bar[];scenario:Scenario;showScenario?:boolean;ema?:boolean;vwap?:boolean}){
+ const [hover,setHover]=React.useState<number|null>(null),id=React.useId().replace(/:/g,'');
+ if(!bars.length)return <div className="sr-empty">No bars available.</div>
+ const W=980,H=380,left=16,right=80,top=28,bottom=68,width=W-left-right,height=H-top-bottom;
+ const a=analyze(bars),levels=showScenario?[scenario.entry,scenario.stop,scenario.target]:[];
+ const min=Math.min(...bars.map(b=>b.low),...levels),max=Math.max(...bars.map(b=>b.high),...levels),pad=(max-min)*.1||1,lo=min-pad,hi=max+pad;
+ const x=(i:number)=>left+(i+.5)/bars.length*width,y=(p:number)=>top+(hi-p)/(hi-lo)*height;
+ const maxV=Math.max(...bars.map(b=>b.volume),1),candleWidth=Math.max(1.4,Math.min(9,width/bars.length*.6));
+ let e=bars[0].close;const em=bars.map(b=>{e=b.close*2/21+e*19/21;return e;});
+ const inspected=bars[Math.min(hover??bars.length-1,bars.length-1)];
+ return <div className="sr-chart-shell"><div className="sr-chart-readout"><span>{new Date(inspected.time*1000).toLocaleString('en-GB',{timeZone:'UTC',month:'short',day:'2-digit',hour:'2-digit',minute:'2-digit'})} UTC</span><span>O <b>{num(inspected.open)}</b></span><span>H <b>{num(inspected.high)}</b></span><span>L <b>{num(inspected.low)}</b></span><span>C <b>{num(inspected.close)}</b></span></div>
+ <svg viewBox={`0 0 ${W} ${H}`} className="sr-chart" role="img" aria-label={`Candlestick chart of ${bars.length} bars with optional EMA, window VWAP and scenario levels`} onMouseLeave={()=>setHover(null)} onMouseMove={event=>{const r=event.currentTarget.getBoundingClientRect();setHover(Math.max(0,Math.min(bars.length-1,Math.floor(((event.clientX-r.left)/r.width*W-left)/width*bars.length))))}}>
+ <defs><linearGradient id={`volume-${id}`} x1="0" y1="0" x2="0" y2="1"><stop stopColor="var(--sr-accent)" stopOpacity=".48"/><stop offset="1" stopColor="var(--sr-accent)" stopOpacity=".08"/></linearGradient></defs>
+ {[0,1,2,3,4].map(i=>{const py=top+i*height/4;return <g key={i}><line x1={left} x2={W-right} y1={py} y2={py} stroke="var(--sr-line)" strokeDasharray="3 5"/><text x={W-right+12} y={py+4} className="sr-axis">{num(hi-i*(hi-lo)/4)}</text></g>})}
+ {showScenario&&<><rect x={left} y={Math.min(y(scenario.entry),y(scenario.target))} width={width} height={Math.abs(y(scenario.entry)-y(scenario.target))} fill="var(--sr-up)" opacity=".08"/><rect x={left} y={Math.min(y(scenario.entry),y(scenario.stop))} width={width} height={Math.abs(y(scenario.entry)-y(scenario.stop))} fill="var(--sr-down)" opacity=".09"/>{[['ENTRY',scenario.entry,'var(--sr-accent)'],['INVALIDATION',scenario.stop,'var(--sr-down)'],['TARGET',scenario.target,'var(--sr-up)']].map(([label,price,color])=><g key={label}><line x1={left} x2={W-right} y1={y(Number(price))} y2={y(Number(price))} stroke={String(color)} strokeDasharray="6 4"/><rect x={left+8} y={y(Number(price))-17} width={label==='INVALIDATION'?148:120} height={16} rx={3} fill="var(--sr-panel)"/><text x={left+13} y={y(Number(price))-5} fill={String(color)} fontSize="10" fontFamily="monospace">{label} {num(Number(price))}</text></g>)}</>}
+ {bars.map((b,i)=><g key={b.time}><rect x={x(i)-candleWidth/2} y={H-34-b.volume/maxV*29} width={candleWidth} height={b.volume/maxV*29} fill={`url(#volume-${id})`}/><line x1={x(i)} x2={x(i)} y1={y(b.high)} y2={y(b.low)} stroke={b.close>=b.open?'var(--sr-up)':'var(--sr-down)'} strokeWidth="1.15"/><rect x={x(i)-candleWidth/2} y={Math.min(y(b.open),y(b.close))} width={candleWidth} height={Math.max(1.5,Math.abs(y(b.open)-y(b.close)))} rx=".5" fill={b.close>=b.open?'var(--sr-up)':'var(--sr-down)'}/></g>)}
+ {ema&&<path d={em.map((v,i)=>`${i?'L':'M'}${x(i)},${y(v)}`).join(' ')} stroke="var(--sr-accent)" strokeWidth="1.5" fill="none"/>}
+ {vwap&&<line x1={left} x2={W-right} y1={y(a.vwap)} y2={y(a.vwap)} stroke="var(--sr-gold)" strokeWidth="1.5" strokeDasharray="5 4"/>}
+ <line x1={left} x2={W-right} y1={y(bars.at(-1)!.close)} y2={y(bars.at(-1)!.close)} stroke="var(--sr-up)" opacity=".5" strokeDasharray="2 5"/><rect x={W-right+4} y={y(bars.at(-1)!.close)-10} width={74} height={20} rx="4" fill="var(--sr-up)"/><text x={W-right+10} y={y(bars.at(-1)!.close)+4} fill="white" fontSize="10" fontFamily="monospace">{num(bars.at(-1)!.close)}</text>
+ {hover!==null&&<line x1={x(hover)} x2={x(hover)} y1={top} y2={H-34} stroke="var(--sr-muted)" opacity=".6" strokeDasharray="3 3"/>}
+ {[0,.25,.5,.75,1].map((f,i)=>{const b=bars[Math.floor(f*(bars.length-1))];return <text key={i} x={x(Math.floor(f*(bars.length-1)))} y={H-9} textAnchor="middle" className="sr-axis">{bars[1].time-bars[0].time>=43200?new Date(b.time*1000).toLocaleDateString('en-GB',{timeZone:'UTC',month:'short',day:'numeric'}):new Date(b.time*1000).toLocaleTimeString('en-GB',{timeZone:'UTC',hour:'2-digit',minute:'2-digit'})}</text>})}
+ </svg><div className="sr-chart-legend"><span><i className="sr-dot up"/> Up candle</span><span><i className="sr-dot down"/> Down candle</span>{ema&&<span><i className="sr-dot accent"/> EMA 20</span>}{vwap&&<span><i className="sr-dot gold"/> Window VWAP</span>}<span className="sr-push">UTC · {bars.length} bars</span></div></div>
+}

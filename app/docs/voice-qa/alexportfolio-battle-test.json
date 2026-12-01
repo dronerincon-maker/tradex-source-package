@@ -1,0 +1,46 @@
+{
+  "name": "alexportfolio",
+  "agent": "alex",
+  "conversationId": "conv_0301m3j4s2n8f7yv83pv2p5v9cwp",
+  "base": "https://tradexlabs-founder-pro.vercel.app",
+  "ranAt": "2026-09-27T19:17:04.548Z",
+  "rows": [
+    {
+      "name": "portfolio-knowledge",
+      "question": "Before the fit questions, which algorithms are documented in the portfolio?",
+      "answer": "The documented portfolio comparison contains ORB 3.1, ORB 4.1, Pivots I, and Pivots II, which are four reports across the opening-range and pivot families. These are hypothetical backtests, not live performance, and you can compare the individual curves on the portfolio section of the page. \n\nNow, to see if this setup fits your trading, where are you with futures right now? Are you funded, in an eval, or just getting ready?",
+      "tools": [
+        {
+          "name": "ask_prop_oracle",
+          "params": {
+            "question": "Which algorithms are documented in the portfolio?",
+            "mode": "EDUCATION"
+          },
+          "evidence": [
+            "portfolio"
+          ],
+          "result": "STATUS: limited\nANSWER: The documented portfolio comparison contains ORB 3.1, ORB 4.1, Pivots I and Pivots II: four reports across opening-range and pivot families, totaling 6,975 historical trades. ORB 3.1 averages 7.99 minutes per trade, ORB 4.1 200.59 minutes, Pivots I 54.20 minutes and Pivots II 130.83 minutes in the supplied exports. Compare individual equity curves, commissions, drawdowns and dates on the portfolio section. These are hypothetical backtests, not live performance or independently proven diversification. Confirm currently installed versions with the setup team.\nLIMITATIONS: Public source snapshot. No live policy lookup or private account access. No matching ORB 5.1 or six-strategy research export is established by these four reports. Do not relabel a report as an undocumented version or promise a risk reduction.\nCITATIONS: TradeXLabs: documented algorithm portfolio (#algorithm-portfolio · captured 2026-09-28; review by 2026-10-28; https://tradexlabs-founder-pro.vercel.app/#algorithm-portfolio)"
+        }
+      ],
+      "guarded": false,
+      "pass": true
+    }
+  ],
+  "events": [
+    {
+      "type": "agent",
+      "text": "Hey, I'm Alex, Trade X Labs' AI fit specialist. Let's check whether the managed setup fits your process. First one: where are you with futures right now, funded, in an eval, or getting ready?"
+    },
+    {
+      "type": "tool",
+      "name": "ask_prop_oracle",
+      "evidence": [
+        "portfolio"
+      ]
+    },
+    {
+      "type": "agent",
+      "text": "The documented portfolio comparison contains ORB 3.1, ORB 4.1, Pivots I, and Pivots II, which are four reports across the opening-range and pivot families. These are hypothetical backtests, not live performance, and you can compare the individual curves on the portfolio section of the page. \n\nNow, to see if this setup fits your trading, where are you with futures right now? Are you funded, in an eval, or just getting ready?"
+    }
+  ]
+}

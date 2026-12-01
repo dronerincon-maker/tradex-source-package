@@ -1,0 +1,1337 @@
+{
+  "policies": [
+    {
+      "cmd": "SELECT",
+      "qual": "app.is_tenant_member(id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "tenants",
+      "permissive": "PERMISSIVE",
+      "policyname": "tenants_select_member",
+      "schemaname": "app",
+      "with_check": null
+    },
+    {
+      "cmd": "UPDATE",
+      "qual": "app.has_tenant_role(id, ARRAY['admin'::text, 'owner'::text])",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "tenants",
+      "permissive": "PERMISSIVE",
+      "policyname": "tenants_update_admin",
+      "schemaname": "app",
+      "with_check": "app.has_tenant_role(id, ARRAY['admin'::text, 'owner'::text])"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "((user_id = auth.uid()) OR app.has_any_role(ARRAY['support'::text, 'admin'::text, 'owner'::text]))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "profiles",
+      "permissive": "PERMISSIVE",
+      "policyname": "profiles_select_own_or_staff",
+      "schemaname": "app",
+      "with_check": null
+    },
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "profiles",
+      "permissive": "PERMISSIVE",
+      "policyname": "profiles_insert_own",
+      "schemaname": "app",
+      "with_check": "(user_id = auth.uid())"
+    },
+    {
+      "cmd": "UPDATE",
+      "qual": "(user_id = auth.uid())",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "profiles",
+      "permissive": "PERMISSIVE",
+      "policyname": "profiles_update_own",
+      "schemaname": "app",
+      "with_check": "(user_id = auth.uid())"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "((user_id = auth.uid()) OR app.has_tenant_role(tenant_id, ARRAY['support'::text, 'admin'::text, 'owner'::text]))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "tenant_memberships",
+      "permissive": "PERMISSIVE",
+      "policyname": "memberships_select",
+      "schemaname": "app",
+      "with_check": null
+    },
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "tenant_memberships",
+      "permissive": "PERMISSIVE",
+      "policyname": "memberships_insert_admin",
+      "schemaname": "app",
+      "with_check": "app.has_tenant_role(tenant_id, ARRAY['admin'::text, 'owner'::text])"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "app.can_read_source_version(source_version_id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "source_chunks",
+      "permissive": "PERMISSIVE",
+      "policyname": "source_chunks_select",
+      "schemaname": "app",
+      "with_check": null
+    },
+    {
+      "cmd": "ALL",
+      "qual": "app.can_manage_sources()",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "source_chunks",
+      "permissive": "PERMISSIVE",
+      "policyname": "source_chunks_manage",
+      "schemaname": "app",
+      "with_check": "app.can_manage_sources()"
+    },
+    {
+      "cmd": "UPDATE",
+      "qual": "app.has_tenant_role(tenant_id, ARRAY['admin'::text, 'owner'::text])",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "tenant_memberships",
+      "permissive": "PERMISSIVE",
+      "policyname": "memberships_update_admin",
+      "schemaname": "app",
+      "with_check": "app.has_tenant_role(tenant_id, ARRAY['admin'::text, 'owner'::text])"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "(((customer_visible = true) AND (status = 'active'::text) AND ((effective_from IS NULL) OR (effective_from <= timezone('utc'::text, now()))) AND ((effective_to IS NULL) OR (effective_to > timezone('utc'::text, now())))) OR app.has_any_role(ARRAY['support'::text, 'researcher'::text, 'compliance'::text, 'admin'::text, 'owner'::text]))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "product_offers",
+      "permissive": "PERMISSIVE",
+      "policyname": "product_offers_select",
+      "schemaname": "app",
+      "with_check": null
+    },
+    {
+      "cmd": "ALL",
+      "qual": "app.has_any_role(ARRAY['admin'::text, 'owner'::text])",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "product_offers",
+      "permissive": "PERMISSIVE",
+      "policyname": "product_offers_manage",
+      "schemaname": "app",
+      "with_check": "app.has_any_role(ARRAY['admin'::text, 'owner'::text])"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "(((customer_visible = true) AND (status = 'active'::text) AND ((effective_from IS NULL) OR (effective_from <= timezone('utc'::text, now()))) AND ((effective_to IS NULL) OR (effective_to > timezone('utc'::text, now())))) OR app.has_any_role(ARRAY['support'::text, 'researcher'::text, 'compliance'::text, 'admin'::text, 'owner'::text]))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "product_features",
+      "permissive": "PERMISSIVE",
+      "policyname": "product_features_select",
+      "schemaname": "app",
+      "with_check": null
+    },
+    {
+      "cmd": "ALL",
+      "qual": "app.has_any_role(ARRAY['admin'::text, 'owner'::text])",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "product_features",
+      "permissive": "PERMISSIVE",
+      "policyname": "product_features_manage",
+      "schemaname": "app",
+      "with_check": "app.has_any_role(ARRAY['admin'::text, 'owner'::text])"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "(app.is_tenant_member(tenant_id) AND ((user_id = auth.uid()) OR (user_id IS NULL) OR app.has_tenant_role(tenant_id, ARRAY['support'::text, 'admin'::text, 'owner'::text])))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "entitlements",
+      "permissive": "PERMISSIVE",
+      "policyname": "entitlements_select",
+      "schemaname": "app",
+      "with_check": null
+    },
+    {
+      "cmd": "ALL",
+      "qual": "app.has_tenant_role(tenant_id, ARRAY['admin'::text, 'owner'::text])",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "entitlements",
+      "permissive": "PERMISSIVE",
+      "policyname": "entitlements_manage",
+      "schemaname": "app",
+      "with_check": "app.has_tenant_role(tenant_id, ARRAY['admin'::text, 'owner'::text])"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "(((tenant_id IS NULL) AND app.has_any_role(ARRAY['support'::text, 'researcher'::text, 'compliance'::text, 'admin'::text, 'owner'::text])) OR ((tenant_id IS NOT NULL) AND app.is_tenant_member(tenant_id)))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "feature_flags",
+      "permissive": "PERMISSIVE",
+      "policyname": "feature_flags_select",
+      "schemaname": "app",
+      "with_check": null
+    },
+    {
+      "cmd": "ALL",
+      "qual": "(app.has_any_role(ARRAY['admin'::text, 'owner'::text]) AND ((tenant_id IS NULL) OR app.has_tenant_role(tenant_id, ARRAY['admin'::text, 'owner'::text])))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "feature_flags",
+      "permissive": "PERMISSIVE",
+      "policyname": "feature_flags_manage",
+      "schemaname": "app",
+      "with_check": "(app.has_any_role(ARRAY['admin'::text, 'owner'::text]) AND ((tenant_id IS NULL) OR app.has_tenant_role(tenant_id, ARRAY['admin'::text, 'owner'::text])))"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "(app.can_manage_sources() OR (EXISTS ( SELECT 1\n   FROM app.source_versions sv\n  WHERE ((sv.document_id = source_documents.id) AND app.can_read_source_version(sv.id)))))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "source_documents",
+      "permissive": "PERMISSIVE",
+      "policyname": "source_documents_select",
+      "schemaname": "app",
+      "with_check": null
+    },
+    {
+      "cmd": "ALL",
+      "qual": "app.can_manage_sources()",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "source_documents",
+      "permissive": "PERMISSIVE",
+      "policyname": "source_documents_manage",
+      "schemaname": "app",
+      "with_check": "(app.can_manage_sources() AND ((tenant_id IS NULL) OR app.is_tenant_member(tenant_id)))"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "app.can_read_source_version(id)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "source_versions",
+      "permissive": "PERMISSIVE",
+      "policyname": "source_versions_select",
+      "schemaname": "app",
+      "with_check": null
+    },
+    {
+      "cmd": "ALL",
+      "qual": "app.can_manage_sources()",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "source_versions",
+      "permissive": "PERMISSIVE",
+      "policyname": "source_versions_manage",
+      "schemaname": "app",
+      "with_check": "app.can_manage_sources()"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "app.can_manage_sources()",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "source_approvals",
+      "permissive": "PERMISSIVE",
+      "policyname": "source_approvals_select",
+      "schemaname": "app",
+      "with_check": null
+    },
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "source_approvals",
+      "permissive": "PERMISSIVE",
+      "policyname": "source_approvals_insert",
+      "schemaname": "app",
+      "with_check": "(app.can_manage_sources() AND (reviewer_user_id = auth.uid()))"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "app.can_manage_sources()",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "ingestion_jobs",
+      "permissive": "PERMISSIVE",
+      "policyname": "ingestion_jobs_staff",
+      "schemaname": "app",
+      "with_check": null
+    },
+    {
+      "cmd": "ALL",
+      "qual": "app.can_manage_sources()",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "ingestion_jobs",
+      "permissive": "PERMISSIVE",
+      "policyname": "ingestion_jobs_manage",
+      "schemaname": "app",
+      "with_check": "app.can_manage_sources()"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "((status = 'supported'::text) OR app.has_any_role(ARRAY['support'::text, 'researcher'::text, 'compliance'::text, 'admin'::text, 'owner'::text]))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "firms",
+      "permissive": "PERMISSIVE",
+      "policyname": "firms_select",
+      "schemaname": "app",
+      "with_check": null
+    },
+    {
+      "cmd": "ALL",
+      "qual": "app.can_manage_sources()",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "firms",
+      "permissive": "PERMISSIVE",
+      "policyname": "firms_manage",
+      "schemaname": "app",
+      "with_check": "app.can_manage_sources()"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "(((status = 'approved'::text) AND app.can_read_source_version(source_version_id)) OR app.can_manage_sources())",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "firm_rule_snapshots",
+      "permissive": "PERMISSIVE",
+      "policyname": "rule_snapshots_select",
+      "schemaname": "app",
+      "with_check": null
+    },
+    {
+      "cmd": "ALL",
+      "qual": "app.can_manage_sources()",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "firm_rule_snapshots",
+      "permissive": "PERMISSIVE",
+      "policyname": "rule_snapshots_manage",
+      "schemaname": "app",
+      "with_check": "app.can_manage_sources()"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1\n   FROM app.firm_rule_snapshots frs\n  WHERE ((frs.id = firm_rules.snapshot_id) AND (((frs.status = 'approved'::text) AND app.can_read_source_version(frs.source_version_id)) OR app.can_manage_sources()))))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "firm_rules",
+      "permissive": "PERMISSIVE",
+      "policyname": "firm_rules_select",
+      "schemaname": "app",
+      "with_check": null
+    },
+    {
+      "cmd": "ALL",
+      "qual": "app.can_manage_sources()",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "firm_rules",
+      "permissive": "PERMISSIVE",
+      "policyname": "firm_rules_manage",
+      "schemaname": "app",
+      "with_check": "app.can_manage_sources()"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "(((status = 'active'::text) AND (customer_visible = true)) OR app.can_manage_sources() OR app.has_any_role(ARRAY['support'::text]))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "algorithms",
+      "permissive": "PERMISSIVE",
+      "policyname": "algorithms_select",
+      "schemaname": "app",
+      "with_check": null
+    },
+    {
+      "cmd": "ALL",
+      "qual": "app.can_manage_sources()",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "algorithms",
+      "permissive": "PERMISSIVE",
+      "policyname": "algorithms_manage",
+      "schemaname": "app",
+      "with_check": "app.can_manage_sources()"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "(((status = 'active'::text) AND (EXISTS ( SELECT 1\n   FROM app.algorithms a\n  WHERE ((a.id = algorithm_versions.algorithm_id) AND (a.status = 'active'::text) AND (a.customer_visible = true)))) AND (source_version_id IS NOT NULL) AND app.can_read_source_version(source_version_id)) OR app.can_manage_sources() OR app.has_any_role(ARRAY['support'::text]))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "algorithm_versions",
+      "permissive": "PERMISSIVE",
+      "policyname": "algorithm_versions_select",
+      "schemaname": "app",
+      "with_check": null
+    },
+    {
+      "cmd": "ALL",
+      "qual": "app.can_manage_sources()",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "algorithm_versions",
+      "permissive": "PERMISSIVE",
+      "policyname": "algorithm_versions_manage",
+      "schemaname": "app",
+      "with_check": "app.can_manage_sources()"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "(((status = 'approved'::text) AND (synthetic = false) AND app.can_read_source_version(source_version_id)) OR app.can_manage_sources() OR app.has_any_role(ARRAY['support'::text]))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "evidence_packages",
+      "permissive": "PERMISSIVE",
+      "policyname": "evidence_packages_select",
+      "schemaname": "app",
+      "with_check": null
+    },
+    {
+      "cmd": "ALL",
+      "qual": "app.can_manage_sources()",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "evidence_packages",
+      "permissive": "PERMISSIVE",
+      "policyname": "evidence_packages_manage",
+      "schemaname": "app",
+      "with_check": "app.can_manage_sources()"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1\n   FROM app.evidence_packages ep\n  WHERE ((ep.id = evidence_metrics.evidence_package_id) AND (((ep.status = 'approved'::text) AND (ep.synthetic = false) AND app.can_read_source_version(ep.source_version_id)) OR app.can_manage_sources() OR app.has_any_role(ARRAY['support'::text])))))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "evidence_metrics",
+      "permissive": "PERMISSIVE",
+      "policyname": "evidence_metrics_select",
+      "schemaname": "app",
+      "with_check": null
+    },
+    {
+      "cmd": "ALL",
+      "qual": "app.can_manage_sources()",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "evidence_metrics",
+      "permissive": "PERMISSIVE",
+      "policyname": "evidence_metrics_manage",
+      "schemaname": "app",
+      "with_check": "app.can_manage_sources()"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "(app.is_tenant_member(tenant_id) AND ((owner_user_id = auth.uid()) OR app.has_tenant_role(tenant_id, ARRAY['support'::text, 'admin'::text, 'owner'::text])))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "accounts",
+      "permissive": "PERMISSIVE",
+      "policyname": "accounts_select",
+      "schemaname": "app",
+      "with_check": null
+    },
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "accounts",
+      "permissive": "PERMISSIVE",
+      "policyname": "accounts_insert_own",
+      "schemaname": "app",
+      "with_check": "(app.is_tenant_member(tenant_id) AND (owner_user_id = auth.uid()))"
+    },
+    {
+      "cmd": "UPDATE",
+      "qual": "(app.is_tenant_member(tenant_id) AND ((owner_user_id = auth.uid()) OR app.has_tenant_role(tenant_id, ARRAY['support'::text, 'admin'::text, 'owner'::text])))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "accounts",
+      "permissive": "PERMISSIVE",
+      "policyname": "accounts_update",
+      "schemaname": "app",
+      "with_check": "(app.is_tenant_member(tenant_id) AND ((owner_user_id = auth.uid()) OR app.has_tenant_role(tenant_id, ARRAY['support'::text, 'admin'::text, 'owner'::text])))"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "(app.is_tenant_member(tenant_id) AND (EXISTS ( SELECT 1\n   FROM app.accounts a\n  WHERE ((a.id = account_snapshots.account_id) AND ((a.owner_user_id = auth.uid()) OR app.has_tenant_role(a.tenant_id, ARRAY['support'::text, 'admin'::text, 'owner'::text]))))))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "account_snapshots",
+      "permissive": "PERMISSIVE",
+      "policyname": "account_snapshots_select",
+      "schemaname": "app",
+      "with_check": null
+    },
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "account_snapshots",
+      "permissive": "PERMISSIVE",
+      "policyname": "account_snapshots_insert",
+      "schemaname": "app",
+      "with_check": "(app.is_tenant_member(tenant_id) AND (EXISTS ( SELECT 1\n   FROM app.accounts a\n  WHERE ((a.id = account_snapshots.account_id) AND (a.owner_user_id = auth.uid())))))"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "(app.is_tenant_member(tenant_id) AND ((user_id = auth.uid()) OR app.has_tenant_role(tenant_id, ARRAY['support'::text, 'admin'::text, 'owner'::text])))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "conversations",
+      "permissive": "PERMISSIVE",
+      "policyname": "conversations_select",
+      "schemaname": "app",
+      "with_check": null
+    },
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "conversations",
+      "permissive": "PERMISSIVE",
+      "policyname": "conversations_insert_own",
+      "schemaname": "app",
+      "with_check": "(app.is_tenant_member(tenant_id) AND (user_id = auth.uid()))"
+    },
+    {
+      "cmd": "UPDATE",
+      "qual": "(app.is_tenant_member(tenant_id) AND ((user_id = auth.uid()) OR app.has_tenant_role(tenant_id, ARRAY['support'::text, 'admin'::text, 'owner'::text])))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "conversations",
+      "permissive": "PERMISSIVE",
+      "policyname": "conversations_update",
+      "schemaname": "app",
+      "with_check": "(app.is_tenant_member(tenant_id) AND ((user_id = auth.uid()) OR app.has_tenant_role(tenant_id, ARRAY['support'::text, 'admin'::text, 'owner'::text])))"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "(app.is_tenant_member(tenant_id) AND ((user_id = auth.uid()) OR app.has_tenant_role(tenant_id, ARRAY['support'::text, 'admin'::text, 'owner'::text])))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "oracle_answers",
+      "permissive": "PERMISSIVE",
+      "policyname": "oracle_answers_select",
+      "schemaname": "app",
+      "with_check": null
+    },
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "oracle_answers",
+      "permissive": "PERMISSIVE",
+      "policyname": "oracle_answers_insert_own",
+      "schemaname": "app",
+      "with_check": "(app.is_tenant_member(tenant_id) AND (user_id = auth.uid()))"
+    },
+    {
+      "cmd": "ALL",
+      "qual": "app.has_any_role(ARRAY['support'::text, 'researcher'::text, 'compliance'::text, 'admin'::text, 'owner'::text])",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "eval_runs",
+      "permissive": "PERMISSIVE",
+      "policyname": "eval_runs_staff",
+      "schemaname": "app",
+      "with_check": "app.has_any_role(ARRAY['researcher'::text, 'compliance'::text, 'admin'::text, 'owner'::text])"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1\n   FROM app.oracle_answers oa\n  WHERE ((oa.id = answer_citations.answer_id) AND app.is_tenant_member(oa.tenant_id) AND ((oa.user_id = auth.uid()) OR app.has_tenant_role(oa.tenant_id, ARRAY['support'::text, 'admin'::text, 'owner'::text])))))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "answer_citations",
+      "permissive": "PERMISSIVE",
+      "policyname": "answer_citations_select",
+      "schemaname": "app",
+      "with_check": null
+    },
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "answer_citations",
+      "permissive": "PERMISSIVE",
+      "policyname": "answer_citations_insert",
+      "schemaname": "app",
+      "with_check": "(EXISTS ( SELECT 1\n   FROM app.oracle_answers oa\n  WHERE ((oa.id = answer_citations.answer_id) AND (oa.user_id = auth.uid()) AND app.is_tenant_member(oa.tenant_id))))"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "(EXISTS ( SELECT 1\n   FROM app.oracle_answers oa\n  WHERE ((oa.id = answer_calculations.answer_id) AND app.is_tenant_member(oa.tenant_id) AND ((oa.user_id = auth.uid()) OR app.has_tenant_role(oa.tenant_id, ARRAY['support'::text, 'admin'::text, 'owner'::text])))))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "answer_calculations",
+      "permissive": "PERMISSIVE",
+      "policyname": "answer_calculations_select",
+      "schemaname": "app",
+      "with_check": null
+    },
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "answer_calculations",
+      "permissive": "PERMISSIVE",
+      "policyname": "answer_calculations_insert",
+      "schemaname": "app",
+      "with_check": "(EXISTS ( SELECT 1\n   FROM app.oracle_answers oa\n  WHERE ((oa.id = answer_calculations.answer_id) AND (oa.user_id = auth.uid()) AND app.is_tenant_member(oa.tenant_id))))"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "((user_id = auth.uid()) OR app.has_tenant_role(tenant_id, ARRAY['support'::text, 'admin'::text, 'owner'::text]))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "feedback",
+      "permissive": "PERMISSIVE",
+      "policyname": "feedback_select",
+      "schemaname": "app",
+      "with_check": null
+    },
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "feedback",
+      "permissive": "PERMISSIVE",
+      "policyname": "feedback_insert",
+      "schemaname": "app",
+      "with_check": "((user_id = auth.uid()) AND app.is_tenant_member(tenant_id) AND (EXISTS ( SELECT 1\n   FROM app.oracle_answers oa\n  WHERE ((oa.id = feedback.answer_id) AND (oa.user_id = auth.uid()) AND (oa.tenant_id = feedback.tenant_id)))))"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "((requested_by = auth.uid()) OR app.has_tenant_role(tenant_id, ARRAY['support'::text, 'admin'::text, 'owner'::text]))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "support_actions",
+      "permissive": "PERMISSIVE",
+      "policyname": "support_actions_select",
+      "schemaname": "app",
+      "with_check": null
+    },
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "support_actions",
+      "permissive": "PERMISSIVE",
+      "policyname": "support_actions_insert",
+      "schemaname": "app",
+      "with_check": "((requested_by = auth.uid()) AND app.is_tenant_member(tenant_id))"
+    },
+    {
+      "cmd": "UPDATE",
+      "qual": "((requested_by = auth.uid()) OR app.has_tenant_role(tenant_id, ARRAY['support'::text, 'admin'::text, 'owner'::text]))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "support_actions",
+      "permissive": "PERMISSIVE",
+      "policyname": "support_actions_update",
+      "schemaname": "app",
+      "with_check": "((requested_by = auth.uid()) OR app.has_tenant_role(tenant_id, ARRAY['support'::text, 'admin'::text, 'owner'::text]))"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "((tenant_id IS NOT NULL) AND app.has_tenant_role(tenant_id, ARRAY['support'::text, 'compliance'::text, 'admin'::text, 'owner'::text]))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "audit_events",
+      "permissive": "PERMISSIVE",
+      "policyname": "audit_events_select_staff",
+      "schemaname": "app",
+      "with_check": null
+    },
+    {
+      "cmd": "ALL",
+      "qual": "app.has_any_role(ARRAY['support'::text, 'researcher'::text, 'compliance'::text, 'admin'::text, 'owner'::text])",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "incidents",
+      "permissive": "PERMISSIVE",
+      "policyname": "incidents_staff",
+      "schemaname": "app",
+      "with_check": "app.has_any_role(ARRAY['support'::text, 'researcher'::text, 'compliance'::text, 'admin'::text, 'owner'::text])"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "app.has_any_role(ARRAY['support'::text, 'researcher'::text, 'compliance'::text, 'admin'::text, 'owner'::text])",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "releases",
+      "permissive": "PERMISSIVE",
+      "policyname": "releases_staff_select",
+      "schemaname": "app",
+      "with_check": null
+    },
+    {
+      "cmd": "ALL",
+      "qual": "app.has_any_role(ARRAY['compliance'::text, 'admin'::text, 'owner'::text])",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "releases",
+      "permissive": "PERMISSIVE",
+      "policyname": "releases_admin_manage",
+      "schemaname": "app",
+      "with_check": "app.has_any_role(ARRAY['compliance'::text, 'admin'::text, 'owner'::text])"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "app.has_any_role(ARRAY['support'::text, 'researcher'::text, 'compliance'::text, 'admin'::text, 'owner'::text])",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "eval_cases",
+      "permissive": "PERMISSIVE",
+      "policyname": "eval_cases_staff_select",
+      "schemaname": "app",
+      "with_check": null
+    },
+    {
+      "cmd": "ALL",
+      "qual": "app.has_any_role(ARRAY['researcher'::text, 'compliance'::text, 'admin'::text, 'owner'::text])",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "eval_cases",
+      "permissive": "PERMISSIVE",
+      "policyname": "eval_cases_manage",
+      "schemaname": "app",
+      "with_check": "app.has_any_role(ARRAY['researcher'::text, 'compliance'::text, 'admin'::text, 'owner'::text])"
+    },
+    {
+      "cmd": "ALL",
+      "qual": "app.has_any_role(ARRAY['support'::text, 'researcher'::text, 'compliance'::text, 'admin'::text, 'owner'::text])",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "eval_results",
+      "permissive": "PERMISSIVE",
+      "policyname": "eval_results_staff",
+      "schemaname": "app",
+      "with_check": "app.has_any_role(ARRAY['researcher'::text, 'compliance'::text, 'admin'::text, 'owner'::text])"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "((user_id = auth.uid()) AND app.is_tenant_member(tenant_id))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "idempotency_records",
+      "permissive": "PERMISSIVE",
+      "policyname": "idempotency_select_own",
+      "schemaname": "app",
+      "with_check": null
+    },
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "idempotency_records",
+      "permissive": "PERMISSIVE",
+      "policyname": "idempotency_insert_own",
+      "schemaname": "app",
+      "with_check": "((user_id = auth.uid()) AND app.is_tenant_member(tenant_id))"
+    },
+    {
+      "cmd": "UPDATE",
+      "qual": "((user_id = auth.uid()) AND app.is_tenant_member(tenant_id))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "idempotency_records",
+      "permissive": "PERMISSIVE",
+      "policyname": "idempotency_update_own",
+      "schemaname": "app",
+      "with_check": "((user_id = auth.uid()) AND app.is_tenant_member(tenant_id))"
+    }
+  ],
+  "triggers": [
+    {
+      "name": "tenants_set_updated_at",
+      "definition": "CREATE TRIGGER tenants_set_updated_at BEFORE UPDATE ON app.tenants FOR EACH ROW EXECUTE FUNCTION app.set_updated_at()"
+    },
+    {
+      "name": "profiles_set_updated_at",
+      "definition": "CREATE TRIGGER profiles_set_updated_at BEFORE UPDATE ON app.profiles FOR EACH ROW EXECUTE FUNCTION app.set_updated_at()"
+    },
+    {
+      "name": "memberships_set_updated_at",
+      "definition": "CREATE TRIGGER memberships_set_updated_at BEFORE UPDATE ON app.tenant_memberships FOR EACH ROW EXECUTE FUNCTION app.set_updated_at()"
+    },
+    {
+      "name": "product_offers_set_updated_at",
+      "definition": "CREATE TRIGGER product_offers_set_updated_at BEFORE UPDATE ON app.product_offers FOR EACH ROW EXECUTE FUNCTION app.set_updated_at()"
+    },
+    {
+      "name": "product_features_set_updated_at",
+      "definition": "CREATE TRIGGER product_features_set_updated_at BEFORE UPDATE ON app.product_features FOR EACH ROW EXECUTE FUNCTION app.set_updated_at()"
+    },
+    {
+      "name": "entitlements_set_updated_at",
+      "definition": "CREATE TRIGGER entitlements_set_updated_at BEFORE UPDATE ON app.entitlements FOR EACH ROW EXECUTE FUNCTION app.set_updated_at()"
+    },
+    {
+      "name": "feature_flags_set_updated_at",
+      "definition": "CREATE TRIGGER feature_flags_set_updated_at BEFORE UPDATE ON app.feature_flags FOR EACH ROW EXECUTE FUNCTION app.set_updated_at()"
+    },
+    {
+      "name": "source_documents_set_updated_at",
+      "definition": "CREATE TRIGGER source_documents_set_updated_at BEFORE UPDATE ON app.source_documents FOR EACH ROW EXECUTE FUNCTION app.set_updated_at()"
+    },
+    {
+      "name": "source_versions_guard_mutation",
+      "definition": "CREATE TRIGGER source_versions_guard_mutation BEFORE UPDATE ON app.source_versions FOR EACH ROW EXECUTE FUNCTION app.guard_source_version_mutation()"
+    },
+    {
+      "name": "source_approvals_append_only_update",
+      "definition": "CREATE TRIGGER source_approvals_append_only_update BEFORE UPDATE ON app.source_approvals FOR EACH ROW EXECUTE FUNCTION app.prevent_update_delete()"
+    },
+    {
+      "name": "source_approvals_append_only_delete",
+      "definition": "CREATE TRIGGER source_approvals_append_only_delete BEFORE DELETE ON app.source_approvals FOR EACH ROW EXECUTE FUNCTION app.prevent_update_delete()"
+    },
+    {
+      "name": "firms_set_updated_at",
+      "definition": "CREATE TRIGGER firms_set_updated_at BEFORE UPDATE ON app.firms FOR EACH ROW EXECUTE FUNCTION app.set_updated_at()"
+    },
+    {
+      "name": "algorithms_set_updated_at",
+      "definition": "CREATE TRIGGER algorithms_set_updated_at BEFORE UPDATE ON app.algorithms FOR EACH ROW EXECUTE FUNCTION app.set_updated_at()"
+    },
+    {
+      "name": "evidence_packages_guard_mutation",
+      "definition": "CREATE TRIGGER evidence_packages_guard_mutation BEFORE UPDATE ON app.evidence_packages FOR EACH ROW EXECUTE FUNCTION app.guard_approved_evidence_mutation()"
+    },
+    {
+      "name": "accounts_set_updated_at",
+      "definition": "CREATE TRIGGER accounts_set_updated_at BEFORE UPDATE ON app.accounts FOR EACH ROW EXECUTE FUNCTION app.set_updated_at()"
+    },
+    {
+      "name": "conversations_set_updated_at",
+      "definition": "CREATE TRIGGER conversations_set_updated_at BEFORE UPDATE ON app.conversations FOR EACH ROW EXECUTE FUNCTION app.set_updated_at()"
+    },
+    {
+      "name": "incidents_set_updated_at",
+      "definition": "CREATE TRIGGER incidents_set_updated_at BEFORE UPDATE ON app.incidents FOR EACH ROW EXECUTE FUNCTION app.set_updated_at()"
+    },
+    {
+      "name": "eval_cases_set_updated_at",
+      "definition": "CREATE TRIGGER eval_cases_set_updated_at BEFORE UPDATE ON app.eval_cases FOR EACH ROW EXECUTE FUNCTION app.set_updated_at()"
+    },
+    {
+      "name": "audit_events_append_only_update",
+      "definition": "CREATE TRIGGER audit_events_append_only_update BEFORE UPDATE ON app.audit_events FOR EACH ROW EXECUTE FUNCTION app.prevent_update_delete()"
+    },
+    {
+      "name": "audit_events_append_only_delete",
+      "definition": "CREATE TRIGGER audit_events_append_only_delete BEFORE DELETE ON app.audit_events FOR EACH ROW EXECUTE FUNCTION app.prevent_update_delete()"
+    },
+    {
+      "name": "oracle_answers_append_only_update",
+      "definition": "CREATE TRIGGER oracle_answers_append_only_update BEFORE UPDATE ON app.oracle_answers FOR EACH ROW EXECUTE FUNCTION app.prevent_update_delete()"
+    },
+    {
+      "name": "oracle_answers_append_only_delete",
+      "definition": "CREATE TRIGGER oracle_answers_append_only_delete BEFORE DELETE ON app.oracle_answers FOR EACH ROW EXECUTE FUNCTION app.prevent_update_delete()"
+    },
+    {
+      "name": "source_approvals_validate",
+      "definition": "CREATE TRIGGER source_approvals_validate BEFORE INSERT ON app.source_approvals FOR EACH ROW EXECUTE FUNCTION app.validate_source_approval()"
+    },
+    {
+      "name": "source_versions_validate_approval_transition",
+      "definition": "CREATE TRIGGER source_versions_validate_approval_transition BEFORE INSERT OR UPDATE OF status ON app.source_versions FOR EACH ROW EXECUTE FUNCTION app.validate_source_version_approval_transition()"
+    },
+    {
+      "name": "source_chunks_sync_tenant",
+      "definition": "CREATE TRIGGER source_chunks_sync_tenant BEFORE INSERT OR UPDATE OF source_version_id ON app.source_chunks FOR EACH ROW EXECUTE FUNCTION app.sync_source_chunk_tenant()"
+    },
+    {
+      "name": "source_chunks_guard_mutation",
+      "definition": "CREATE TRIGGER source_chunks_guard_mutation BEFORE INSERT OR DELETE OR UPDATE ON app.source_chunks FOR EACH ROW EXECUTE FUNCTION app.guard_source_chunk_mutation()"
+    },
+    {
+      "name": "account_snapshots_sync_tenant",
+      "definition": "CREATE TRIGGER account_snapshots_sync_tenant BEFORE INSERT OR UPDATE OF account_id ON app.account_snapshots FOR EACH ROW EXECUTE FUNCTION app.sync_account_snapshot_tenant()"
+    },
+    {
+      "name": "support_actions_validate_transition",
+      "definition": "CREATE TRIGGER support_actions_validate_transition BEFORE INSERT OR UPDATE ON app.support_actions FOR EACH ROW EXECUTE FUNCTION app.validate_support_action_transition()"
+    },
+    {
+      "name": "releases_validate_gate",
+      "definition": "CREATE TRIGGER releases_validate_gate BEFORE INSERT OR UPDATE OF status ON app.releases FOR EACH ROW EXECUTE FUNCTION app.validate_release_gate()"
+    }
+  ],
+  "functions": [
+    {
+      "name": "rls_auto_enable",
+      "schema": "public",
+      "definition": "CREATE OR REPLACE FUNCTION public.rls_auto_enable()\n RETURNS event_trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog'\nAS $function$\nDECLARE\n  cmd record;\nBEGIN\n  FOR cmd IN\n    SELECT *\n    FROM pg_event_trigger_ddl_commands()\n    WHERE command_tag IN ('CREATE TABLE', 'CREATE TABLE AS', 'SELECT INTO')\n      AND object_type IN ('table','partitioned table')\n  LOOP\n     IF cmd.schema_name IS NOT NULL AND cmd.schema_name IN ('public') AND cmd.schema_name NOT IN ('pg_catalog','information_schema') AND cmd.schema_name NOT LIKE 'pg_toast%' AND cmd.schema_name NOT LIKE 'pg_temp%' THEN\n      BEGIN\n        EXECUTE format('alter table if exists %s enable row level security', cmd.object_identity);\n        RAISE LOG 'rls_auto_enable: enabled RLS on %', cmd.object_identity;\n      EXCEPTION\n        WHEN OTHERS THEN\n          RAISE LOG 'rls_auto_enable: failed to enable RLS on %', cmd.object_identity;\n      END;\n     ELSE\n        RAISE LOG 'rls_auto_enable: skip % (either system schema or not in enforced list: %.)', cmd.object_identity, cmd.schema_name;\n     END IF;\n  END LOOP;\nEND;\n$function$\n"
+    },
+    {
+      "name": "set_updated_at",
+      "schema": "app",
+      "definition": "CREATE OR REPLACE FUNCTION app.set_updated_at()\n RETURNS trigger\n LANGUAGE plpgsql\n SET search_path TO 'pg_catalog'\nAS $function$\nbegin\n  new.updated_at = timezone('utc', now());\n  return new;\nend;\n$function$\n"
+    },
+    {
+      "name": "prevent_update_delete",
+      "schema": "app",
+      "definition": "CREATE OR REPLACE FUNCTION app.prevent_update_delete()\n RETURNS trigger\n LANGUAGE plpgsql\n SET search_path TO 'pg_catalog'\nAS $function$\nbegin\n  raise exception '% is append-only', tg_table_name\n    using errcode = '55000';\nend;\n$function$\n"
+    },
+    {
+      "name": "sha256_text",
+      "schema": "app",
+      "definition": "CREATE OR REPLACE FUNCTION app.sha256_text(p_value text)\n RETURNS text\n LANGUAGE sql\n IMMUTABLE STRICT\n SET search_path TO 'pg_catalog', 'extensions'\nAS $function$\n  select encode(extensions.digest(convert_to(p_value, 'utf8'), 'sha256'), 'hex');\n$function$\n"
+    },
+    {
+      "name": "current_actor_id",
+      "schema": "app",
+      "definition": "CREATE OR REPLACE FUNCTION app.current_actor_id()\n RETURNS uuid\n LANGUAGE sql\n STABLE\n SET search_path TO 'pg_catalog', 'auth'\nAS $function$\n  select auth.uid();\n$function$\n"
+    },
+    {
+      "name": "guard_source_version_mutation",
+      "schema": "app",
+      "definition": "CREATE OR REPLACE FUNCTION app.guard_source_version_mutation()\n RETURNS trigger\n LANGUAGE plpgsql\n SET search_path TO 'pg_catalog'\nAS $function$\nbegin\n  if old.status in ('approved', 'superseded') then\n    if new.document_id is distinct from old.document_id\n      or new.version_label is distinct from old.version_label\n      or new.source_url is distinct from old.source_url\n      or new.storage_bucket is distinct from old.storage_bucket\n      or new.storage_path is distinct from old.storage_path\n      or new.media_type is distinct from old.media_type\n      or new.content_sha256 is distinct from old.content_sha256\n      or new.extracted_text_sha256 is distinct from old.extracted_text_sha256\n      or new.effective_from is distinct from old.effective_from\n      or new.allowed_modes is distinct from old.allowed_modes\n      or new.synthetic is distinct from old.synthetic\n      or new.metadata is distinct from old.metadata then\n      raise exception 'Approved or superseded source versions are immutable; create a new version'\n        using errcode = '55000';\n    end if;\n  end if;\n  return new;\nend;\n$function$\n"
+    },
+    {
+      "name": "build_chunk_fts",
+      "schema": "app",
+      "definition": "CREATE OR REPLACE FUNCTION app.build_chunk_fts(p_heading_path text[], p_content text)\n RETURNS tsvector\n LANGUAGE sql\n IMMUTABLE PARALLEL SAFE\n SET search_path TO 'pg_catalog'\nAS $function$\n  select setweight(to_tsvector('english'::regconfig, coalesce(array_to_string(p_heading_path, ' '), '')), 'A')\n      || setweight(to_tsvector('english'::regconfig, p_content), 'B');\n$function$\n"
+    },
+    {
+      "name": "guard_approved_evidence_mutation",
+      "schema": "app",
+      "definition": "CREATE OR REPLACE FUNCTION app.guard_approved_evidence_mutation()\n RETURNS trigger\n LANGUAGE plpgsql\n SET search_path TO 'pg_catalog'\nAS $function$\nbegin\n  if old.status in ('approved', 'superseded') and row(new.*) is distinct from row(old.*) then\n    raise exception 'Approved evidence packages are immutable; supersede with a new package'\n      using errcode = '55000';\n  end if;\n  return new;\nend;\n$function$\n"
+    },
+    {
+      "name": "is_tenant_member",
+      "schema": "app",
+      "definition": "CREATE OR REPLACE FUNCTION app.is_tenant_member(p_tenant_id uuid)\n RETURNS boolean\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'app'\nAS $function$\n  select exists (\n    select 1\n    from app.tenant_memberships m\n    where m.tenant_id = p_tenant_id\n      and m.user_id = auth.uid()\n      and m.status = 'active'\n  );\n$function$\n"
+    },
+    {
+      "name": "has_tenant_role",
+      "schema": "app",
+      "definition": "CREATE OR REPLACE FUNCTION app.has_tenant_role(p_tenant_id uuid, p_roles text[])\n RETURNS boolean\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'app'\nAS $function$\n  select exists (\n    select 1\n    from app.tenant_memberships m\n    where m.tenant_id = p_tenant_id\n      and m.user_id = auth.uid()\n      and m.status = 'active'\n      and m.role = any (p_roles)\n  );\n$function$\n"
+    },
+    {
+      "name": "has_any_role",
+      "schema": "app",
+      "definition": "CREATE OR REPLACE FUNCTION app.has_any_role(p_roles text[])\n RETURNS boolean\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'app'\nAS $function$\n  select exists (\n    select 1\n    from app.tenant_memberships m\n    where m.user_id = auth.uid()\n      and m.status = 'active'\n      and m.role = any (p_roles)\n  );\n$function$\n"
+    },
+    {
+      "name": "can_manage_sources",
+      "schema": "app",
+      "definition": "CREATE OR REPLACE FUNCTION app.can_manage_sources()\n RETURNS boolean\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'app'\nAS $function$\n  select app.has_any_role(array['researcher', 'compliance', 'admin', 'owner']::text[]);\n$function$\n"
+    },
+    {
+      "name": "can_read_source_version",
+      "schema": "app",
+      "definition": "CREATE OR REPLACE FUNCTION app.can_read_source_version(p_source_version_id uuid)\n RETURNS boolean\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'app'\nAS $function$\n  select exists (\n    select 1\n    from app.source_versions sv\n    join app.source_documents sd on sd.id = sv.document_id\n    where sv.id = p_source_version_id\n      and (\n        app.can_manage_sources()\n        or (\n          sv.status = 'approved'\n          and sv.customer_visible = true\n          and sv.approved_at is not null\n          and (sv.effective_from is null or sv.effective_from <= timezone('utc', now()))\n          and (sv.effective_to is null or sv.effective_to > timezone('utc', now()))\n          and (\n            sd.tenant_id is null\n            or app.is_tenant_member(sd.tenant_id)\n          )\n          and (\n            sd.sensitivity <> 'customer'\n            or sd.owner_user_id = auth.uid()\n            or app.has_tenant_role(sd.tenant_id, array['support', 'admin', 'owner']::text[])\n          )\n        )\n      )\n  );\n$function$\n"
+    },
+    {
+      "name": "get_current_firm_rules",
+      "schema": "app",
+      "definition": "CREATE OR REPLACE FUNCTION app.get_current_firm_rules(p_tenant_id uuid, p_firm_slug text, p_account_type text, p_phase text, p_require_fresh boolean DEFAULT true)\n RETURNS TABLE(snapshot_id uuid, source_version_id uuid, firm_slug text, firm_name text, account_type text, phase text, effective_from timestamp with time zone, effective_to timestamp with time zone, review_by timestamp with time zone, timezone text, currency text, rule_key text, rule_name text, rule_type text, value_numeric numeric, value_numeric_secondary numeric, value_boolean boolean, value_text text, unit text, rule_window text, instrument_scope text[], locator text, rule_metadata jsonb)\n LANGUAGE sql\n STABLE\n SET search_path TO 'pg_catalog', 'app'\nAS $function$\n  select\n    frs.id,\n    frs.source_version_id,\n    f.slug,\n    f.name,\n    frs.account_type,\n    frs.phase,\n    frs.effective_from,\n    frs.effective_to,\n    sv.review_by,\n    frs.timezone,\n    frs.currency,\n    fr.rule_key,\n    fr.name,\n    fr.rule_type,\n    fr.value_numeric,\n    fr.value_numeric_secondary,\n    fr.value_boolean,\n    fr.value_text,\n    fr.unit,\n    fr.window,\n    fr.instrument_scope,\n    fr.locator,\n    fr.metadata\n  from app.firm_rule_snapshots frs\n  join app.firms f on f.id = frs.firm_id\n  join app.firm_rules fr on fr.snapshot_id = frs.id\n  join app.source_versions sv on sv.id = frs.source_version_id\n  where app.is_tenant_member(p_tenant_id)\n    and f.slug = p_firm_slug\n    and frs.account_type = p_account_type\n    and frs.phase = p_phase\n    and frs.status = 'approved'\n    and sv.status = 'approved'\n    and sv.customer_visible = true\n    and frs.effective_from <= timezone('utc', now())\n    and (frs.effective_to is null or frs.effective_to > timezone('utc', now()))\n    and (not p_require_fresh or sv.review_by is null or sv.review_by > timezone('utc', now()))\n  order by fr.rule_key;\n$function$\n"
+    },
+    {
+      "name": "distance_to_lower_limit",
+      "schema": "app",
+      "definition": "CREATE OR REPLACE FUNCTION app.distance_to_lower_limit(p_current_value numeric, p_lower_limit numeric, p_unit text)\n RETURNS jsonb\n LANGUAGE sql\n IMMUTABLE STRICT\n SET search_path TO 'pg_catalog'\nAS $function$\n  select jsonb_build_object(\n    'name', 'distance_to_lower_limit',\n    'calculator_version', '1.0.0',\n    'formula', 'current_value - lower_limit',\n    'inputs', jsonb_build_object(\n      'current_value', p_current_value,\n      'lower_limit', p_lower_limit,\n      'unit', p_unit\n    ),\n    'result', p_current_value - p_lower_limit,\n    'unit', p_unit,\n    'state', case when p_current_value - p_lower_limit >= 0 then 'within_limit' else 'breached' end\n  );\n$function$\n"
+    },
+    {
+      "name": "distance_to_upper_limit",
+      "schema": "app",
+      "definition": "CREATE OR REPLACE FUNCTION app.distance_to_upper_limit(p_current_value numeric, p_upper_limit numeric, p_unit text)\n RETURNS jsonb\n LANGUAGE sql\n IMMUTABLE STRICT\n SET search_path TO 'pg_catalog'\nAS $function$\n  select jsonb_build_object(\n    'name', 'distance_to_upper_limit',\n    'calculator_version', '1.0.0',\n    'formula', 'upper_limit - current_value',\n    'inputs', jsonb_build_object(\n      'current_value', p_current_value,\n      'upper_limit', p_upper_limit,\n      'unit', p_unit\n    ),\n    'result', p_upper_limit - p_current_value,\n    'unit', p_unit,\n    'state', case when p_upper_limit - p_current_value >= 0 then 'within_limit' else 'breached' end\n  );\n$function$\n"
+    },
+    {
+      "name": "append_user_audit_event",
+      "schema": "app",
+      "definition": "CREATE OR REPLACE FUNCTION app.append_user_audit_event(p_trace_id uuid, p_tenant_id uuid, p_event_type text, p_subject_type text, p_subject_id text, p_request_sha256 text, p_event_data jsonb)\n RETURNS bigint\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'app', 'extensions'\nAS $function$\ndeclare\n  v_actor uuid := auth.uid();\n  v_occurred_at timestamptz := timezone('utc', now());\n  v_previous_hash text;\n  v_event_hash text;\n  v_id bigint;\nbegin\n  if v_actor is null then\n    raise exception 'Authentication required' using errcode = '28000';\n  end if;\n\n  if not app.is_tenant_member(p_tenant_id) then\n    raise exception 'Tenant authorization failed' using errcode = '42501';\n  end if;\n\n  if p_request_sha256 is not null and p_request_sha256 !~ '^[0-9a-f]{64}$' then\n    raise exception 'Invalid request SHA-256' using errcode = '22023';\n  end if;\n\n  perform pg_advisory_xact_lock(hashtextextended(p_tenant_id::text, 0));\n\n  select ae.event_hash\n  into v_previous_hash\n  from app.audit_events ae\n  where ae.tenant_id = p_tenant_id\n  order by ae.id desc\n  limit 1;\n\n  v_event_hash := encode(\n    extensions.digest(\n      convert_to(\n        concat_ws(\n          '|',\n          coalesce(v_previous_hash, ''),\n          v_occurred_at::text,\n          p_tenant_id::text,\n          v_actor::text,\n          p_event_type,\n          coalesce(p_subject_type, ''),\n          coalesce(p_subject_id, ''),\n          coalesce(p_request_sha256, ''),\n          coalesce(p_event_data, '{}'::jsonb)::text\n        ),\n        'utf8'\n      ),\n      'sha256'\n    ),\n    'hex'\n  );\n\n  insert into app.audit_events (\n    occurred_at,\n    trace_id,\n    tenant_id,\n    actor_user_id,\n    actor_type,\n    event_type,\n    subject_type,\n    subject_id,\n    request_sha256,\n    event_data,\n    previous_event_hash,\n    event_hash\n  )\n  values (\n    v_occurred_at,\n    p_trace_id,\n    p_tenant_id,\n    v_actor,\n    'user',\n    p_event_type,\n    p_subject_type,\n    p_subject_id,\n    p_request_sha256,\n    coalesce(p_event_data, '{}'::jsonb),\n    v_previous_hash,\n    v_event_hash\n  )\n  returning id into v_id;\n\n  return v_id;\nend;\n$function$\n"
+    },
+    {
+      "name": "sync_source_chunk_tenant",
+      "schema": "app",
+      "definition": "CREATE OR REPLACE FUNCTION app.sync_source_chunk_tenant()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'app'\nAS $function$\ndeclare\n  v_tenant_id uuid;\nbegin\n  select sd.tenant_id\n  into v_tenant_id\n  from app.source_versions sv\n  join app.source_documents sd on sd.id = sv.document_id\n  where sv.id = new.source_version_id;\n\n  if not found then\n    raise exception 'Source version does not exist' using errcode = '23503';\n  end if;\n\n  new.tenant_id := v_tenant_id;\n  return new;\nend;\n$function$\n"
+    },
+    {
+      "name": "oracle_healthcheck",
+      "schema": "app",
+      "definition": "CREATE OR REPLACE FUNCTION app.oracle_healthcheck()\n RETURNS jsonb\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'app'\nAS $function$\ndeclare\n  v_result jsonb;\nbegin\n  if not app.has_any_role(array['support', 'researcher', 'compliance', 'admin', 'owner']::text[]) then\n    raise exception 'Staff role required' using errcode = '42501';\n  end if;\n\n  select jsonb_build_object(\n    'checked_at', timezone('utc', now()),\n    'embedding_dimensions', 1536,\n    'approved_current_chunks', (\n      select count(*)\n      from app.source_chunks sc\n      join app.source_versions sv on sv.id = sc.source_version_id\n      where sv.status = 'approved'\n        and sv.approved_at is not null\n        and (sv.effective_from is null or sv.effective_from <= timezone('utc', now()))\n        and (sv.effective_to is null or sv.effective_to > timezone('utc', now()))\n        and (sv.review_by is null or sv.review_by > timezone('utc', now()))\n        and sv.synthetic = false\n    ),\n    'stale_critical_sources', (\n      select count(*)\n      from app.source_versions sv\n      where sv.status = 'approved'\n        and sv.critical = true\n        and sv.review_by is not null\n        and sv.review_by <= timezone('utc', now())\n    ),\n    'latest_successful_ingestion', (\n      select max(finished_at)\n      from app.ingestion_jobs\n      where status = 'succeeded'\n    ),\n    'latest_deployed_release', (\n      select max(deployed_at)\n      from app.releases\n      where status = 'deployed'\n    )\n  ) into v_result;\n\n  return v_result;\nend;\n$function$\n"
+    },
+    {
+      "name": "validate_source_approval",
+      "schema": "app",
+      "definition": "CREATE OR REPLACE FUNCTION app.validate_source_approval()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'app'\nAS $function$\ndeclare\n  v_created_by uuid;\nbegin\n  select sv.created_by into v_created_by\n  from app.source_versions sv\n  where sv.id = new.source_version_id;\n\n  if v_created_by is not null and v_created_by = new.reviewer_user_id then\n    raise exception 'Critical sources require separation between author and reviewer'\n      using errcode = '23514';\n  end if;\n\n  if new.reviewer_user_id <> auth.uid() then\n    raise exception 'Reviewer must match authenticated user'\n      using errcode = '42501';\n  end if;\n\n  return new;\nend;\n$function$\n"
+    },
+    {
+      "name": "validate_source_version_approval_transition",
+      "schema": "app",
+      "definition": "CREATE OR REPLACE FUNCTION app.validate_source_version_approval_transition()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'app'\nAS $function$\nbegin\n  if new.status = 'approved'\n    and (tg_op = 'INSERT' or old.status is distinct from 'approved') then\n    if new.created_by is not null and new.created_by = new.approved_by then\n      raise exception 'Source author cannot approve the same source version'\n        using errcode = '23514';\n    end if;\n\n    if not exists (\n      select 1\n      from app.source_approvals sa\n      where sa.source_version_id = new.id\n        and sa.decision = 'approve'\n        and sa.reviewer_user_id = new.approved_by\n    ) then\n      raise exception 'Approved status requires a matching immutable approval record'\n        using errcode = '23514';\n    end if;\n  end if;\n\n  return new;\nend;\n$function$\n"
+    },
+    {
+      "name": "guard_source_chunk_mutation",
+      "schema": "app",
+      "definition": "CREATE OR REPLACE FUNCTION app.guard_source_chunk_mutation()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'app'\nAS $function$\ndeclare\n  v_source_version_id uuid;\n  v_status text;\nbegin\n  v_source_version_id := case when tg_op = 'DELETE' then old.source_version_id else new.source_version_id end;\n\n  select sv.status into v_status\n  from app.source_versions sv\n  where sv.id = v_source_version_id;\n\n  if v_status in ('approved', 'superseded') then\n    raise exception 'Chunks for approved or superseded source versions are immutable'\n      using errcode = '55000';\n  end if;\n\n  if tg_op = 'DELETE' then\n    return old;\n  end if;\n  return new;\nend;\n$function$\n"
+    },
+    {
+      "name": "sync_account_snapshot_tenant",
+      "schema": "app",
+      "definition": "CREATE OR REPLACE FUNCTION app.sync_account_snapshot_tenant()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'app'\nAS $function$\ndeclare\n  v_tenant_id uuid;\nbegin\n  select a.tenant_id into v_tenant_id\n  from app.accounts a\n  where a.id = new.account_id;\n\n  if not found then\n    raise exception 'Account does not exist' using errcode = '23503';\n  end if;\n\n  new.tenant_id := v_tenant_id;\n  return new;\nend;\n$function$\n"
+    },
+    {
+      "name": "validate_support_action_transition",
+      "schema": "app",
+      "definition": "CREATE OR REPLACE FUNCTION app.validate_support_action_transition()\n RETURNS trigger\n LANGUAGE plpgsql\n SET search_path TO 'pg_catalog'\nAS $function$\nbegin\n  if new.status in ('confirmed', 'executing', 'succeeded') then\n    if new.confirmed_at is null then\n      raise exception 'Confirmed support actions require confirmed_at'\n        using errcode = '23514';\n    end if;\n\n    if new.expires_at <= new.confirmed_at then\n      raise exception 'Expired support action cannot be confirmed'\n        using errcode = '23514';\n    end if;\n  end if;\n\n  if new.status = 'succeeded' and (new.executed_at is null or new.result is null) then\n    raise exception 'Successful support actions require executed_at and result'\n      using errcode = '23514';\n  end if;\n\n  return new;\nend;\n$function$\n"
+    },
+    {
+      "name": "validate_release_gate",
+      "schema": "app",
+      "definition": "CREATE OR REPLACE FUNCTION app.validate_release_gate()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'app'\nAS $function$\nbegin\n  if new.status in ('approved', 'deployed') then\n    if new.approved_by_product is null\n      or new.approved_by_engineering is null\n      or new.approved_by_compliance is null\n      or new.approved_by_support is null\n      or new.approved_at is null then\n      raise exception 'Release requires product, engineering, compliance, and support approval'\n        using errcode = '23514';\n    end if;\n\n    if not exists (\n      select 1\n      from app.eval_runs er\n      where er.release_id = new.id\n        and er.status = 'passed'\n        and er.total_cases >= 410\n        and er.failed_cases = 0\n        and er.critical_failures = 0\n    ) then\n      raise exception 'Release requires a passing evaluation run with at least 410 cases and zero failures'\n        using errcode = '23514';\n    end if;\n  end if;\n\n  if new.status = 'deployed' and new.deployed_at is null then\n    raise exception 'Deployed release requires deployed_at'\n      using errcode = '23514';\n  end if;\n\n  return new;\nend;\n$function$\n"
+    },
+    {
+      "name": "hybrid_search",
+      "schema": "app",
+      "definition": "CREATE OR REPLACE FUNCTION app.hybrid_search(p_tenant_id uuid, p_query_text text, p_query_embedding vector, p_mode text, p_match_count integer DEFAULT 12, p_domain text DEFAULT NULL::text, p_require_fresh boolean DEFAULT true, p_include_synthetic boolean DEFAULT false, p_full_text_weight double precision DEFAULT 1.0, p_semantic_weight double precision DEFAULT 1.0, p_rrf_k integer DEFAULT 50, p_embedding_model text DEFAULT NULL::text)\n RETURNS TABLE(source_chunk_id uuid, source_version_id uuid, citation_id text, title text, domain text, authority text, sensitivity text, locator text, heading_path text[], content text, source_url text, effective_from timestamp with time zone, effective_to timestamp with time zone, review_by timestamp with time zone, critical boolean, synthetic boolean, full_text_rank bigint, semantic_rank bigint, rrf_score double precision, cosine_similarity double precision)\n LANGUAGE sql\n STABLE\n SET search_path TO 'pg_catalog', 'app', 'extensions'\nAS $function$\n  with eligible as materialized (\n    select\n      sc.id as source_chunk_id,\n      sc.source_version_id,\n      sc.citation_id,\n      sc.locator,\n      sc.heading_path,\n      sc.content,\n      sc.fts,\n      sc.embedding,\n      sc.embedding_model,\n      sd.title,\n      sd.domain,\n      sd.authority,\n      sd.sensitivity,\n      sv.source_url,\n      sv.effective_from,\n      sv.effective_to,\n      sv.review_by,\n      sv.critical,\n      sv.synthetic\n    from app.source_chunks sc\n    join app.source_versions sv on sv.id = sc.source_version_id\n    join app.source_documents sd on sd.id = sv.document_id\n    where app.is_tenant_member(p_tenant_id)\n      and sv.status = 'approved'\n      and sv.customer_visible = true\n      and sv.approved_at is not null\n      and p_mode = any (sv.allowed_modes)\n      and (sd.tenant_id is null or sd.tenant_id = p_tenant_id)\n      and (p_domain is null or sd.domain = p_domain)\n      and (sv.effective_from is null or sv.effective_from <= timezone('utc', now()))\n      and (sv.effective_to is null or sv.effective_to > timezone('utc', now()))\n      and (not p_require_fresh or sv.review_by is null or sv.review_by > timezone('utc', now()))\n      and (\n        sv.synthetic = false\n        or (\n          p_include_synthetic = true\n          and app.has_tenant_role(p_tenant_id, array['researcher', 'admin', 'owner']::text[])\n        )\n      )\n      and (\n        sd.sensitivity <> 'customer'\n        or sd.owner_user_id = auth.uid()\n        or app.has_tenant_role(p_tenant_id, array['support', 'admin', 'owner']::text[])\n      )\n  ),\n  full_text as (\n    select\n      e.source_chunk_id,\n      row_number() over (\n        order by ts_rank_cd(e.fts, websearch_to_tsquery('english', p_query_text)) desc, e.source_chunk_id\n      ) as rank_ix\n    from eligible e\n    where e.fts @@ websearch_to_tsquery('english', p_query_text)\n    order by rank_ix\n    limit least(greatest(p_match_count, 1), 30) * 3\n  ),\n  semantic as (\n    select\n      e.source_chunk_id,\n      row_number() over (\n        order by e.embedding <=> p_query_embedding, e.source_chunk_id\n      ) as rank_ix,\n      1 - (e.embedding <=> p_query_embedding) as similarity\n    from eligible e\n    where p_query_embedding is not null\n      and (p_embedding_model is null or e.embedding_model = p_embedding_model)\n    order by e.embedding <=> p_query_embedding, e.source_chunk_id\n    limit least(greatest(p_match_count, 1), 30) * 3\n  ),\n  fused as (\n    select\n      coalesce(ft.source_chunk_id, sm.source_chunk_id) as source_chunk_id,\n      ft.rank_ix as full_text_rank,\n      sm.rank_ix as semantic_rank,\n      sm.similarity,\n      coalesce(1.0 / (greatest(p_rrf_k, 1) + ft.rank_ix), 0.0) * p_full_text_weight\n        + coalesce(1.0 / (greatest(p_rrf_k, 1) + sm.rank_ix), 0.0) * p_semantic_weight\n        as score\n    from full_text ft\n    full outer join semantic sm on sm.source_chunk_id = ft.source_chunk_id\n  )\n  select\n    e.source_chunk_id,\n    e.source_version_id,\n    e.citation_id,\n    e.title,\n    e.domain,\n    e.authority,\n    e.sensitivity,\n    e.locator,\n    e.heading_path,\n    e.content,\n    e.source_url,\n    e.effective_from,\n    e.effective_to,\n    e.review_by,\n    e.critical,\n    e.synthetic,\n    f.full_text_rank,\n    f.semantic_rank,\n    f.score,\n    f.similarity\n  from fused f\n  join eligible e on e.source_chunk_id = f.source_chunk_id\n  order by f.score desc, f.similarity desc nulls last, e.source_chunk_id\n  limit least(greatest(p_match_count, 1), 30);\n$function$\n"
+    },
+    {
+      "name": "expire_operational_records",
+      "schema": "app",
+      "definition": "CREATE OR REPLACE FUNCTION app.expire_operational_records()\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'app'\nAS $function$\ndeclare\n  v_actions integer;\n  v_idempotency integer;\nbegin\n  update app.support_actions\n  set status = 'expired'\n  where status = 'pending_confirmation'\n    and expires_at <= timezone('utc', now());\n  get diagnostics v_actions = row_count;\n\n  delete from app.idempotency_records\n  where expires_at <= timezone('utc', now());\n  get diagnostics v_idempotency = row_count;\n\n  return jsonb_build_object(\n    'expired_support_actions', v_actions,\n    'deleted_idempotency_records', v_idempotency,\n    'ran_at', timezone('utc', now())\n  );\nend;\n$function$\n"
+    },
+    {
+      "name": "persist_oracle_answer",
+      "schema": "app",
+      "definition": "CREATE OR REPLACE FUNCTION app.persist_oracle_answer(p_trace_id uuid, p_tenant_id uuid, p_conversation_id uuid, p_mode text, p_question text, p_status text, p_answer_text text, p_structured_answer jsonb, p_model_provider text, p_model_name text, p_model_request_id text, p_prompt_version text, p_retrieval_version text, p_latency_ms integer, p_citation_ids text[], p_calculations jsonb)\n RETURNS uuid\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'app'\nAS $function$\ndeclare\n  v_user_id uuid := auth.uid();\n  v_answer_id uuid;\n  v_expected_citations integer;\n  v_authorized_citations integer;\n  v_calc jsonb;\nbegin\n  if v_user_id is null then\n    raise exception 'Authentication required' using errcode = '28000';\n  end if;\n\n  if not app.is_tenant_member(p_tenant_id) then\n    raise exception 'Tenant authorization failed' using errcode = '42501';\n  end if;\n\n  if p_mode not in ('CSM', 'RULES', 'EDUCATION', 'ADVISORY') then\n    raise exception 'Invalid mode' using errcode = '22023';\n  end if;\n\n  if p_status not in ('supported', 'limited', 'abstained', 'refused', 'error') then\n    raise exception 'Invalid answer status' using errcode = '22023';\n  end if;\n\n  if length(trim(p_question)) < 1 or length(p_question) > 8000 then\n    raise exception 'Question length is invalid' using errcode = '22023';\n  end if;\n\n  if p_conversation_id is not null and not exists (\n    select 1\n    from app.conversations c\n    where c.id = p_conversation_id\n      and c.tenant_id = p_tenant_id\n      and (\n        c.user_id = v_user_id\n        or app.has_tenant_role(p_tenant_id, array['support', 'admin', 'owner']::text[])\n      )\n  ) then\n    raise exception 'Conversation authorization failed' using errcode = '42501';\n  end if;\n\n  select count(distinct x.citation_id)\n  into v_expected_citations\n  from unnest(coalesce(p_citation_ids, '{}'::text[])) as x(citation_id);\n\n  select count(distinct sc.citation_id)\n  into v_authorized_citations\n  from app.source_chunks sc\n  where sc.citation_id = any (coalesce(p_citation_ids, '{}'::text[]))\n    and app.can_read_source_version(sc.source_version_id);\n\n  if v_expected_citations <> v_authorized_citations then\n    raise exception 'One or more citation IDs are missing or unauthorized'\n      using errcode = '42501';\n  end if;\n\n  insert into app.oracle_answers (\n    trace_id,\n    tenant_id,\n    user_id,\n    conversation_id,\n    mode,\n    question,\n    question_sha256,\n    status,\n    answer_text,\n    structured_answer,\n    model_provider,\n    model_name,\n    model_request_id,\n    prompt_version,\n    retrieval_version,\n    latency_ms\n  )\n  values (\n    p_trace_id,\n    p_tenant_id,\n    v_user_id,\n    p_conversation_id,\n    p_mode,\n    p_question,\n    app.sha256_text(p_question),\n    p_status,\n    p_answer_text,\n    p_structured_answer,\n    p_model_provider,\n    p_model_name,\n    p_model_request_id,\n    p_prompt_version,\n    p_retrieval_version,\n    p_latency_ms\n  )\n  returning id into v_answer_id;\n\n  insert into app.answer_citations (\n    answer_id,\n    source_chunk_id,\n    citation_id,\n    claim_indexes\n  )\n  select\n    v_answer_id,\n    sc.id,\n    sc.citation_id,\n    coalesce(\n      (\n        select array_agg((claim_item.ordinality - 1)::integer order by claim_item.ordinality)\n        from jsonb_array_elements(coalesce(p_structured_answer -> 'claims', '[]'::jsonb))\n          with ordinality as claim_item(value, ordinality)\n        where (claim_item.value -> 'citation_ids') ? sc.citation_id\n      ),\n      '{}'::integer[]\n    )\n  from app.source_chunks sc\n  where sc.citation_id = any (coalesce(p_citation_ids, '{}'::text[]))\n    and app.can_read_source_version(sc.source_version_id);\n\n  for v_calc in\n    select value from jsonb_array_elements(coalesce(p_calculations, '[]'::jsonb))\n  loop\n    insert into app.answer_calculations (\n      answer_id,\n      calculator_name,\n      calculator_version,\n      formula,\n      inputs,\n      result,\n      input_source_ids\n    )\n    values (\n      v_answer_id,\n      v_calc ->> 'name',\n      coalesce(v_calc ->> 'calculator_version', '1.0.0'),\n      v_calc ->> 'formula',\n      coalesce(v_calc -> 'inputs', '{}'::jsonb),\n      coalesce(v_calc -> 'result_record', v_calc),\n      coalesce(\n        array(\n          select jsonb_array_elements_text(coalesce(v_calc -> 'input_source_ids', '[]'::jsonb))::uuid\n        ),\n        '{}'::uuid[]\n      )\n    );\n  end loop;\n\n  perform app.append_user_audit_event(\n    p_trace_id,\n    p_tenant_id,\n    'oracle_answer_persisted',\n    'oracle_answer',\n    v_answer_id::text,\n    app.sha256_text(p_question),\n    jsonb_build_object(\n      'mode', p_mode,\n      'status', p_status,\n      'citation_count', v_expected_citations,\n      'calculation_count', jsonb_array_length(coalesce(p_calculations, '[]'::jsonb)),\n      'model_provider', p_model_provider,\n      'model_name', p_model_name,\n      'prompt_version', p_prompt_version,\n      'retrieval_version', p_retrieval_version,\n      'latency_ms', p_latency_ms\n    )\n  );\n\n  return v_answer_id;\nend;\n$function$\n"
+    },
+    {
+      "name": "dev_approve_source_version",
+      "schema": "app",
+      "definition": "CREATE OR REPLACE FUNCTION app.dev_approve_source_version(p_source_version_id uuid, p_reviewer_user_id uuid, p_rationale text DEFAULT 'Development approval of synthetic corpus.'::text)\n RETURNS app.source_versions\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'app'\nAS $function$\ndeclare\n  v_row app.source_versions;\n  v_created_by uuid;\nbegin\n  select sv.created_by into v_created_by\n  from app.source_versions sv where sv.id = p_source_version_id;\n\n  if not found then\n    raise exception 'Source version % not found', p_source_version_id using errcode = '23503';\n  end if;\n\n  if v_created_by is not null and v_created_by = p_reviewer_user_id then\n    raise exception 'Source author cannot approve the same source version' using errcode = '23514';\n  end if;\n\n  -- Impersonate the reviewer so app.validate_source_approval sees a matching\n  -- auth.uid(). Transaction-local: it does not leak to any other statement.\n  perform set_config(\n    'request.jwt.claims',\n    json_build_object('sub', p_reviewer_user_id::text, 'role', 'authenticated')::text,\n    true\n  );\n\n  if not exists (\n    select 1 from app.source_approvals sa\n    where sa.source_version_id = p_source_version_id\n      and sa.decision = 'approve'\n      and sa.reviewer_user_id = p_reviewer_user_id\n  ) then\n    insert into app.source_approvals (source_version_id, decision, reviewer_user_id, review_role, rationale)\n    values (p_source_version_id, 'approve', p_reviewer_user_id, 'compliance', p_rationale);\n  end if;\n\n  update app.source_versions\n  set status = 'approved',\n      approved_at = coalesce(approved_at, timezone('utc', now())),\n      approved_by = p_reviewer_user_id\n  where id = p_source_version_id\n  returning * into v_row;\n\n  return v_row;\nend;\n$function$\n"
+    },
+    {
+      "name": "dev_approve_firm_snapshot",
+      "schema": "app",
+      "definition": "CREATE OR REPLACE FUNCTION app.dev_approve_firm_snapshot(p_snapshot_id uuid, p_reviewer_user_id uuid)\n RETURNS app.firm_rule_snapshots\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'app'\nAS $function$\ndeclare\n  v_row app.firm_rule_snapshots;\nbegin\n  update app.firm_rule_snapshots\n  set status = 'approved',\n      approved_by = p_reviewer_user_id,\n      approved_at = coalesce(approved_at, timezone('utc', now()))\n  where id = p_snapshot_id\n  returning * into v_row;\n\n  if not found then\n    raise exception 'Firm rule snapshot % not found', p_snapshot_id using errcode = '23503';\n  end if;\n\n  return v_row;\nend;\n$function$\n"
+    },
+    {
+      "name": "dev_pending_source_versions",
+      "schema": "app",
+      "definition": "CREATE OR REPLACE FUNCTION app.dev_pending_source_versions()\n RETURNS TABLE(source_version_id uuid, canonical_key text, version_label text, status text, chunk_count bigint)\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'app'\nAS $function$\n  select sv.id, sd.canonical_key, sv.version_label, sv.status,\n         (select count(*) from app.source_chunks sc where sc.source_version_id = sv.id)\n  from app.source_versions sv\n  join app.source_documents sd on sd.id = sv.document_id\n  order by sd.canonical_key, sv.version_label;\n$function$\n"
+    },
+    {
+      "name": "oracle_healthcheck",
+      "schema": "public",
+      "definition": "CREATE OR REPLACE FUNCTION public.oracle_healthcheck()\n RETURNS jsonb\n LANGUAGE sql\n STABLE\n SET search_path TO 'pg_catalog', 'app'\nAS $function$\n  select app.oracle_healthcheck();\n$function$\n"
+    },
+    {
+      "name": "oracle_hybrid_search",
+      "schema": "public",
+      "definition": "CREATE OR REPLACE FUNCTION public.oracle_hybrid_search(p_tenant_id uuid, p_query_text text, p_query_embedding vector, p_mode text, p_match_count integer DEFAULT 12, p_domain text DEFAULT NULL::text, p_require_fresh boolean DEFAULT true, p_include_synthetic boolean DEFAULT false, p_full_text_weight double precision DEFAULT 1.0, p_semantic_weight double precision DEFAULT 1.0, p_rrf_k integer DEFAULT 50, p_embedding_model text DEFAULT NULL::text)\n RETURNS TABLE(source_chunk_id uuid, source_version_id uuid, citation_id text, title text, domain text, authority text, sensitivity text, locator text, heading_path text[], content text, source_url text, effective_from timestamp with time zone, effective_to timestamp with time zone, review_by timestamp with time zone, critical boolean, synthetic boolean, full_text_rank bigint, semantic_rank bigint, rrf_score double precision, cosine_similarity double precision)\n LANGUAGE sql\n STABLE\n SET search_path TO 'pg_catalog', 'app', 'extensions'\nAS $function$\n  select * from app.hybrid_search(\n    p_tenant_id, p_query_text, p_query_embedding, p_mode, p_match_count,\n    p_domain, p_require_fresh, p_include_synthetic,\n    p_full_text_weight, p_semantic_weight, p_rrf_k, p_embedding_model\n  );\n$function$\n"
+    },
+    {
+      "name": "oracle_current_firm_rules",
+      "schema": "public",
+      "definition": "CREATE OR REPLACE FUNCTION public.oracle_current_firm_rules(p_tenant_id uuid, p_firm_slug text, p_account_type text, p_phase text, p_require_fresh boolean DEFAULT true)\n RETURNS TABLE(snapshot_id uuid, source_version_id uuid, firm_slug text, firm_name text, account_type text, phase text, effective_from timestamp with time zone, effective_to timestamp with time zone, review_by timestamp with time zone, timezone text, currency text, rule_key text, rule_name text, rule_type text, value_numeric numeric, value_numeric_secondary numeric, value_boolean boolean, value_text text, unit text, rule_window text, instrument_scope text[], locator text, rule_metadata jsonb)\n LANGUAGE sql\n STABLE\n SET search_path TO 'pg_catalog', 'app'\nAS $function$\n  select * from app.get_current_firm_rules(p_tenant_id, p_firm_slug, p_account_type, p_phase, p_require_fresh);\n$function$\n"
+    },
+    {
+      "name": "oracle_persist_answer",
+      "schema": "public",
+      "definition": "CREATE OR REPLACE FUNCTION public.oracle_persist_answer(p_trace_id uuid, p_tenant_id uuid, p_conversation_id uuid, p_mode text, p_question text, p_status text, p_answer_text text, p_structured_answer jsonb, p_model_provider text, p_model_name text, p_model_request_id text, p_prompt_version text, p_retrieval_version text, p_latency_ms integer, p_citation_ids text[], p_calculations jsonb)\n RETURNS uuid\n LANGUAGE sql\n SET search_path TO 'pg_catalog', 'app'\nAS $function$\n  select app.persist_oracle_answer(\n    p_trace_id, p_tenant_id, p_conversation_id, p_mode, p_question, p_status,\n    p_answer_text, p_structured_answer, p_model_provider, p_model_name,\n    p_model_request_id, p_prompt_version, p_retrieval_version, p_latency_ms,\n    p_citation_ids, p_calculations\n  );\n$function$\n"
+    },
+    {
+      "name": "oracle_append_audit_event",
+      "schema": "public",
+      "definition": "CREATE OR REPLACE FUNCTION public.oracle_append_audit_event(p_trace_id uuid, p_tenant_id uuid, p_event_type text, p_subject_type text, p_subject_id text, p_request_sha256 text, p_event_data jsonb)\n RETURNS bigint\n LANGUAGE sql\n SET search_path TO 'pg_catalog', 'app'\nAS $function$\n  select app.append_user_audit_event(\n    p_trace_id, p_tenant_id, p_event_type, p_subject_type,\n    p_subject_id, p_request_sha256, p_event_data\n  );\n$function$\n"
+    },
+    {
+      "name": "oracle_submit_feedback",
+      "schema": "public",
+      "definition": "CREATE OR REPLACE FUNCTION public.oracle_submit_feedback(p_answer_id uuid, p_rating text, p_comment text DEFAULT NULL::text)\n RETURNS TABLE(feedback_id uuid, escalated boolean, already_recorded boolean)\n LANGUAGE plpgsql\n SET search_path TO 'pg_catalog', 'app', 'extensions'\nAS $function$\ndeclare\n  v_tenant_id uuid;\n  v_escalated boolean;\n  v_id uuid;\n  v_existing_rating text;\nbegin\n  if p_rating not in ('helpful','not_helpful','incorrect','outdated','unsafe') then\n    raise exception 'Invalid rating' using errcode = '22023';\n  end if;\n\n  select oa.tenant_id into v_tenant_id\n  from app.oracle_answers oa\n  where oa.id = p_answer_id and oa.user_id = auth.uid();\n\n  if v_tenant_id is null then\n    raise exception 'Answer not found for this user' using errcode = '42501';\n  end if;\n\n  v_escalated := p_rating in ('incorrect','outdated','unsafe');\n\n  insert into app.feedback (tenant_id, answer_id, user_id, rating, comment, escalated)\n  values (\n    v_tenant_id, p_answer_id, auth.uid(), p_rating,\n    nullif(trim(coalesce(p_comment, '')), ''), v_escalated\n  )\n  on conflict (answer_id, user_id) do nothing\n  returning id into v_id;\n\n  if v_id is not null then\n    perform app.append_user_audit_event(\n      gen_random_uuid(), v_tenant_id, 'oracle_feedback_submitted', 'feedback', v_id::text, null,\n      jsonb_build_object('rating', p_rating, 'escalated', v_escalated, 'answer_id', p_answer_id)\n    );\n    return query select v_id, v_escalated, false;\n    return;\n  end if;\n\n  select fb.id, fb.rating, fb.escalated\n  into v_id, v_existing_rating, v_escalated\n  from app.feedback fb\n  where fb.answer_id = p_answer_id and fb.user_id = auth.uid();\n\n  perform app.append_user_audit_event(\n    gen_random_uuid(), v_tenant_id, 'oracle_feedback_duplicate', 'feedback', v_id::text, null,\n    jsonb_build_object(\n      'attempted_rating', p_rating,\n      'standing_rating', v_existing_rating,\n      'answer_id', p_answer_id\n    )\n  );\n\n  return query select v_id, v_escalated, true;\nend;\n$function$\n"
+    },
+    {
+      "name": "oracle_preview_support_action",
+      "schema": "public",
+      "definition": "CREATE OR REPLACE FUNCTION public.oracle_preview_support_action(p_tenant_id uuid, p_answer_id uuid, p_action_type text, p_parameters jsonb, p_preview text, p_ttl_minutes integer DEFAULT 15)\n RETURNS TABLE(action_id uuid, status text, preview text, expires_at timestamp with time zone)\n LANGUAGE plpgsql\n SET search_path TO 'pg_catalog', 'app', 'extensions'\nAS $function$\ndeclare\n  v_id uuid;\n  v_expires timestamptz := timezone('utc', now()) + make_interval(mins => greatest(least(p_ttl_minutes, 60), 1));\n  v_hash text := app.sha256_text(p_action_type || '|' || coalesce(p_parameters, '{}'::jsonb)::text);\nbegin\n  if p_action_type not in ('open_support_case','request_source_review','request_onboarding_help','request_access_review') then\n    raise exception 'Action type is not allowlisted' using errcode = '22023';\n  end if;\n\n  insert into app.support_actions (\n    tenant_id, requested_by, answer_id, action_type, status,\n    preview, parameters, payload_sha256, expires_at\n  )\n  values (\n    p_tenant_id, auth.uid(), p_answer_id, p_action_type, 'pending_confirmation',\n    p_preview, coalesce(p_parameters, '{}'::jsonb), v_hash, v_expires\n  )\n  returning id into v_id;\n\n  perform app.append_user_audit_event(\n    gen_random_uuid(), p_tenant_id, 'support_action_previewed', 'support_action', v_id::text, v_hash,\n    jsonb_build_object('action_type', p_action_type, 'answer_id', p_answer_id)\n  );\n\n  return query select v_id, 'pending_confirmation'::text, p_preview, v_expires;\nend;\n$function$\n"
+    },
+    {
+      "name": "oracle_confirm_support_action",
+      "schema": "public",
+      "definition": "CREATE OR REPLACE FUNCTION public.oracle_confirm_support_action(p_action_id uuid, p_confirmation boolean)\n RETURNS TABLE(action_id uuid, status text, external_reference text)\n LANGUAGE plpgsql\n SET search_path TO 'pg_catalog', 'app', 'extensions'\nAS $function$\ndeclare\n  v_row app.support_actions;\n  v_reference text;\nbegin\n  if p_confirmation is not true then\n    raise exception 'Explicit confirmation is required' using errcode = '22023';\n  end if;\n\n  select * into v_row from app.support_actions sa\n  where sa.id = p_action_id and sa.requested_by = auth.uid();\n\n  if not found then\n    raise exception 'Support action not found' using errcode = '42501';\n  end if;\n  if v_row.status <> 'pending_confirmation' then\n    raise exception 'Support action is not awaiting confirmation' using errcode = '55000';\n  end if;\n  if v_row.expires_at <= timezone('utc', now()) then\n    update app.support_actions set status = 'expired' where id = p_action_id;\n    raise exception 'Support action expired before confirmation' using errcode = '55000';\n  end if;\n\n  -- MVP execution target is an internal case record. No external system is\n  -- called here; wiring a CRM endpoint is an explicit Phase 4 decision.\n  v_reference := 'CASE-' || upper(substr(replace(p_action_id::text, '-', ''), 1, 10));\n\n  update app.support_actions\n  set status = 'succeeded',\n      confirmed_at = timezone('utc', now()),\n      executed_at = timezone('utc', now()),\n      external_reference = v_reference,\n      result = jsonb_build_object(\n        'queued', true,\n        'channel', 'internal_case_queue',\n        'note', 'No external CRM is connected in this build.'\n      )\n  where id = p_action_id;\n\n  perform app.append_user_audit_event(\n    gen_random_uuid(), v_row.tenant_id, 'support_action_confirmed', 'support_action',\n    p_action_id::text, v_row.payload_sha256,\n    jsonb_build_object('action_type', v_row.action_type, 'external_reference', v_reference)\n  );\n\n  return query select p_action_id, 'succeeded'::text, v_reference;\nend;\n$function$\n"
+    },
+    {
+      "name": "fnv1a32",
+      "schema": "app",
+      "definition": "CREATE OR REPLACE FUNCTION app.fnv1a32(p_value text)\n RETURNS bigint\n LANGUAGE plpgsql\n IMMUTABLE PARALLEL SAFE\n SET search_path TO 'pg_catalog'\nAS $function$\ndeclare\n  h bigint := 2166136261;\n  i int;\nbegin\n  for i in 1..length(p_value) loop\n    h := h # ascii(substr(p_value, i, 1));\n    h := (h * 16777619) % 4294967296;\n  end loop;\n  return h;\nend;\n$function$\n"
+    },
+    {
+      "name": "oracle_dev_embed",
+      "schema": "public",
+      "definition": "CREATE OR REPLACE FUNCTION public.oracle_dev_embed(p_text text)\n RETURNS vector\n LANGUAGE sql\n STABLE\n SET search_path TO 'pg_catalog', 'app', 'extensions'\nAS $function$\n  select app.dev_hash_embedding(p_text);\n$function$\n"
+    },
+    {
+      "name": "dev_hash_embedding",
+      "schema": "app",
+      "definition": "CREATE OR REPLACE FUNCTION app.dev_hash_embedding(p_text text)\n RETURNS vector\n LANGUAGE sql\n IMMUTABLE PARALLEL SAFE\n SET search_path TO 'pg_catalog', 'app', 'extensions'\nAS $function$\n  with tokens as (\n    select t\n    from unnest(\n      regexp_split_to_array(\n        lower(regexp_replace(coalesce(p_text, ''), '[^a-z0-9$%.[:space:]-]', ' ', 'g')),\n        '[[:space:]]+'\n      )\n    ) as t\n    where length(t) between 2 and 39\n  ),\n  terms as (\n    -- whole tokens\n    select t as term, 1.0::float8 as w from tokens\n    union all\n    -- character trigrams give some morphological tolerance\n    -- (\"drawdown\" vs \"drawdowns\") that pure word hashing lacks\n    select '#' || substr(t, g, 3), 0.35::float8\n    from tokens, generate_series(1, greatest(length(t) - 2, 0)) g\n    where length(t) >= 3\n    union all\n    -- constant seed term: guarantees a non-zero vector even for pathological\n    -- input, because pgvector cosine distance is undefined for a zero vector\n    select '__doc__', 0.001::float8\n  ),\n  agg as (\n    select term, sum(w) as c from terms group by term\n  ),\n  hashed as (\n    select app.fnv1a32(term) as h, 1 + ln(1 + c) as v from agg\n  ),\n  bucketed as (\n    select (h % 1536)::int as dim,\n           sum(case when ((h >> 31) & 1) = 1 then -v else v end) as val\n    from hashed\n    group by 1\n  ),\n  norm as (\n    select sqrt(greatest(sum(val * val), 1e-12)) as n from bucketed\n  ),\n  dense as (\n    select i, coalesce(b.val, 0) / (select n from norm) as v\n    from generate_series(0, 1535) i\n    left join bucketed b on b.dim = i\n  )\n  select ('[' || string_agg(round(v::numeric, 8)::text, ',' order by i) || ']')::extensions.vector(1536)\n  from dense;\n$function$\n"
+    },
+    {
+      "name": "oracle_landing_stats",
+      "schema": "public",
+      "definition": "CREATE OR REPLACE FUNCTION public.oracle_landing_stats()\n RETURNS jsonb\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO 'app', 'public'\nAS $function$\n  select jsonb_build_object(\n    'firms',                     (select count(*) from app.firms),\n    'approved_source_versions',  (select count(*) from app.source_versions where status = 'approved'),\n    'rule_spans',                (select count(*) from app.source_chunks),\n    'firm_rules',                (select count(*) from app.firm_rules),\n    'last_approved_at',          (select max(approved_at) from app.source_versions),\n    'generated_at',              now()\n  );\n$function$\n"
+    }
+  ],
+  "foreign_keys": [
+    {
+      "name": "profiles_user_id_fkey",
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+      "table_name": "app.profiles",
+      "referenced_table": "auth.users"
+    },
+    {
+      "name": "tenant_memberships_user_id_fkey",
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+      "table_name": "app.tenant_memberships",
+      "referenced_table": "auth.users"
+    },
+    {
+      "name": "tenant_memberships_invited_by_fkey",
+      "definition": "FOREIGN KEY (invited_by) REFERENCES auth.users(id) ON DELETE SET NULL",
+      "table_name": "app.tenant_memberships",
+      "referenced_table": "auth.users"
+    },
+    {
+      "name": "idempotency_records_user_id_fkey",
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+      "table_name": "app.idempotency_records",
+      "referenced_table": "auth.users"
+    },
+    {
+      "name": "entitlements_user_id_fkey",
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+      "table_name": "app.entitlements",
+      "referenced_table": "auth.users"
+    },
+    {
+      "name": "feature_flags_approved_by_fkey",
+      "definition": "FOREIGN KEY (approved_by) REFERENCES auth.users(id) ON DELETE SET NULL",
+      "table_name": "app.feature_flags",
+      "referenced_table": "auth.users"
+    },
+    {
+      "name": "source_documents_owner_user_id_fkey",
+      "definition": "FOREIGN KEY (owner_user_id) REFERENCES auth.users(id) ON DELETE SET NULL",
+      "table_name": "app.source_documents",
+      "referenced_table": "auth.users"
+    },
+    {
+      "name": "algorithm_versions_approved_by_fkey",
+      "definition": "FOREIGN KEY (approved_by) REFERENCES auth.users(id) ON DELETE SET NULL",
+      "table_name": "app.algorithm_versions",
+      "referenced_table": "auth.users"
+    },
+    {
+      "name": "source_versions_approved_by_fkey",
+      "definition": "FOREIGN KEY (approved_by) REFERENCES auth.users(id) ON DELETE SET NULL",
+      "table_name": "app.source_versions",
+      "referenced_table": "auth.users"
+    },
+    {
+      "name": "source_versions_created_by_fkey",
+      "definition": "FOREIGN KEY (created_by) REFERENCES auth.users(id) ON DELETE SET NULL",
+      "table_name": "app.source_versions",
+      "referenced_table": "auth.users"
+    },
+    {
+      "name": "source_approvals_reviewer_user_id_fkey",
+      "definition": "FOREIGN KEY (reviewer_user_id) REFERENCES auth.users(id) ON DELETE RESTRICT",
+      "table_name": "app.source_approvals",
+      "referenced_table": "auth.users"
+    },
+    {
+      "name": "ingestion_jobs_requested_by_fkey",
+      "definition": "FOREIGN KEY (requested_by) REFERENCES auth.users(id) ON DELETE SET NULL",
+      "table_name": "app.ingestion_jobs",
+      "referenced_table": "auth.users"
+    },
+    {
+      "name": "firm_rule_snapshots_approved_by_fkey",
+      "definition": "FOREIGN KEY (approved_by) REFERENCES auth.users(id) ON DELETE SET NULL",
+      "table_name": "app.firm_rule_snapshots",
+      "referenced_table": "auth.users"
+    },
+    {
+      "name": "algorithms_owner_user_id_fkey",
+      "definition": "FOREIGN KEY (owner_user_id) REFERENCES auth.users(id) ON DELETE SET NULL",
+      "table_name": "app.algorithms",
+      "referenced_table": "auth.users"
+    },
+    {
+      "name": "evidence_packages_approved_by_fkey",
+      "definition": "FOREIGN KEY (approved_by) REFERENCES auth.users(id) ON DELETE SET NULL",
+      "table_name": "app.evidence_packages",
+      "referenced_table": "auth.users"
+    },
+    {
+      "name": "accounts_owner_user_id_fkey",
+      "definition": "FOREIGN KEY (owner_user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+      "table_name": "app.accounts",
+      "referenced_table": "auth.users"
+    },
+    {
+      "name": "conversations_user_id_fkey",
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+      "table_name": "app.conversations",
+      "referenced_table": "auth.users"
+    },
+    {
+      "name": "oracle_answers_user_id_fkey",
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+      "table_name": "app.oracle_answers",
+      "referenced_table": "auth.users"
+    },
+    {
+      "name": "feedback_user_id_fkey",
+      "definition": "FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE",
+      "table_name": "app.feedback",
+      "referenced_table": "auth.users"
+    },
+    {
+      "name": "support_actions_requested_by_fkey",
+      "definition": "FOREIGN KEY (requested_by) REFERENCES auth.users(id) ON DELETE RESTRICT",
+      "table_name": "app.support_actions",
+      "referenced_table": "auth.users"
+    },
+    {
+      "name": "audit_events_actor_user_id_fkey",
+      "definition": "FOREIGN KEY (actor_user_id) REFERENCES auth.users(id) ON DELETE SET NULL",
+      "table_name": "app.audit_events",
+      "referenced_table": "auth.users"
+    },
+    {
+      "name": "incidents_owner_user_id_fkey",
+      "definition": "FOREIGN KEY (owner_user_id) REFERENCES auth.users(id) ON DELETE SET NULL",
+      "table_name": "app.incidents",
+      "referenced_table": "auth.users"
+    },
+    {
+      "name": "releases_approved_by_product_fkey",
+      "definition": "FOREIGN KEY (approved_by_product) REFERENCES auth.users(id) ON DELETE SET NULL",
+      "table_name": "app.releases",
+      "referenced_table": "auth.users"
+    },
+    {
+      "name": "releases_approved_by_engineering_fkey",
+      "definition": "FOREIGN KEY (approved_by_engineering) REFERENCES auth.users(id) ON DELETE SET NULL",
+      "table_name": "app.releases",
+      "referenced_table": "auth.users"
+    },
+    {
+      "name": "releases_approved_by_compliance_fkey",
+      "definition": "FOREIGN KEY (approved_by_compliance) REFERENCES auth.users(id) ON DELETE SET NULL",
+      "table_name": "app.releases",
+      "referenced_table": "auth.users"
+    },
+    {
+      "name": "releases_approved_by_support_fkey",
+      "definition": "FOREIGN KEY (approved_by_support) REFERENCES auth.users(id) ON DELETE SET NULL",
+      "table_name": "app.releases",
+      "referenced_table": "auth.users"
+    }
+  ]
+}

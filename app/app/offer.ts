@@ -1,0 +1,1 @@
+export const offer = {name: 'Founder Pro', monthlyEquivalent: 399, annualTotal: 4788, discountedAnnualTotal: 4069.80, discountPercent: 15, seatCap: 50, currency: 'USD', contactEmail: 'ai@tradexlabs.io', checkoutUrl: ''};

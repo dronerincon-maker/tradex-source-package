@@ -1,0 +1,36 @@
+{
+  "tool_config": {
+    "type": "client",
+    "name": "record_fit_answer",
+    "description": "Record one faithful answer in the visitor’s local editable fit-assessment draft. No submission, contact collection, booking or approval.",
+    "expects_response": true,
+    "response_timeout_secs": 5,
+    "parameters": {
+      "type": "object",
+      "required": [
+        "key",
+        "value"
+      ],
+      "properties": {
+        "key": {
+          "type": "string",
+          "description": "The qualification topic answered by the visitor.",
+          "enum": [
+            "workflow",
+            "firm",
+            "accounts",
+            "bottleneck",
+            "discipline",
+            "responsibility",
+            "timeline",
+            "budget"
+          ]
+        },
+        "value": {
+          "type": "string",
+          "description": "A concise, faithful summary of the visitor’s answer, at most 600 characters. No email addresses, contact information or credentials."
+        }
+      }
+    }
+  }
+}

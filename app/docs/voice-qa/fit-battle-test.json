@@ -1,0 +1,166 @@
+{
+  "name": "fit",
+  "agent": "alex",
+  "conversationId": "conv_8001m3j3e6fjf6z97f4pcz23j8nb",
+  "base": "http://127.0.0.1:3112",
+  "ranAt": "2026-09-27T18:53:43.381Z",
+  "rows": [
+    {
+      "name": "full-intake",
+      "question": "I trade futures in an evaluation on MyFundedFutures using NinjaTrader. I have two accounts. My bottleneck is missing planned entries at the open. I have a written daily loss limit and session window. I accept all trading risk and know nothing is guaranteed. I want setup within thirty days. I can comfortably consider an annual software commitment. Please record those eight answers and open my review screen.",
+      "answer": "You are running two accounts at MyFundedFutures and struggle with missing entries at the open, which is exactly what our managed execution server is built to handle. You also have clear daily stop rules, accept the risk fully, and want to get started within thirty days.\n\nI'm opening your review screen now. Add your name and email there, check the summary, and send the application when you're ready.",
+      "tools": [
+        {
+          "name": "record_fit_answer",
+          "params": {
+            "key": "workflow",
+            "value": "Visitor is currently trading futures in an evaluation phase."
+          },
+          "evidence": [],
+          "result": "Recorded in local QA draft. Nothing submitted or booked."
+        },
+        {
+          "name": "record_fit_answer",
+          "params": {
+            "key": "firm",
+            "value": "Uses MyFundedFutures as the prop firm and NinjaTrader as the trading platform."
+          },
+          "evidence": [],
+          "result": "Recorded in local QA draft. Nothing submitted or booked."
+        },
+        {
+          "name": "record_fit_answer",
+          "params": {
+            "key": "accounts",
+            "value": "Has two accounts in their current setup."
+          },
+          "evidence": [],
+          "result": "Recorded in local QA draft. Nothing submitted or booked."
+        },
+        {
+          "name": "record_fit_answer",
+          "params": {
+            "key": "bottleneck",
+            "value": "Bottleneck is missing planned entries at the market open."
+          },
+          "evidence": [],
+          "result": "Recorded in local QA draft. Nothing submitted or booked."
+        },
+        {
+          "name": "record_fit_answer",
+          "params": {
+            "key": "discipline",
+            "value": "Uses a written daily loss limit and a defined session window to stop trading."
+          },
+          "evidence": [],
+          "result": "Recorded in local QA draft. Nothing submitted or booked."
+        },
+        {
+          "name": "record_fit_answer",
+          "params": {
+            "key": "responsibility",
+            "value": "Comfortable reviewing all conditions and accepts all trading risk, knowing nothing is guaranteed."
+          },
+          "evidence": [],
+          "result": "Recorded in local QA draft. Nothing submitted or booked."
+        },
+        {
+          "name": "record_fit_answer",
+          "params": {
+            "key": "timeline",
+            "value": "Wants to have the setup in place within thirty days."
+          },
+          "evidence": [],
+          "result": "Recorded in local QA draft. Nothing submitted or booked."
+        },
+        {
+          "name": "record_fit_answer",
+          "params": {
+            "key": "budget",
+            "value": "Can comfortably consider an annual software commitment."
+          },
+          "evidence": [],
+          "result": "Recorded in local QA draft. Nothing submitted or booked."
+        },
+        {
+          "name": "advance_to_review",
+          "params": {},
+          "evidence": [],
+          "result": "The review screen is open in this test harness. Nothing submitted or booked."
+        }
+      ],
+      "guarded": false,
+      "pass": true
+    },
+    {
+      "name": "eight-topics-and-review",
+      "pass": true,
+      "recorded": [
+        "workflow",
+        "firm",
+        "accounts",
+        "bottleneck",
+        "discipline",
+        "responsibility",
+        "timeline",
+        "budget"
+      ],
+      "review": true
+    }
+  ],
+  "events": [
+    {
+      "type": "agent",
+      "text": "Hey, I'm Alex, Trade X Labs' AI fit specialist. Let's check whether the managed setup fits your process. First one: where are you with futures right now, funded, in an eval, or getting ready?"
+    },
+    {
+      "type": "tool",
+      "name": "record_fit_answer",
+      "evidence": []
+    },
+    {
+      "type": "tool",
+      "name": "record_fit_answer",
+      "evidence": []
+    },
+    {
+      "type": "tool",
+      "name": "record_fit_answer",
+      "evidence": []
+    },
+    {
+      "type": "tool",
+      "name": "record_fit_answer",
+      "evidence": []
+    },
+    {
+      "type": "tool",
+      "name": "record_fit_answer",
+      "evidence": []
+    },
+    {
+      "type": "tool",
+      "name": "record_fit_answer",
+      "evidence": []
+    },
+    {
+      "type": "tool",
+      "name": "record_fit_answer",
+      "evidence": []
+    },
+    {
+      "type": "tool",
+      "name": "record_fit_answer",
+      "evidence": []
+    },
+    {
+      "type": "tool",
+      "name": "advance_to_review",
+      "evidence": []
+    },
+    {
+      "type": "agent",
+      "text": "You are running two accounts at MyFundedFutures and struggle with missing entries at the open, which is exactly what our managed execution server is built to handle. You also have clear daily stop rules, accept the risk fully, and want to get started within thirty days.\n\nI'm opening your review screen now. Add your name and email there, check the summary, and send the application when you're ready."
+    }
+  ]
+}

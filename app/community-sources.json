@@ -1,0 +1,22 @@
+{
+  "checkedAt": "2026-09-05",
+  "discord": {
+    "url": "https://discord.gg/DrspGg3fgW",
+    "source": "https://linktr.ee/tradexlabs.io"
+  },
+  "whop": [
+    {
+      "product": "ORB Premium",
+      "rating": 4.8,
+      "ratingCount": 67,
+      "source": "https://whop.com/tradex-orb/orb-premium-9c/"
+    },
+    {
+      "product": "Quant Pivots",
+      "rating": 5.0,
+      "ratingCount": 19,
+      "source": "https://whop.com/tradexpivots/pivots-premium/"
+    }
+  ],
+  "scope": "Product-specific ratings. Not a combined rating or a Founder Pro rating."
+}

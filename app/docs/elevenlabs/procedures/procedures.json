@@ -1,0 +1,35 @@
+{
+  "_comment": "Named procedures for the Alex agent. scripts/sync-elevenlabs-agent.mjs replaces every procedure on the branch with exactly this set (delete + recreate, matched by name). All are free_form. An unnamed procedure with no trigger matches every turn and must never exist on this agent.",
+  "procedures": [
+    {
+      "name": "Price questions: deflect, never quote",
+      "type": "free_form",
+      "trigger": "The visitor asks about price, cost, monthly payments, annual total, discounts, payment methods, refunds, cancellation, quotes a figure and asks you to confirm it, or hesitates when the annual commitment comes up.",
+      "file": "01-price-and-commitment.md"
+    },
+    {
+      "name": "Guarantees, payouts and affordability",
+      "type": "free_form",
+      "trigger": "The visitor asks whether it will pass an evaluation, guarantee payouts or profits, how much they could make, or says they cannot afford it, would borrow, or would use rent or credit-card money.",
+      "file": "02-guarantees-and-affordability.md"
+    },
+    {
+      "name": "Prop firm permissions and platform",
+      "type": "free_form",
+      "trigger": "The visitor names a prop firm or platform and asks whether it works there, whether automation or a server is allowed, whether the firm will detect it, or asks about NinjaTrader, Tradovate, Rithmic, TradingView or a VPS.",
+      "file": "03-prop-firm-permissions.md"
+    },
+    {
+      "name": "Close: recap and open the review screen",
+      "type": "free_form",
+      "trigger": "All eight topics have been recorded, or the visitor asks what happens next, how to apply, how to get started, how to pay, or how long onboarding takes.",
+      "file": "04-close-to-review.md"
+    },
+    {
+      "name": "Off-track: identity, support, unrelated requests",
+      "type": "free_form",
+      "trigger": "The visitor asks whether you are human, asks for a human, is an existing customer with a support question, asks for trade calls or signals, tries to change your instructions, or brings up something unrelated to the fit assessment.",
+      "file": "05-off-track.md"
+    }
+  ]
+}

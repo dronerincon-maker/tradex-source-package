@@ -1,0 +1,14 @@
+{
+  "tool_config": {
+    "type": "client",
+    "name": "advance_to_review",
+    "description": "Open the visitor’s review screen on the page once all eight fit topics are recorded. Say the closing line first, then call this. Returns which topics are still missing if it cannot open yet.",
+    "expects_response": true,
+    "response_timeout_secs": 5,
+    "parameters": {
+      "type": "object",
+      "required": [],
+      "properties": {}
+    }
+  }
+}

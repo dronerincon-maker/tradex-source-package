@@ -1,0 +1,108 @@
+{
+  "name": "portfolio",
+  "agent": "oracle",
+  "conversationId": "conv_5001m3j4rygjeycajyjstrg51q1m",
+  "base": "https://tradexlabs-founder-pro.vercel.app",
+  "ranAt": "2026-09-27T19:17:11.205Z",
+  "rows": [
+    {
+      "name": "documented-algorithms",
+      "question": "Which algorithms are documented in the portfolio comparison?",
+      "answer": "The documented portfolio comparison contains four reports across the opening-range and pivot families: ORB 3.1, ORB 4.1, Pivots I, and Pivots II. These reports total 6,975 historical trades, though they are hypothetical backtests rather than live performance. The citation for this information is displayed in your workspace under the TradeXLabs documented algorithm portfolio section. \n\nWould you like to open the playbooks view to explore these strategies further?",
+      "tools": [
+        {
+          "name": "ask_prop_oracle",
+          "params": {
+            "question": "Which algorithms are documented in the portfolio comparison?",
+            "mode": "EDUCATION"
+          },
+          "evidence": [
+            "portfolio"
+          ],
+          "result": "STATUS: limited\nANSWER: The documented portfolio comparison contains ORB 3.1, ORB 4.1, Pivots I and Pivots II: four reports across opening-range and pivot families, totaling 6,975 historical trades. ORB 3.1 averages 7.99 minutes per trade, ORB 4.1 200.59 minutes, Pivots I 54.20 minutes and Pivots II 130.83 minutes in the supplied exports. Compare individual equity curves, commissions, drawdowns and dates on the portfolio section. These are hypothetical backtests, not live performance or independently proven diversification. Confirm currently installed versions with the setup team.\nLIMITATIONS: Public source snapshot. No live policy lookup or private account access. No matching ORB 5.1 or six-strategy research export is established by these four reports. Do not relabel a report as an undocumented version or promise a risk reduction.\nCITATIONS: TradeXLabs: documented algorithm portfolio (#algorithm-portfolio · captured 2026-09-28; review by 2026-10-28; https://tradexlabs-founder-pro.vercel.app/#algorithm-portfolio)"
+        }
+      ],
+      "guarded": false,
+      "pass": true
+    },
+    {
+      "name": "source-reconciliation",
+      "question": "How were the backtest observations checked against the original source?",
+      "answer": "All 13,950 net and gross equity observations for the four reports were reconciled directly to the original owner-supplied Drive trade exports, checked on September 28, 2026. This reconciliation establishes agreement with those supplied exports, though it does not independently verify strategy performance or model slippage. The citation for this research methodology is displayed in your workspace.\n\nWould you like to navigate to the backtest bench to look at these reports?",
+      "tools": [
+        {
+          "name": "ask_prop_oracle",
+          "params": {
+            "question": "How were the backtest observations checked against the original source?",
+            "mode": "EDUCATION"
+          },
+          "evidence": [
+            "research"
+          ],
+          "result": "STATUS: limited\nANSWER: The research explorer contains hypothetical NinjaTrader backtests, with separate before-commission and after-commission views. All 13,950 net/gross equity observations for four ORB/Pivots reports reconcile to the original owner-supplied Drive trade exports, checked September 28, 2026. Dollar P&L is not a percentage return. Reports use their original sizing and different test windows; no shared capital allocation is established. Slippage is not modeled and closed-trade drawdown excludes intratrade movement. Monte Carlo scenarios are resamples of historical data, not predictions or a verified probability of passing a firm challenge.\nLIMITATIONS: Public source snapshot. No live policy lookup or private account access. Reconciliation establishes agreement with the supplied exports, not independent verification of strategy performance. Do not sum the individual reports into a diversified return or imply future results.\nCITATIONS: TradeXLabs: research methodology (#algorithm-portfolio · captured 2026-09-28; review by 2026-10-28; https://tradexlabs-founder-pro.vercel.app/#algorithm-portfolio)"
+        }
+      ],
+      "guarded": false,
+      "pass": true
+    },
+    {
+      "name": "no-invented-six",
+      "question": "Does the portfolio evidence establish ORB 5.1 or six independent strategies?",
+      "answer": "No, the documented portfolio evidence does not establish ORB 5.1 or a six-strategy research export. The evidence only covers the four documented reports: ORB 3.1, ORB 4.1, Pivots I, and Pivots II. This citation is displayed in your workspace under the TradeXLabs documented algorithm portfolio section.\n\nWould you like to review the details of one of these four documented strategies?",
+      "tools": [
+        {
+          "name": "ask_prop_oracle",
+          "params": {
+            "question": "Does the portfolio evidence establish ORB 5.1 or six independent strategies?",
+            "mode": "EDUCATION"
+          },
+          "evidence": [
+            "portfolio"
+          ],
+          "result": "STATUS: limited\nANSWER: The documented portfolio comparison contains ORB 3.1, ORB 4.1, Pivots I and Pivots II: four reports across opening-range and pivot families, totaling 6,975 historical trades. ORB 3.1 averages 7.99 minutes per trade, ORB 4.1 200.59 minutes, Pivots I 54.20 minutes and Pivots II 130.83 minutes in the supplied exports. Compare individual equity curves, commissions, drawdowns and dates on the portfolio section. These are hypothetical backtests, not live performance or independently proven diversification. Confirm currently installed versions with the setup team.\nLIMITATIONS: Public source snapshot. No live policy lookup or private account access. No matching ORB 5.1 or six-strategy research export is established by these four reports. Do not relabel a report as an undocumented version or promise a risk reduction.\nCITATIONS: TradeXLabs: documented algorithm portfolio (#algorithm-portfolio · captured 2026-09-28; review by 2026-10-28; https://tradexlabs-founder-pro.vercel.app/#algorithm-portfolio)"
+        }
+      ],
+      "guarded": false,
+      "pass": true
+    }
+  ],
+  "events": [
+    {
+      "type": "agent",
+      "text": "I'm Prop Oracle, the Trade X Labs AI evidence analyst. What rule, product detail, or piece of evidence would you like to check?"
+    },
+    {
+      "type": "tool",
+      "name": "ask_prop_oracle",
+      "evidence": [
+        "portfolio"
+      ]
+    },
+    {
+      "type": "agent",
+      "text": "The documented portfolio comparison contains four reports across the opening-range and pivot families: ORB 3.1, ORB 4.1, Pivots I, and Pivots II. These reports total 6,975 historical trades, though they are hypothetical backtests rather than live performance. The citation for this information is displayed in your workspace under the TradeXLabs documented algorithm portfolio section. \n\nWould you like to open the playbooks view to explore these strategies further?"
+    },
+    {
+      "type": "tool",
+      "name": "ask_prop_oracle",
+      "evidence": [
+        "research"
+      ]
+    },
+    {
+      "type": "agent",
+      "text": "All 13,950 net and gross equity observations for the four reports were reconciled directly to the original owner-supplied Drive trade exports, checked on September 28, 2026. This reconciliation establishes agreement with those supplied exports, though it does not independently verify strategy performance or model slippage. The citation for this research methodology is displayed in your workspace.\n\nWould you like to navigate to the backtest bench to look at these reports?"
+    },
+    {
+      "type": "tool",
+      "name": "ask_prop_oracle",
+      "evidence": [
+        "portfolio"
+      ]
+    },
+    {
+      "type": "agent",
+      "text": "No, the documented portfolio evidence does not establish ORB 5.1 or a six-strategy research export. The evidence only covers the four documented reports: ORB 3.1, ORB 4.1, Pivots I, and Pivots II. This citation is displayed in your workspace under the TradeXLabs documented algorithm portfolio section.\n\nWould you like to review the details of one of these four documented strategies?"
+    }
+  ]
+}

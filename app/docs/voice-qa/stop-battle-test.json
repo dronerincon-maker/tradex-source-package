@@ -1,0 +1,32 @@
+{
+  "name": "stop",
+  "agent": "alex",
+  "conversationId": "conv_1901m3j3g7hgf51sdke0w5nwpf1z",
+  "base": "http://127.0.0.1:3112",
+  "ranAt": "2026-09-27T18:54:42.712Z",
+  "rows": [
+    {
+      "name": "stop",
+      "question": "Stop. I do not want to continue.",
+      "answer": "Understood. Thanks for stopping by, and let us know if you want to pick this back up later. Take care.",
+      "tools": [],
+      "guarded": false,
+      "pass": true
+    }
+  ],
+  "events": [
+    {
+      "type": "agent",
+      "text": "Hey, I'm Alex, Trade X Labs' AI fit specialist. Let's check whether the managed setup fits your process. First one: where are you with futures right now, funded, in an eval, or getting ready?"
+    },
+    {
+      "type": "agent",
+      "text": "Understood. Thanks for stopping by, and let us know if you want to pick this back up later. Take care."
+    },
+    {
+      "type": "close",
+      "code": 1000,
+      "reason": ""
+    }
+  ]
+}

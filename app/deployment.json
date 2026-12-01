@@ -1,0 +1,11 @@
+{
+  "url": "https://tradexlabs-founder-pro.vercel.app",
+  "target": "production",
+  "status": "READY",
+  "deploymentId": "dpl_xKYS3PD98HRjm3QRmxMt9vyMDjJ5",
+  "framework": "Next.js 16.3.4",
+  "deploymentUrl": "https://tradexlabs-founder-6b41m0qpx-tradexlabs.vercel.app",
+  "revision": "Existing app plus Perplexity Finance research handoff and source receipt export",
+  "voiceModel": "Guided mode. Hosted GGUF endpoint not configured.",
+  "updated": "2026-09-22"
+}
